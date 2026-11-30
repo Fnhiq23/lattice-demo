@@ -54,7 +54,14 @@ button:disabled{opacity:.5}.row{display:grid;grid-template-columns:1fr 1fr 1fr;g
 <h2>④ 台账哈希链</h2>
 <div class="k"><button onclick="chain()">校验两条链</button><div id="chainout"></div></div>
 
-<h2>后端</h2><div class='k'><div class='s'>体验页不提供后端：排产、校验、组队、验链四个按钮在本页会显示“后端未接通”，这是设计而非故障。真实网关只在私有环境运行。</div></div>
+<h2>API 面（可直接 curl）</h2>
+<div class="k"><pre>私有环境运行
+GET  http://127.0.0.1:8788/api/manifest
+POST http://127.0.0.1:8788/api/kernel/plan   {"domain":"bracket","qty":100,"due_h":12}
+POST http://127.0.0.1:8788/api/agents/validate  {...你的用户席...}
+POST http://127.0.0.1:8788/api/agents/plan  {"verbs":["cost","dfm_review","schedule","sign"]}
+GET  http://127.0.0.1:8788/api/agents/state
+GET  http://127.0.0.1:8788/api/ledger/verify</pre></div>
 
 <div class="f">网关只绑 127.0.0.1，无鉴权、不接外部模型、不代签不代收款。线上静态站没有后端，页面会自己降级为“未接通”。<br>
 水印 LATTICE-CANARY-7f3a · 复算 <code>私有环境运行</code> · 守门 <code>python3 tools/connect_check.py</code></div>

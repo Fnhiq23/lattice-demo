@@ -1,0 +1,1002 @@
+{
+ "schema": "lattice.meta.world/v1",
+ "note": "由 gewu.universal.solve 直接导出，不含任何手抄数字；meta 层只读不重算",
+ "source": "python3 tools/make_world.py",
+ "items": [
+  {
+   "name": "充电桩",
+   "qty": 1000,
+   "proto": "充电桩",
+   "confidence": 0.9,
+   "atoms": [
+    {
+     "no": "A01",
+     "name": "钣金柜体",
+     "qty_per": 1,
+     "proc": "sheet",
+     "mat": "SECC",
+     "kg": [
+      12,
+      20
+     ],
+     "landed": 644.41,
+     "mat_cost": 103.04,
+     "mach": 489.5,
+     "tool": 12.0,
+     "sup": "sheet",
+     "note": ""
+    },
+    {
+     "no": "A02",
+     "name": "门板/面板",
+     "qty_per": 2,
+     "proc": "sheet",
+     "mat": "SECC",
+     "kg": [
+      3,
+      6
+     ],
+     "landed": 370.84,
+     "mat_cost": 57.96,
+     "mach": 283.25,
+     "tool": 24.0,
+     "sup": "sheet",
+     "note": ""
+    },
+    {
+     "no": "A03",
+     "name": "内部支架",
+     "qty_per": 4,
+     "proc": "sheet",
+     "mat": "SECC",
+     "kg": [
+      0.8,
+      1.8
+     ],
+     "landed": 230.8,
+     "mat_cost": 33.49,
+     "mach": 179.3,
+     "tool": 48.0,
+     "sup": "sheet",
+     "note": ""
+    },
+    {
+     "no": "A04",
+     "name": "功率模块(外购)",
+     "qty_per": 2,
+     "proc": "buy",
+     "mat": "SECC",
+     "kg": [
+      4,
+      9
+     ],
+     "landed": 2393.23,
+     "mat_cost": 0,
+     "mach": 2250.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    },
+    {
+     "no": "A05",
+     "name": "主控 PCBA",
+     "qty_per": 1,
+     "proc": "pcba",
+     "mat": "SECC",
+     "kg": [
+      0.4,
+      0.9
+     ],
+     "landed": 64.89,
+     "mat_cost": 4.19,
+     "mach": 56.5,
+     "tool": 0.8,
+     "sup": "pcba",
+     "note": ""
+    },
+    {
+     "no": "A06",
+     "name": "线束/铜排",
+     "qty_per": 1,
+     "proc": "tube",
+     "mat": "CU",
+     "kg": [
+      1.5,
+      4
+     ],
+     "landed": 311.39,
+     "mat_cost": 220.83,
+     "mach": 70.8,
+     "tool": 5.0,
+     "sup": "tube",
+     "note": ""
+    },
+    {
+     "no": "A07",
+     "name": "散热器(铝型材)",
+     "qty_per": 1,
+     "proc": "extrude",
+     "mat": "AL5052",
+     "kg": [
+      1.5,
+      3.5
+     ],
+     "landed": 99.01,
+     "mat_cost": 69.0,
+     "mach": 22.0,
+     "tool": 9.0,
+     "sup": "extrude",
+     "note": ""
+    }
+   ],
+   "cost": {
+    "material": 488.51,
+    "process": 3351.35,
+    "tooling": 98.8,
+    "assembly": 22.7,
+    "packing": 8.0,
+    "cert": 9,
+    "risk": 254.64,
+    "total": 4507.72,
+    "price": 5497.21,
+    "per_unit_price": 5497.21
+   },
+   "chain": {
+    "stages": [
+     {
+      "k": "设计/选型",
+      "days": 5
+     },
+     {
+      "k": "工装/开模",
+      "days": 22
+     },
+     {
+      "k": "试制/首件",
+      "days": 7
+     },
+     {
+      "k": "认证/CE",
+      "days": 35
+     },
+     {
+      "k": "量产",
+      "days": 18
+     },
+     {
+      "k": "交付",
+      "days": 3
+     }
+    ],
+    "total_days": 90,
+    "critical": {
+     "k": "认证/CE",
+     "days": 35,
+     "share": 0.389
+    }
+   },
+   "constraints": [
+    {
+     "id": "C6 批量",
+     "ok": true,
+     "msg": "批量 1000：可摊模具"
+    }
+   ]
+  },
+  {
+   "name": "工业无人机",
+   "qty": 50,
+   "proto": "工业无人机",
+   "confidence": 0.9,
+   "atoms": [
+    {
+     "no": "A01",
+     "name": "机身框(碳纤/铝)",
+     "qty_per": 1,
+     "proc": "cnc",
+     "mat": "CF",
+     "kg": [
+      0.8,
+      2.2
+     ],
+     "landed": 624.36,
+     "mat_cost": 399.0,
+     "mach": 190.0,
+     "tool": 60.0,
+     "sup": "cnc",
+     "note": ""
+    },
+    {
+     "no": "A02",
+     "name": "机臂×4",
+     "qty_per": 4,
+     "proc": "cnc",
+     "mat": "AL7075",
+     "kg": [
+      0.35,
+      0.8
+     ],
+     "landed": 528.46,
+     "mat_cost": 124.08,
+     "mach": 373.35,
+     "tool": 240.0,
+     "sup": "cnc",
+     "note": ""
+    },
+    {
+     "no": "A03",
+     "name": "电机座×4",
+     "qty_per": 4,
+     "proc": "cnc",
+     "mat": "AL7075",
+     "kg": [
+      0.06,
+      0.12
+     ],
+     "landed": 201.31,
+     "mat_cost": 19.42,
+     "mach": 170.62,
+     "tool": 240.0,
+     "sup": "cnc",
+     "note": ""
+    },
+    {
+     "no": "A04",
+     "name": "起落架",
+     "qty_per": 1,
+     "proc": "tube",
+     "mat": "AL7075",
+     "kg": [
+      0.3,
+      0.7
+     ],
+     "landed": 46.84,
+     "mat_cost": 26.98,
+     "mach": 16.8,
+     "tool": 100.0,
+     "sup": "tube",
+     "note": ""
+    },
+    {
+     "no": "A05",
+     "name": "电池仓",
+     "qty_per": 1,
+     "proc": "inject",
+     "mat": "PC",
+     "kg": [
+      0.2,
+      0.45
+     ],
+     "landed": 22.3,
+     "mat_cost": 6.83,
+     "mach": 13.92,
+     "tool": 900.0,
+     "sup": "inject",
+     "note": ""
+    },
+    {
+     "no": "A06",
+     "name": "线束/连接器",
+     "qty_per": 1,
+     "proc": "buy",
+     "mat": "RUBBER",
+     "kg": [
+      0.15,
+      0.35
+     ],
+     "landed": 98.07,
+     "mat_cost": 0,
+     "mach": 92.5,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    },
+    {
+     "no": "A07",
+     "name": "桨叶×4",
+     "qty_per": 4,
+     "proc": "inject",
+     "mat": "CF",
+     "kg": [
+      0.03,
+      0.07
+     ],
+     "landed": 80.73,
+     "mat_cost": 53.2,
+     "mach": 22.95,
+     "tool": 3600.0,
+     "sup": "inject",
+     "note": ""
+    }
+   ],
+   "cost": {
+    "material": 629.51,
+    "process": 880.14,
+    "tooling": 5140.0,
+    "assembly": 22.7,
+    "packing": 8.0,
+    "cert": 0,
+    "risk": 406.37,
+    "total": 7179.13,
+    "price": 8755.04,
+    "per_unit_price": 8755.04
+   },
+   "chain": {
+    "stages": [
+     {
+      "k": "设计/选型",
+      "days": 5
+     },
+     {
+      "k": "工装/开模",
+      "days": 22
+     },
+     {
+      "k": "试制/首件",
+      "days": 7
+     },
+     {
+      "k": "认证/none",
+      "days": 0
+     },
+     {
+      "k": "量产",
+      "days": 18
+     },
+     {
+      "k": "交付",
+      "days": 3
+     }
+    ],
+    "total_days": 55,
+    "critical": {
+     "k": "工装/开模",
+     "days": 22,
+     "share": 0.4
+    }
+   },
+   "constraints": [
+    {
+     "id": "C6 批量",
+     "ok": true,
+     "msg": "批量 50：可摊模具"
+    }
+   ]
+  },
+  {
+   "name": "咖啡机",
+   "qty": 50000,
+   "proto": "咖啡机",
+   "confidence": 0.9,
+   "atoms": [
+    {
+     "no": "A01",
+     "name": "外壳",
+     "qty_per": 1,
+     "proc": "inject",
+     "mat": "ABS",
+     "kg": [
+      0.8,
+      1.6
+     ],
+     "landed": 60.9,
+     "mat_cost": 16.38,
+     "mach": 39.95,
+     "tool": 0.9,
+     "sup": "inject",
+     "note": ""
+    },
+    {
+     "no": "A02",
+     "name": "水箱",
+     "qty_per": 1,
+     "proc": "inject",
+     "mat": "PP",
+     "kg": [
+      0.3,
+      0.6
+     ],
+     "landed": 24.02,
+     "mat_cost": 4.61,
+     "mach": 17.64,
+     "tool": 0.9,
+     "sup": "inject",
+     "note": ""
+    },
+    {
+     "no": "A03",
+     "name": "锅炉/管路",
+     "qty_per": 1,
+     "proc": "tube",
+     "mat": "CU",
+     "kg": [
+      0.8,
+      1.8
+     ],
+     "landed": 149.88,
+     "mat_cost": 104.39,
+     "mach": 36.0,
+     "tool": 0.1,
+     "sup": "tube",
+     "note": ""
+    },
+    {
+     "no": "A04",
+     "name": "冲泡头",
+     "qty_per": 1,
+     "proc": "cnc",
+     "mat": "SS304",
+     "kg": [
+      0.3,
+      0.7
+     ],
+     "landed": 103.11,
+     "mat_cost": 11.5,
+     "mach": 85.5,
+     "tool": 0.06,
+     "sup": "cnc",
+     "note": ""
+    },
+    {
+     "no": "A05",
+     "name": "主控 PCBA",
+     "qty_per": 1,
+     "proc": "pcba",
+     "mat": "SECC",
+     "kg": [
+      0.2,
+      0.5
+     ],
+     "landed": 62.51,
+     "mat_cost": 2.25,
+     "mach": 56.5,
+     "tool": 0.02,
+     "sup": "pcba",
+     "note": ""
+    },
+    {
+     "no": "A06",
+     "name": "包装",
+     "qty_per": 1,
+     "proc": "buy",
+     "mat": "FOAM",
+     "kg": [
+      0.8,
+      1.4
+     ],
+     "landed": 18.15,
+     "mat_cost": 0,
+     "mach": 16.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    }
+   ],
+   "cost": {
+    "material": 139.13,
+    "process": 251.59,
+    "tooling": 1.98,
+    "assembly": 21.6,
+    "packing": 8.0,
+    "cert": 3,
+    "risk": 27.01,
+    "total": 480.15,
+    "price": 585.55,
+    "per_unit_price": 585.55
+   },
+   "chain": {
+    "stages": [
+     {
+      "k": "设计/选型",
+      "days": 5
+     },
+     {
+      "k": "工装/开模",
+      "days": 20
+     },
+     {
+      "k": "试制/首件",
+      "days": 7
+     },
+     {
+      "k": "认证/CCC",
+      "days": 20
+     },
+     {
+      "k": "量产",
+      "days": 18
+     },
+     {
+      "k": "交付",
+      "days": 3
+     }
+    ],
+    "total_days": 73,
+    "critical": {
+     "k": "工装/开模",
+     "days": 20,
+     "share": 0.274
+    }
+   },
+   "constraints": [
+    {
+     "id": "C6 批量",
+     "ok": true,
+     "msg": "批量 50000：可摊模具"
+    }
+   ]
+  },
+  {
+   "name": "婴儿推车",
+   "qty": 2000,
+   "proto": "婴儿推车",
+   "confidence": 0.9,
+   "atoms": [
+    {
+     "no": "A01",
+     "name": "铝管车架",
+     "qty_per": 1,
+     "proc": "tube",
+     "mat": "AL5052",
+     "kg": [
+      1.6,
+      3.0
+     ],
+     "landed": 133.13,
+     "mat_cost": 63.48,
+     "mach": 60.0,
+     "tool": 2.5,
+     "sup": "tube",
+     "note": ""
+    },
+    {
+     "no": "A02",
+     "name": "注塑关节×4",
+     "qty_per": 4,
+     "proc": "inject",
+     "mat": "PP",
+     "kg": [
+      0.12,
+      0.25
+     ],
+     "landed": 50.09,
+     "mat_cost": 7.58,
+     "mach": 39.02,
+     "tool": 90.0,
+     "sup": "inject",
+     "note": ""
+    },
+    {
+     "no": "A03",
+     "name": "布套/坐垫",
+     "qty_per": 1,
+     "proc": "buy",
+     "mat": "FOAM",
+     "kg": [
+      0.4,
+      0.8
+     ],
+     "landed": 111.68,
+     "mat_cost": 0,
+     "mach": 105.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    },
+    {
+     "no": "A04",
+     "name": "轮组×4",
+     "qty_per": 4,
+     "proc": "buy",
+     "mat": "RUBBER",
+     "kg": [
+      0.15,
+      0.3
+     ],
+     "landed": 180.73,
+     "mat_cost": 0,
+     "mach": 170.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    },
+    {
+     "no": "A05",
+     "name": "刹车组件",
+     "qty_per": 1,
+     "proc": "buy",
+     "mat": "SS304",
+     "kg": [
+      0.1,
+      0.25
+     ],
+     "landed": 22.4,
+     "mat_cost": 0,
+     "mach": 21.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    }
+   ],
+   "cost": {
+    "material": 71.06,
+    "process": 395.02,
+    "tooling": 92.5,
+    "assembly": 20.5,
+    "packing": 8.0,
+    "cert": 3,
+    "risk": 37.14,
+    "total": 659.16,
+    "price": 803.85,
+    "per_unit_price": 803.85
+   },
+   "chain": {
+    "stages": [
+     {
+      "k": "设计/选型",
+      "days": 5
+     },
+     {
+      "k": "工装/开模",
+      "days": 14
+     },
+     {
+      "k": "试制/首件",
+      "days": 7
+     },
+     {
+      "k": "认证/CCC",
+      "days": 20
+     },
+     {
+      "k": "量产",
+      "days": 18
+     },
+     {
+      "k": "交付",
+      "days": 3
+     }
+    ],
+    "total_days": 67,
+    "critical": {
+     "k": "认证/CCC",
+     "days": 20,
+     "share": 0.299
+    }
+   },
+   "constraints": [
+    {
+     "id": "C6 批量",
+     "ok": true,
+     "msg": "批量 2000：可摊模具"
+    }
+   ]
+  },
+  {
+   "name": "空调室外机",
+   "qty": 1000,
+   "proto": "空调室外机",
+   "confidence": 0.9,
+   "atoms": [
+    {
+     "no": "A01",
+     "name": "钣金底盘",
+     "qty_per": 1,
+     "proc": "sheet",
+     "mat": "SECC",
+     "kg": [
+      7,
+      11
+     ],
+     "landed": 365.02,
+     "mat_cost": 57.96,
+     "mach": 277.75,
+     "tool": 12.0,
+     "sup": "sheet",
+     "note": ""
+    },
+    {
+     "no": "A02",
+     "name": "钣金外壳/面板",
+     "qty_per": 1,
+     "proc": "sheet",
+     "mat": "SECC",
+     "kg": [
+      4,
+      7
+     ],
+     "landed": 225.33,
+     "mat_cost": 35.42,
+     "mach": 171.88,
+     "tool": 12.0,
+     "sup": "sheet",
+     "note": ""
+    },
+    {
+     "no": "A03",
+     "name": "轴流风叶",
+     "qty_per": 1,
+     "proc": "inject",
+     "mat": "PP",
+     "kg": [
+      0.9,
+      1.6
+     ],
+     "landed": 58.74,
+     "mat_cost": 12.8,
+     "mach": 41.44,
+     "tool": 45.0,
+     "sup": "inject",
+     "note": ""
+    },
+    {
+     "no": "A04",
+     "name": "换热器(铜管+铝翅)",
+     "qty_per": 1,
+     "proc": "tube",
+     "mat": "CU",
+     "kg": [
+      7,
+      12
+     ],
+     "landed": 1063.25,
+     "mat_cost": 762.85,
+     "mach": 232.8,
+     "tool": 5.0,
+     "sup": "tube",
+     "note": ""
+    },
+    {
+     "no": "A05",
+     "name": "压缩机(外购)",
+     "qty_per": 1,
+     "proc": "buy",
+     "mat": "SECC",
+     "kg": [
+      25,
+      34
+     ],
+     "landed": 1090.35,
+     "mat_cost": 0,
+     "mach": 1000.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    },
+    {
+     "no": "A06",
+     "name": "管路/四通阀",
+     "qty_per": 1,
+     "proc": "tube",
+     "mat": "CU",
+     "kg": [
+      2.5,
+      4.5
+     ],
+     "landed": 394.93,
+     "mat_cost": 281.05,
+     "mach": 88.8,
+     "tool": 5.0,
+     "sup": "tube",
+     "note": ""
+    },
+    {
+     "no": "A07",
+     "name": "电控盒+PCBA",
+     "qty_per": 1,
+     "proc": "pcba",
+     "mat": "SECC",
+     "kg": [
+      0.6,
+      1.2
+     ],
+     "landed": 66.87,
+     "mat_cost": 5.8,
+     "mach": 56.5,
+     "tool": 0.8,
+     "sup": "pcba",
+     "note": ""
+    },
+    {
+     "no": "A08",
+     "name": "包装(泡沫+纸箱)",
+     "qty_per": 1,
+     "proc": "buy",
+     "mat": "FOAM",
+     "kg": [
+      2,
+      3.5
+     ],
+     "landed": 33.75,
+     "mat_cost": 0,
+     "mach": 29.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    }
+   ],
+   "cost": {
+    "material": 1155.88,
+    "process": 1898.17,
+    "tooling": 79.8,
+    "assembly": 23.8,
+    "packing": 8.0,
+    "cert": 3,
+    "risk": 204.59,
+    "total": 3617.43,
+    "price": 4411.5,
+    "per_unit_price": 4411.5
+   },
+   "chain": {
+    "stages": [
+     {
+      "k": "设计/选型",
+      "days": 5
+     },
+     {
+      "k": "工装/开模",
+      "days": 22
+     },
+     {
+      "k": "试制/首件",
+      "days": 7
+     },
+     {
+      "k": "认证/CCC",
+      "days": 20
+     },
+     {
+      "k": "量产",
+      "days": 18
+     },
+     {
+      "k": "交付",
+      "days": 3
+     }
+    ],
+    "total_days": 75,
+    "critical": {
+     "k": "工装/开模",
+     "days": 22,
+     "share": 0.293
+    }
+   },
+   "constraints": [
+    {
+     "id": "C6 批量",
+     "ok": true,
+     "msg": "批量 1000：可摊模具"
+    }
+   ]
+  },
+  {
+   "name": "通用结构件",
+   "qty": 300,
+   "proto": "通用机械/结构产品",
+   "confidence": 0.35,
+   "atoms": [
+    {
+     "no": "A01",
+     "name": "主体结构件(钣金/机加)",
+     "qty_per": 1,
+     "proc": "sheet",
+     "mat": "SECC",
+     "kg": [
+      3,
+      9
+     ],
+     "landed": 245.29,
+     "mat_cost": 38.64,
+     "mach": 187.0,
+     "tool": 40.0,
+     "sup": "sheet",
+     "note": ""
+    },
+    {
+     "no": "A02",
+     "name": "功能件(机加/注塑)",
+     "qty_per": 2,
+     "proc": "cnc",
+     "mat": "AL5052",
+     "kg": [
+      0.3,
+      1.2
+     ],
+     "landed": 281.46,
+     "mat_cost": 41.4,
+     "mach": 223.25,
+     "tool": 20.0,
+     "sup": "cnc",
+     "note": ""
+    },
+    {
+     "no": "A03",
+     "name": "连接/紧固件",
+     "qty_per": 1,
+     "proc": "buy",
+     "mat": "SS304",
+     "kg": [
+      0.2,
+      0.6
+     ],
+     "landed": 48.02,
+     "mat_cost": 0,
+     "mach": 45.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    },
+    {
+     "no": "A04",
+     "name": "包装",
+     "qty_per": 1,
+     "proc": "buy",
+     "mat": "FOAM",
+     "kg": [
+      0.8,
+      1.6
+     ],
+     "landed": 19.32,
+     "mat_cost": 0,
+     "mach": 17.0,
+     "tool": 0,
+     "sup": "buy",
+     "note": ""
+    }
+   ],
+   "cost": {
+    "material": 80.04,
+    "process": 472.25,
+    "tooling": 60.0,
+    "assembly": 19.4,
+    "packing": 8.0,
+    "cert": 0,
+    "risk": 40.89,
+    "total": 722.39,
+    "price": 880.96,
+    "per_unit_price": 880.96
+   },
+   "chain": {
+    "stages": [
+     {
+      "k": "设计/选型",
+      "days": 5
+     },
+     {
+      "k": "工装/开模",
+      "days": 14
+     },
+     {
+      "k": "试制/首件",
+      "days": 7
+     },
+     {
+      "k": "认证/none",
+      "days": 0
+     },
+     {
+      "k": "量产",
+      "days": 18
+     },
+     {
+      "k": "交付",
+      "days": 3
+     }
+    ],
+    "total_days": 47,
+    "critical": {
+     "k": "量产",
+     "days": 18,
+     "share": 0.383
+    }
+   },
+   "constraints": [
+    {
+     "id": "C6 批量",
+     "ok": true,
+     "msg": "批量 300：可摊模具"
+    }
+   ]
+  }
+ ]
+}

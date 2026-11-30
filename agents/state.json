@@ -1,0 +1,413 @@
+{
+ "roster": {
+  "official": [
+   {
+    "id": "OPS-01",
+    "name": "总控席",
+    "role": "orchestrator",
+    "max_level": "A1",
+    "can_escalate": [
+     "G1",
+     "G6"
+    ],
+    "capabilities": [
+     "plan",
+     "route",
+     "ledger"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "publish"
+    ],
+    "verifier": "tools/agents_check.py::cluster",
+    "budget": {
+     "tokens_day": 180000,
+     "minutes_day": 40
+    },
+    "outputs": [
+     "dispatch_plan",
+     "exception_log"
+    ]
+   },
+   {
+    "id": "PLAN-02",
+    "name": "规划席",
+    "role": "planner",
+    "max_level": "A1",
+    "can_escalate": [
+     "G4"
+    ],
+    "capabilities": [
+     "plan",
+     "dfm_review",
+     "schedule"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit"
+    ],
+    "verifier": "tools/core_check.py",
+    "budget": {
+     "tokens_day": 120000,
+     "minutes_day": 30
+    },
+    "outputs": [
+     "contract_dag",
+     "bom_atoms"
+    ]
+   },
+   {
+    "id": "COST-03",
+    "name": "成本内核席",
+    "role": "cost",
+    "max_level": "A0",
+    "can_escalate": [],
+    "capabilities": [
+     "cost",
+     "quote"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "publish"
+    ],
+    "verifier": "tools/parity.py",
+    "budget": {
+     "tokens_day": 60000,
+     "minutes_day": 10
+    },
+    "outputs": [
+     "landed_cost",
+     "quote_range"
+    ]
+   },
+   {
+    "id": "DFM-04",
+    "name": "可制造性席",
+    "role": "dfm",
+    "max_level": "A1",
+    "can_escalate": [
+     "G4",
+     "G5"
+    ],
+    "capabilities": [
+     "dfm_review",
+     "inspect"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit"
+    ],
+    "verifier": "gewu/rules.py",
+    "budget": {
+     "tokens_day": 90000,
+     "minutes_day": 20
+    },
+    "outputs": [
+     "dfm_findings",
+     "rework_tickets"
+    ]
+   },
+   {
+    "id": "SUP-05",
+    "name": "供应链席",
+    "role": "supply",
+    "max_level": "A2",
+    "can_escalate": [
+     "G3",
+     "G8"
+    ],
+    "capabilities": [
+     "sourcing",
+     "compare"
+    ],
+    "forbidden": [
+     "sign",
+     "payment",
+     "price_commit"
+    ],
+    "verifier": "gewu/cost.py::supply",
+    "budget": {
+     "tokens_day": 90000,
+     "minutes_day": 25
+    },
+    "outputs": [
+     "supplier_compare",
+     "po_draft"
+    ]
+   },
+   {
+    "id": "SCHED-06",
+    "name": "排产席",
+    "role": "scheduler",
+    "max_level": "A0",
+    "can_escalate": [],
+    "capabilities": [
+     "schedule",
+     "move"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "publish"
+    ],
+    "verifier": "core/scheduler.py",
+    "budget": {
+     "tokens_day": 60000,
+     "minutes_day": 10
+    },
+    "outputs": [
+     "schedule_plan",
+     "bottleneck"
+    ]
+   },
+   {
+    "id": "SAFE-07",
+    "name": "安全门席（有否决权）",
+    "role": "safety",
+    "max_level": "A0",
+    "can_escalate": [
+     "G6",
+     "G7"
+    ],
+    "capabilities": [
+     "gate",
+     "audit"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "publish",
+     "override_own_gate"
+    ],
+    "verifier": "core/safety.py",
+    "budget": {
+     "tokens_day": 40000,
+     "minutes_day": 10
+    },
+    "outputs": [
+     "refusal_log",
+     "gate_events"
+    ]
+   },
+   {
+    "id": "SIGN-08",
+    "name": "签核协调席（只排不签）",
+    "role": "signoff_coordinator",
+    "max_level": "A2",
+    "can_escalate": [
+     "G3",
+     "G7"
+    ],
+    "capabilities": [
+     "sign_request",
+     "handoff"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "payment"
+    ],
+    "verifier": "tools/agents_check.py::no_sign",
+    "budget": {
+     "tokens_day": 30000,
+     "minutes_day": 15
+    },
+    "outputs": [
+     "handoff_packet",
+     "sign_queue"
+    ]
+   },
+   {
+    "id": "QA-09",
+    "name": "质检复核席（独立实例）",
+    "role": "qa",
+    "max_level": "A1",
+    "can_escalate": [
+     "G6"
+    ],
+    "capabilities": [
+     "verify",
+     "replay"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "self_approve"
+    ],
+    "verifier": "bash verify.sh",
+    "budget": {
+     "tokens_day": 60000,
+     "minutes_day": 15
+    },
+    "outputs": [
+     "evidence_chain",
+     "pass_fail"
+    ]
+   },
+   {
+    "id": "DATA-10",
+    "name": "数据投喂席",
+    "role": "harvest",
+    "max_level": "A0",
+    "can_escalate": [],
+    "capabilities": [
+     "harvest",
+     "score"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "scrape_private"
+    ],
+    "verifier": "tools/harvest_check.py",
+    "budget": {
+     "tokens_day": 120000,
+     "minutes_day": 20
+    },
+    "outputs": [
+     "hypergraph",
+     "universe_grid"
+    ]
+   },
+   {
+    "id": "LEDGER-11",
+    "name": "台账席",
+    "role": "ledger",
+    "max_level": "A0",
+    "can_escalate": [],
+    "capabilities": [
+     "ledger",
+     "attest"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "edit_history"
+    ],
+    "verifier": "core/ledger.py",
+    "budget": {
+     "tokens_day": 30000,
+     "minutes_day": 5
+    },
+    "outputs": [
+     "hash_chain",
+     "attestation"
+    ]
+   },
+   {
+    "id": "CLIENT-12",
+    "name": "客户交付席",
+    "role": "delivery",
+    "max_level": "A1",
+    "can_escalate": [
+     "G9"
+    ],
+    "capabilities": [
+     "deliver",
+     "explain"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "publish"
+    ],
+    "verifier": "tools/health.py",
+    "budget": {
+     "tokens_day": 60000,
+     "minutes_day": 20
+    },
+    "outputs": [
+     "packet",
+     "faq"
+    ]
+   }
+  ],
+  "user": [
+   {
+    "id": "USR-COST-01",
+    "name": "我的材料价表",
+    "role": "cost",
+    "max_level": "A1",
+    "capabilities": [
+     "cost",
+     "quote"
+    ],
+    "forbidden": [
+     "sign",
+     "price_commit",
+     "publish",
+     "payment"
+    ],
+    "verifier": "python3 my_price_table_test.py",
+    "owner_note": "用我司 2026 采购价表替换内置中值；只出区间，不下最终价"
+   }
+  ]
+ },
+ "validation": [
+  {
+   "id": "USR-COST-01",
+   "errors": []
+  }
+ ],
+ "team": {
+  "verbs": [
+   "cost",
+   "dfm_review",
+   "schedule",
+   "sign_request",
+   "verify",
+   "sign"
+  ],
+  "team": {
+   "cost": "COST-03",
+   "dfm_review": "DFM-04",
+   "schedule": "SCHED-06",
+   "sign_request": "SIGN-08",
+   "verify": "QA-09"
+  },
+  "gaps": [
+   "sign"
+  ]
+ },
+ "metrics": {
+  "units": 35,
+  "a0_verified": 34,
+  "a0_failed": 0,
+  "first_pass": 1.0,
+  "takeover_rate": 0.0286,
+  "human_minutes": 1.8,
+  "agent_minutes": 0.0
+ },
+ "econ": {
+  "S": 1.172,
+  "E_AI": 1.53,
+  "E_H": 9.0,
+  "verdict": "交 AI",
+  "margin": 7.47
+ },
+ "harvest": {
+  "nodes": 32,
+  "edges": 61,
+  "zones": 5
+ },
+ "gates": {
+  "G1": "权限（登录态/验证码/实名）",
+  "G2": "在场（原件/印章/设备）",
+  "G3": "担责（付款/签约/报价承诺）",
+  "G4": "隐性判断（审美/取舍）",
+  "G5": "感知（读不准的图像纸质）",
+  "G6": "反复失败（≥2 次）",
+  "G7": "资质（持证签章）",
+  "G8": "跨组织授权",
+  "G9": "时效（窗口期/名额）"
+ },
+ "ledger_hash": "c95d124c7a93a495046c92f2ec25994be9f99a562e6cf3395ec33ba572f6ba66",
+ "digest": "1ffd0fc5e36b16c435490878acf333851264fa75c312126c3d7da435ed80a11c",
+ "limits": [
+  "运行时离线：不调用任何大模型，只做资格、组队、校验与记账；真实执行需接推理后端与工具网关。",
+  "用户 Agent 永远拿不到签核/报价承诺/对外发布/收款四项；它只能提出升级建议。",
+  "接管率低不代表自动化好：首过率 <80% 或人时密度 >2 min/单元，说明拆解有问题，不是人太慢。"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "lattice.meta.models/v1",
+ "note": "每个模型只登记它被谁引用、误差带多大。误差带不写，就等于没验证。",
+ "models": [
+  {"id": "MD-01", "name": "到厂价内核", "formula": "C = u/yld + freight + duty + insurance + inspect + carry + handling", "unit": "¥/件", "err": "±15%(L0)", "used_by": ["supply", "chain", "design", "universal"]},
+  {"id": "MD-02", "name": "最低运费", "formula": "freight = max(floor, billable_kg·rate)", "unit": "¥/批", "err": "±20%", "used_by": ["cost"]},
+  {"id": "MD-03", "name": "检验分摊", "formula": "inspect = max(15/qty, 1.2%·u)", "unit": "¥/件", "err": "±30%", "used_by": ["cost"]},
+  {"id": "MD-04", "name": "资金占用", "formula": "carry = u·6%·lead_days/365", "unit": "¥/件", "err": "±10%", "used_by": ["cost"]},
+  {"id": "MD-05", "name": "关键路径", "formula": "T = Σstage_days; 关键 = max(stage)", "unit": "天", "err": "认证±50%，其余±15%", "used_by": ["chain", "universal"]},
+  {"id": "MD-06", "name": "排队利用率", "formula": "ρ = λ/(c·μ); W = 1/(μ−λ)", "unit": "day", "err": "±25%", "used_by": ["chain"]},
+  {"id": "MD-07", "name": "学习曲线", "formula": "t_n = t_1·n^(−log2(1/LR)), LR≈85%", "unit": "h/件", "err": "±40%(仅量产段)", "used_by": ["chain"]},
+  {"id": "MD-08", "name": "单源可靠度", "formula": "R = Π(1−p_i); 单点率 = 单源件/总件", "unit": "—", "err": "—", "used_by": ["supply"]},
+  {"id": "MD-09", "name": "价格弹性", "formula": "ε = d ln p / d ln q ≈ −t_fixed/p", "unit": "—", "err": "±10%", "used_by": ["universal", "meta"]},
+  {"id": "MD-10", "name": "校准误差", "formula": "ECE = Σ|acc−conf|·n_bin/N", "unit": "—", "err": "—", "used_by": ["meta"]},
+  {"id": "MD-11", "name": "工艺覆盖率", "formula": "cov = 覆盖件数/总件数，按 8 工艺族×11 材料", "unit": "%", "err": "—", "used_by": ["domain", "lattice"]},
+  {"id": "MD-12", "name": "MoE 路由（元层）", "formula": "route = argmax_k g(x)·softmax(W_k x)", "unit": "—", "err": "—", "used_by": ["meta"]},
+  {"id": "MD-13", "name": "DFM 规则", "formula": "pass = ∧(x_i ≥ lo_i) over 12 rules", "unit": "—", "err": "—", "used_by": ["rules", "gate"]},
+  {"id": "MD-14", "name": "承诺-验证", "formula": "verify ⇔ sha256(payload)==commit ∧ (path,sig) valid", "unit": "—", "err": "—", "used_by": ["vault", "attest"]}
+ ]
+}

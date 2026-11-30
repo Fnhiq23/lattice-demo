@@ -1,0 +1,18 @@
+{
+ "id": "USR-COST-01",
+ "name": "我的材料价表",
+ "role": "cost",
+ "max_level": "A1",
+ "capabilities": [
+  "cost",
+  "quote"
+ ],
+ "forbidden": [
+  "sign",
+  "price_commit",
+  "publish",
+  "payment"
+ ],
+ "verifier": "python3 my_price_table_test.py",
+ "owner_note": "用我司 2026 采购价表替换内置中值；只出区间，不下最终价"
+}
