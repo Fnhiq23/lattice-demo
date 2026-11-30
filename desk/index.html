@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>格物 LATTICE · 桌面工作台</title>
+<style>
+:root{--bg:#06090f;--p:#0b1321;--bd:#172438;--ac:#4ce0c3;--sub:#8ea4bb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e8eff8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--bd);background:#080d16}
+.tag{color:var(--ac);font-size:10.5px;letter-spacing:.2em}
+.top h1{font-size:17px;margin:3px 0 0}
+.links a{color:#8fe3d2;text-decoration:none;font-size:12px;margin-left:14px}
+.main{display:grid;grid-template-columns:236px 1fr 300px;gap:0;min-height:calc(100vh - 62px)}
+@media(max-width:1000px){.main{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--bd)}}
+.left{border-right:1px solid var(--bd);padding:16px 14px}
+.side{padding:16px 16px;border-left:1px solid var(--bd);background:#080d16}
+h2{font-size:11.5px;letter-spacing:.14em;color:var(--ac);font-weight:600;margin:0 0 10px;text-transform:uppercase}
+.hint{font-size:11px;color:#6f849d}
+.ord{background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:10px 11px;margin-bottom:8px}
+.ord .n{font-size:13px;font-weight:600}
+.ord .m{font-size:11px;color:var(--sub);margin-top:2px}
+.ord .s{font-size:11px;color:var(--ac);margin-top:5px}
+.chip{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:20px;border:1px solid #2c5b50;color:var(--ac);margin-left:4px}
+.chip.warn{border-color:#6b4b26;color:#e0a45a}
+.mid{padding:16px 20px 26px}
+.gantt{background:var(--p);border:1px solid var(--bd);border-radius:12px;padding:14px 14px 8px;margin-top:6px}
+.ghead{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-bottom:8px}
+.lane{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin-bottom:5px}
+.lane .ln{font-size:11.5px;color:#cfe0f0;white-space:nowrap}
+.track{position:relative;height:20px;background:#0e1626;border-radius:5px;overflow:hidden}
+.bar{position:absolute;top:0;height:20px;border-radius:4px;font-size:10px;line-height:20px;padding:0 4px;white-space:nowrap;overflow:hidden;color:#eaf4ff}
+.b-laser{background:#1f4e7a}.b-weld{background:#3a6a3f}.b-amr{background:#4a3a6a}
+.b-qc{background:#7a4f1f}.b-hum{background:#5a2f3f}.b-sign{background:transparent;border:1px dashed #e08a5a;color:#e08a5a}
+.axis{display:grid;grid-template-columns:96px 1fr;gap:8px;margin-top:6px;font-size:10px;color:#6f849d}
+.ticks{display:flex;justify-content:space-between}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:9px 10px}
+.kpi .l{font-size:10.5px;color:var(--sub)}
+.kpi .v{font-size:17px;font-weight:700;color:#fff;margin-top:1px}
+.kpi .v.f{font-size:12.5px;color:var(--ac);font-weight:600}
+.a-card{background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:12.2px}
+.a-card .who{font-size:10.5px;color:var(--ac);letter-spacing:.06em}
+.a-card .txt{color:#d7e3f0;margin-top:3px;line-height:1.6}
+.a-card .why{font-size:10.5px;color:#6f849d;margin-top:3px}
+.log{font-size:11.5px;line-height:1.9}
+.log div{border-bottom:1px solid #131f33;padding:3px 0;color:#cfe0f0}
+.log .bad{color:#e08a5a}
+.foot{margin-top:16px;font-size:10.5px;color:#6f849d;border-top:1px solid var(--bd);padding-top:10px;line-height:1.9}
+code{background:#0e1626;padding:1px 5px;border-radius:4px;color:#8fe3d2;font-size:11px}
+</style>
+</head>
+<body>
+<div class='top'>
+  <div><div class='tag'>GEWU / LATTICE · DESKTOP</div><h1>排产工作台 · 支架 100 件</h1></div>
+  <div class='links'><a href='../ends/'>各端</a><a href='../m/'>手机版</a><a href='../hmi/'>车间大屏</a><a href='../brain/'>内核</a></div>
+</div>
+
+<div class='main'>
+  <div class='left'>
+    <h2>在制订单</h2>
+    <div class='ord'>
+      <div class='n'>ORD-BRK-100</div>
+      <div class='m'>钣金支架 · 100 件 · 交期 D+1</div>
+      <div class='s'>11,480s · 瓶颈 QC-1 <span class='chip'>运行中</span></div>
+    </div>
+    <div class='ord'>
+      <div class='n'>ORD-MED-200</div>
+      <div class='m'>医疗外壳 · 200 件 · 交期 D+2</div>
+      <div class='s'>34,760s · 瓶颈 CNC-2 <span class='chip warn'>排队</span></div>
+    </div>
+    <h2 style='margin-top:18px'>操作</h2>
+    <div class='hint'>改批量 → 重排；<br>改交期 → 重排；<br>加资源 → 重排。<br>每次重排都会重算安全门。</div>
+    <h2 style='margin-top:18px'>今天的分歧</h2>
+    <div class='hint'>加 QC 还是加激光？<br>Agent 建议加 QC（−2,600s），激光提速只 −1,420s。</div>
+  </div>
+
+  <div class='mid'>
+    <h2>甘特（按 11,480s 等比，取自内核实跑）</h2>
+    <div class='gantt'>
+      <div class='ghead'><span>资源 / 区域</span><span>0s → 11,480s</span></div>
+      <div id='g'></div>
+      <div class='axis'><div></div><div class='ticks'><span>0</span><span>2,870</span><span>5,740</span><span>8,610</span><span>11,480s</span></div></div>
+    </div>
+
+    <div class='kpis'>
+      <div class='kpi'><div class='l'>Makespan</div><div class='v'>11,480s</div></div>
+      <div class='kpi'><div class='l'>瓶颈</div><div class='v f'>QC-1 质检</div></div>
+      <div class='kpi'><div class='l'>安全拦截</div><div class='v'>3 / 3 拒</div></div>
+      <div class='kpi'><div class='l'>签核缺口</div><div class='v f'>1（A4 人）</div></div>
+    </div>
+
+    <div class='foot'>
+      图上每一段都是一个 <code>Task</code>：原子 + 数量 + 区域 + 公差。人做保养占 600s，激光首刀因此被推到 600s 后——这不是画出来的，是调度器按「区域互斥 + 前置 + 人优先」算出来的。<br>
+      批量改 200 件：焊接需 10 炉、QC 翻倍，makespan 跳到 17,980s，瓶颈仍是 QC-1。
+    </div>
+  </div>
+
+  <div class='side'>
+    <h2>Agent 建议</h2>
+    <div class='a-card'>
+      <div class='who'>SCHED-06 · 排产</div>
+      <div class='txt'>先加 1 台 QC-1，再考虑激光。加 QC −2,600s，激光提速 20% 只 −1,420s。</div>
+      <div class='why'>依据：QC 负载 100%，激光负载 70%</div>
+    </div>
+    <div class='a-card'>
+      <div class='who'>SAFE-07 · 安全门（有否决权）</div>
+      <div class='txt'>3 次越界全部拒绝：超载 1、公差 1、Agent 代签 1。</div>
+      <div class='why'>S1 区域 / S2 载荷公差 / S3 代签</div>
+    </div>
+    <div class='a-card'>
+      <div class='who'>SIGN-08 · 签核协调</div>
+      <div class='txt'>只排不签：本轮留 1 个 A4 缺口给工艺负责人。</div>
+      <div class='why'>Agent 不代签，硬门</div>
+    </div>
+    <h2 style='margin-top:16px'>安全门流水</h2>
+    <div class='log'>
+      <div><b>00:00</b> 保养任务占 cellB，区域锁</div>
+      <div class='bad'><b>04:12</b> S2_OVERLOAD 拒：载荷 1.4×</div>
+      <div class='bad'><b>04:13</b> S2_TOLERANCE 拒：±0.05 无基准</div>
+      <div class='bad'><b>09:40</b> S3_AGENT_SIGN 拒：Agent 代签</div>
+      <div><b>11:20</b> 台账追加，哈希链 +1</div>
+    </div>
+    <h2 style='margin-top:16px'>台账</h2>
+    <div class='hint'>35 单元 · 34 A0 + 1 A4<br>接管率 2.86% · 一次通过 100%<br>末块 <code>…c41</code></div>
+  </div>
+</div>
+
+<script>
+var T=[
+ {l:'人 · 保养',c:'b-hum',s:0,e:600,t:'保养 600s（人）'},
+ {l:'激光 · cellA',c:'b-laser',s:600,e:2200,t:'切 批1 20件'},
+ {l:'激光 · cellA',c:'b-laser',s:2200,e:3800,t:'切 批2'},
+ {l:'激光 · cellA',c:'b-laser',s:3800,e:5400,t:'切 批3'},
+ {l:'激光 · cellA',c:'b-laser',s:5400,e:7000,t:'切 批4'},
+ {l:'激光 · cellA',c:'b-laser',s:7000,e:8600,t:'切 批5'},
+ {l:'焊接 · cellB',c:'b-weld',s:2200,e:2720,t:'焊 批1 20件'},
+ {l:'焊接 · cellB',c:'b-weld',s:3800,e:4320,t:'焊 批2'},
+ {l:'焊接 · cellB',c:'b-weld',s:5400,e:5920,t:'焊 批3'},
+ {l:'焊接 · cellB',c:'b-weld',s:7000,e:7520,t:'焊 批4'},
+ {l:'焊接 · cellB',c:'b-weld',s:8600,e:9120,t:'焊 批5'},
+ {l:'AMR-1 · cellC',c:'b-amr',s:2200,e:2500,t:'搬运 b1'},
+ {l:'AMR-1 · cellC',c:'b-amr',s:3800,e:4100,t:'搬运 b2'},
+ {l:'AMR-1 · cellC',c:'b-amr',s:5400,e:5700,t:'搬运 b3'},
+ {l:'AMR-1 · cellC',c:'b-amr',s:7000,e:7300,t:'搬运 b4'},
+ {l:'AMR-1 · cellC',c:'b-amr',s:8600,e:8900,t:'搬运 b5'},
+ {l:'AMR-1 · cellC',c:'b-amr',s:9120,e:9420,t:'入库搬运'},
+ {l:'QC-1 · cellD',c:'b-qc',s:9420,e:9832,t:'全检 b1'},
+ {l:'QC-1 · cellD',c:'b-qc',s:9832,e:10244,t:'全检 b2'},
+ {l:'QC-1 · cellD',c:'b-qc',s:10244,e:10656,t:'全检 b3'},
+ {l:'QC-1 · cellD',c:'b-qc',s:10656,e:11068,t:'全检 b4'},
+ {l:'QC-1 · cellD',c:'b-qc',s:11068,e:11480,t:'全检 b5'},
+ {l:'签核 · 人',c:'b-sign',s:11480,e:11980,t:'等 A4 人签（不计工期）'}
+];
+var M=11480,g=document.getElementById('g'),lanes={};
+T.forEach(function(x){ (lanes[x.l]=lanes[x.l]||[]).push(x); });
+Object.keys(lanes).forEach(function(k){
+ var row=document.createElement('div');row.className='lane';
+ row.innerHTML="<div class='ln'>"+k+"</div><div class='track'></div>";
+ var tr=row.querySelector('.track');
+ lanes[k].forEach(function(x){
+   var b=document.createElement('div');b.className='bar '+x.c;
+   b.style.left=(x.s/M*100)+'%';b.style.width=(Math.max(0.6,(x.e-x.s)/M*100))+'%';
+   b.title=x.t+' · '+x.s+'→'+x.e+'s';b.textContent=x.t;
+   tr.appendChild(b);
+ });
+ g.appendChild(row);
+});
+</script>
+</body></html>

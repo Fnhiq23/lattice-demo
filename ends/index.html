@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>格物 LATTICE · 各端体验版</title>
+<style>
+body{margin:0;background:#06090f;color:#e8eff8;font:16px/1.75 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:860px;margin:0 auto;padding:30px 16px 46px}
+.tag{color:#4ce0c3;font-size:11px;letter-spacing:.22em}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}
+.sub{color:#93a7bd;font-size:13.5px}
+.grid{margin-top:22px;display:grid;gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+a.card{display:block;text-decoration:none;background:#0b1321;border:1px solid #172438;border-radius:12px;padding:14px 15px;color:#e8eff8}
+a.card:hover{border-color:#2c5b50;transform:translateY(-1px)}
+a.card .k{font-size:10.5px;color:#4ce0c3;letter-spacing:.14em}
+a.card .t{font-size:15.5px;font-weight:600;color:#fff;margin-top:3px}
+a.card .d{font-size:12.6px;color:#8ea4bb;margin-top:5px}
+a.card .m{font-size:11.5px;color:#4ce0c3;margin-top:7px}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:12.4px}
+th,td{border-bottom:1px solid #172438;padding:7px 6px;text-align:left;vertical-align:top}
+th{color:#4ce0c3;font-weight:600;font-size:11.5px;letter-spacing:.06em}
+td.ok{color:#4ce0c3}td.no{color:#e08a5a}
+.foot{margin-top:28px;padding-top:13px;border-top:1px solid #172438;color:#7f93ad;font-size:11px;line-height:2}
+.nav{font-size:12px;margin-top:6px}
+.nav a{color:#8fe3d2;text-decoration:none;margin-right:10px}
+</style>
+</head>
+<body><div class='w'>
+<div class='tag'>GEWU / LATTICE · 多端体验 · pub-2026-11-30</div>
+<h1>同一个内核，六个端。</h1>
+<p class='sub'>后端只有一套（内核 + Agent 集群 + 台账），端只决定「谁在看、谁在签、谁在拦」。<br>
+每端都是可点的静态体验版：<b style="color:#4ce0c3">数字取自 core 实跑，操作不落库</b>。</p>
+<div class='nav'><a href='../'>← 首页</a><a href='../brain/'>内核</a><a href='../agents/'>Agent 集群</a><a href='../connect/'>接通台</a></div>
+
+<div class='grid'>
+<a class='card' href='../m/'>
+  <div class='k'>01 / MOBILE H5</div>
+  <div class='t'>手机端 · 报价、体检、排产三屏</div>
+  <div class='d'>客户或销售在车间门口用：说数量、看交期、看瓶颈。竖屏单列，扫码即用，不装 App。</div>
+  <div class='m'>开手机版 →</div>
+</a>
+<a class='card' href='../desk/'>
+  <div class='k'>02 / DESKTOP</div>
+  <div class='t'>桌面工作台 · 甘特 + Agent 侧栏</div>
+  <div class='d'>计划员的主界面：左任务流、中甘特、右 Agent 建议与安全门日志。三栏，宽屏优先。</div>
+  <div class='m'>开桌面版 →</div>
+</a>
+<a class='card' href='../hmi/'>
+  <div class='k'>03 / HMI · 大屏</div>
+  <div class='t'>车间看板 · 深色、大字号、只读</div>
+  <div class='d'>挂在产线电视上：在制、瓶颈、区域互斥、拦截流水。1920×1080 设计，手机也能看。</div>
+  <div class='m'>开车间大屏 →</div>
+</a>
+<a class='card' href='../mini/'>
+  <div class='k'>04 / MINI &amp; IM</div>
+  <div class='t'>小程序 / 飞书卡片 · 对话式下单</div>
+  <div class='d'>不打开系统，在聊天里发一句「100 件支架」。回一张卡：工期、瓶颈、报价区间、下一步。</div>
+  <div class='m'>开对话版 →</div>
+</a>
+<a class='card' href='../api/'>
+  <div class='k'>05 / OPEN API</div>
+  <div class='t'>开放接口 · 七个端点 + curl</div>
+  <div class='d'>给集成商用：manifest、排产、Agent 校验、台账验签。示例为私有网关实跑返回。</div>
+  <div class='m'>看接口 →</div>
+</a>
+<a class='card' href='../demo/step.html'>
+  <div class='k'>06 / BROWSER-ONLY</div>
+  <div class='t'>网页体检 · 图纸不出本机</div>
+  <div class='d'>拖 STEP 进来，浏览器内解析壁厚/孔深/公差，不上传。这是最轻的一端：零安装、零上传。</div>
+  <div class='m'>开体检页 →</div>
+</a>
+</div>
+
+<table>
+<tr><th>端</th><th>谁在用</th><th>能真做什么</th><th>现在能不能真用</th></tr>
+<tr><td>手机 H5</td><td>销售 / 客户 / 厂长</td><td>问交期、看瓶颈、发起体检</td><td class='ok'>可（只读，不落单）</td></tr>
+<tr><td>桌面工作台</td><td>计划员 / 工艺</td><td>看甘特、改批量、读拦截</td><td class='ok'>可（无后端时降级为样例）</td></tr>
+<tr><td>车间大屏</td><td>班组长 / 巡检</td><td>盯瓶颈与安全门</td><td class='no'>样例；真接需 OPC-UA 网关</td></tr>
+<tr><td>小程序 / IM</td><td>客户 / 采购</td><td>对话下单、收回执</td><td class='no'>样例；真发需商户号与资质</td></tr>
+<tr><td>开放 API</td><td>集成商 / MES</td><td>排产、校验、验签</td><td class='no'>样例；真调需内网 token</td></tr>
+<tr><td>网页体检</td><td>任何人</td><td>STEP 本地解析</td><td class='ok'>可（纯前端）</td></tr>
+</table>
+
+<div class='foot'>
+同一个 backend：<code>/api/kernel/plan</code> 给排产、<code>/api/agents/validate</code> 给席位校验、<code>/api/ledger/verify</code> 给哈希链。<br>
+端只做三件事的排列组合：<b>看</b>（只读看板）、<b>提</b>（发起请求）、<b>签</b>（人签核；Agent 永不代签，S3 硬门）。<br>
+体验版 · 源码总仓已关闭 · 水印 LATTICE-CANARY-7f3a，转载须保留
+</div>
+</div></body></html>

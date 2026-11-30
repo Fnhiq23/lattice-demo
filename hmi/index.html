@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>格物 LATTICE · 车间看板</title>
+<style>
+:root{--bg:#04070c;--p:#0a1220;--bd:#16233a;--ac:#4ce0c3;--warn:#e0a45a;--sub:#7f93ad}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#0b1b2a,#04070c 60%);color:#e8eff8;font:16px/1.5 -apple-system,'PingFang SC',sans-serif;min-height:100vh}
+.w{max-width:1500px;margin:0 auto;padding:16px 20px 10px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--bd);padding-bottom:9px}
+.tag{color:var(--ac);font-size:11px;letter-spacing:.24em}
+.hd h1{font-size:23px;margin:3px 0 0;font-weight:600;letter-spacing:.02em}
+.hd .r{text-align:right}
+.clock{font-size:26px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.hd .r .s{font-size:11px;color:var(--sub)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.mid{grid-template-columns:1fr !important}}
+.k{background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:11px 12px;position:relative;overflow:hidden}
+.k .l{font-size:11px;color:var(--sub);letter-spacing:.08em}
+.k .v{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+.k .v small{font-size:12px;color:var(--sub);font-weight:400;margin-left:3px}
+.k .b{font-size:10.5px;color:var(--ac);margin-top:2px}
+.k.w .v{color:var(--warn)}.k.w .b{color:var(--warn)}
+.k::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac);opacity:.5}
+.k.w::after{background:var(--warn)}
+.mid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:12px}
+.box{background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:11px 13px}
+h2{font-size:11px;letter-spacing:.16em;color:var(--ac);margin:0 0 9px;font-weight:600}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.z{border:1px solid #1d2f49;border-radius:8px;padding:9px 10px;background:#0c1728;position:relative}
+.z .n{font-size:12px;color:#cfe0f0}
+.z .st{font-size:11px;margin-top:3px;color:var(--ac)}
+.z.busy{border-color:#2c5b50;box-shadow:inset 0 0 20px rgba(76,224,195,.06)}
+.z.lock{border-color:#6b4b26}
+.z .bar{height:4px;background:#12203a;border-radius:3px;margin-top:7px;overflow:hidden}
+.z .bar i{display:block;height:4px;background:var(--ac);width:0;transition:width .6s}
+.z.lock .bar i{background:var(--warn)}
+.ev{font-size:12.3px;max-height:246px;overflow:hidden;position:relative}
+.ev .row{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid #101c30;animation:in .5s}
+.ev .row i{font-style:normal;color:#5d7591;font-size:11px}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ev .bad{color:var(--warn)}
+.tick{margin-top:12px;border-top:1px solid var(--bd);padding-top:8px;display:flex;gap:14px;align-items:center;font-size:12.5px;overflow:hidden;white-space:nowrap}
+.tick .lb{color:var(--warn);font-size:11px;letter-spacing:.1em;flex:none}
+.tick .run{display:inline-block;animation:slide 26s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.foot{margin-top:8px;font-size:10.5px;color:#4e637c;display:flex;justify-content:space-between}
+</style>
+</head>
+<body><div class='w'>
+<div class='hd'>
+  <div><div class='tag'>LINE B · CELL A/B/C/D · READ-ONLY</div><h1>支架线在制看板</h1></div>
+  <div class='r'><div class='clock' id='ck'>--:--:--</div><div class='s' id='dt'>班组 A · 只读端</div></div>
+</div>
+
+<div class='kpis'>
+  <div class='k'><div class='l'>在制</div><div class='v'>100<small>件</small></div><div class='b'>ORD-BRK-100</div></div>
+  <div class='k'><div class='l'>剩余</div><div class='v' id='left'>3.2<small>h</small></div><div class='b'>11,480s 总工期</div></div>
+  <div class='k w'><div class='l'>瓶颈</div><div class='v'>QC-1</div><div class='b'>负载 100% · 建议加机</div></div>
+  <div class='k'><div class='l'>一次通过</div><div class='v'>100<small>%</small></div><div class='b'>34 个 A0 单元无返工</div></div>
+  <div class='k w'><div class='l'>安全拦截</div><div class='v'>3<small>次</small></div><div class='b'>全部拒绝 · 0 放行</div></div>
+</div>
+
+<div class='mid'>
+  <div class='box'>
+    <h2>区域与资源</h2>
+    <div class='zones'>
+      <div class='z busy'><div class='n'>CELL A · 激光</div><div class='st'>切 批3 · 运行中</div><div class='bar'><i style='width:62%'></i></div></div>
+      <div class='z busy'><div class='n'>CELL B · 焊接</div><div class='st'>炉 2/5 · 20 件</div><div class='bar'><i style='width:40%'></i></div></div>
+      <div class='z busy'><div class='n'>CELL C · AMR-1</div><div class='st'>搬运中 · 互斥已生效</div><div class='bar'><i style='width:28%'></i></div></div>
+      <div class='z lock'><div class='n'>CELL D · QC-1</div><div class='st'>排队 5 批 · 瓶颈</div><div class='bar'><i style='width:100%'></i></div></div>
+    </div>
+    <h2 style='margin-top:12px'>人机分配</h2>
+    <div style='font-size:12.3px;color:#cfe0f0;line-height:2'>
+      人做保养 600s → 激光首刀 600s 后 &nbsp;<span style='color:var(--ac)'>按区域锁</span><br>
+      A0 单元 34 个由 Agent 执行 &nbsp;<span style='color:var(--ac)'>接管率 2.86%</span><br>
+      A4 签核 1 个 &nbsp;<span style='color:var(--warn)'>等人，不等 Agent</span>
+    </div>
+  </div>
+  <div class='box'>
+    <h2>事件流（最近 9 条）</h2>
+    <div class='ev' id='ev'>
+      <div class='row'><i>09:40</i><span class='bad'>S3_AGENT_SIGN 拒绝：Agent 请求代签，永久禁用</span></div>
+      <div class='row'><i>08:12</i><span>QC-1 队列 3 批，预计尾部 11,480s</span></div>
+      <div class='row'><i>07:55</i><span>AMR-1 入库搬运，cellC 互斥解除</span></div>
+      <div class='row'><i>06:30</i><span>焊接 炉 5 完成，20 件，公差按工序取 0.2mm</span></div>
+      <div class='row'><i>05:10</i><span class='bad'>S2_OVERLOAD 拒绝：夹具 1.4× 额定载荷</span></div>
+      <div class='row'><i>04:58</i><span class='bad'>S2_TOLERANCE 拒绝：±0.05 无基准，不可制造</span></div>
+      <div class='row'><i>03:20</i><span>三种方言归一：(cut,25,±0.1) 三路一致</span></div>
+      <div class='row'><i>01:40</i><span>切 批3 开始，20 件</span></div>
+      <div class='row'><i>00:00</i><span>保养任务占 cellB，区域加锁 600s</span></div>
+    </div>
+  </div>
+</div>
+
+<div class='tick'>
+  <span class='lb'>提示</span>
+  <span class='run'>本端只读：不提供启停、不提供改单、不提供签核 · 所有拦截均记入哈希链台账 · 瓶颈 QC-1：加 QC 比买激光机先做 · 体验版为实跑数据的静态回放 · 本端只读：不提供启停、不提供改单、不提供签核 · 所有拦截均记入哈希链台账 · 瓶颈 QC-1：加 QC 比买激光机先做 · 体验版为实跑数据的静态回放 · </span>
+</div>
+<div class='foot'><span>体验版 · 源码总仓已关闭 · 水印 LATTICE-CANARY-7f3a</span><span>1920×1080 设计 · 手机竖屏自动重排</span></div>
+</div>
+<script>
+(function(){
+ var t0=new Date();
+ function p(n){return (n<10?'0':'')+n}
+ function tick(){
+  var d=new Date();
+  document.getElementById('ck').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  document.getElementById('dt').textContent='班组 A · 只读端 · '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  var el=(d-t0)/1000, left=Math.max(0,11480-(el*40));
+  document.getElementById('left').innerHTML=(left/3600).toFixed(1)+'<small>h</small>';
+ }
+ tick();setInterval(tick,1000);
+})();
+</script>
+</body></html>

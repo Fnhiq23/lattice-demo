@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>格物 LATTICE · 手机端体验</title>
+<style>
+:root{--bg:#06090f;--p:#0b1321;--bd:#172438;--ac:#4ce0c3;--sub:#8ea4bb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e8eff8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:460px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;background:rgba(6,9,15,.94);backdrop-filter:blur(8px);padding:12px 0 10px;z-index:9;border-bottom:1px solid var(--bd)}
+.tag{color:var(--ac);font-size:10.5px;letter-spacing:.2em}
+h1{font-size:19px;margin:4px 0 0}
+h1 a{color:var(--sub);font-size:12px;text-decoration:none;font-weight:400;float:right;margin-top:4px}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tab{flex:1;text-align:center;padding:7px 0;border-radius:9px;background:#0e1626;border:1px solid var(--bd);font-size:12.5px;color:var(--sub)}
+.tab.on{background:#10251f;border-color:#2c5b50;color:var(--ac);font-weight:600}
+.panel{display:none;margin-top:14px}
+.panel.on{display:block}
+.card{background:var(--p);border:1px solid var(--bd);border-radius:12px;padding:13px 14px;margin-bottom:10px}
+.lab{font-size:11.5px;color:var(--sub);letter-spacing:.06em}
+.pick{display:flex;gap:8px;margin-top:8px}
+.pick div{flex:1;padding:10px;border-radius:9px;border:1px solid var(--bd);background:#0e1626;font-size:13px;text-align:center}
+.pick div.on{border-color:#2c5b50;background:#10251f;color:var(--ac)}
+input[type=range]{width:100%;margin:14px 0 2px;accent-color:#4ce0c3}
+.qty{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub)}
+.big{font-size:30px;font-weight:700;color:#fff;letter-spacing:-.5px}
+.big small{font-size:13px;color:var(--sub);font-weight:400;margin-left:4px}
+.rows{margin-top:8px}
+.kv{display:flex;justify-content:space-between;font-size:12.8px;padding:3px 0;color:#cfe0f0;border-bottom:1px dashed #16233a}
+.kv:last-child{border:0}
+.kv span{color:var(--sub)}
+.kv b{color:var(--ac);font-weight:600}
+.bd{font-size:11px;color:#e0a45a;margin-top:8px;line-height:1.6}
+.btn{display:block;width:100%;margin-top:9px;padding:11px;border:0;border-radius:10px;background:var(--ac);color:#04231d;font-size:14px;font-weight:700}
+.btn.ghost{background:#0e1626;color:var(--ac);border:1px solid #2c5b50;font-weight:500}
+.note{font-size:11px;color:#6f849d;margin-top:8px;line-height:1.7}
+.ev{display:flex;gap:8px;font-size:12.2px;padding:6px 0;border-bottom:1px solid #131f33}
+.ev i{color:#6f849d;font-style:normal;min-width:44px;font-size:11px}
+.ev em{font-style:normal;color:var(--ac)}
+.ev .rej{color:#e08a5a}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#10251f;border:1px solid #2c5b50;color:#e8eff8;font-size:12.5px;padding:9px 15px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{margin-top:18px;color:#6f849d;font-size:10.5px;line-height:1.9;border-top:1px solid var(--bd);padding-top:10px}
+</style>
+</head>
+<body><div class='w'>
+<div class='top'>
+<div class='tag'>GEWU / LATTICE · MOBILE</div>
+<h1>车间门口，问一句交期<a href='../ends/'>各端</a></h1>
+<div class='tabs'>
+  <div class='tab on' data-p='p1'>报价</div>
+  <div class='tab' data-p='p2'>体检</div>
+  <div class='tab' data-p='p3'>排产</div>
+</div>
+</div>
+
+<div class='panel on' id='p1'>
+  <div class='card'>
+    <div class='lab'>① 选品类</div>
+    <div class='pick'>
+      <div class='on' data-d='bracket'>钣金支架</div>
+      <div data-d='medical'>医疗外壳</div>
+    </div>
+    <div class='lab' style='margin-top:14px'>② 批量</div>
+    <input id='q' type='range' min='50' max='400' step='10' value='100'>
+    <div class='qty'><span>50 件</span><span id='qv'><b style='color:#fff'>100</b> 件</span><span>400 件</span></div>
+  </div>
+
+  <div class='card'>
+    <div class='lab'>③ 回来的是什么</div>
+    <div class='big' id='ms'>11,480<small>秒 · 3.2 小时</small></div>
+    <div class='rows'>
+      <div class='kv'><span>瓶颈工序</span><b id='bn'>QC-1 质检</b></div>
+      <div class='kv'><span>拆批</span><b id='bt'>焊接 5 批 × 20 件</b></div>
+      <div class='kv'><span>人时占用</span><b id='ht'>1.8 分钟 / 单</b></div>
+      <div class='kv'><span>安全门</span><b>0 违规</b></div>
+      <div class='kv'><span>报价区间</span><b>±15%（需工审）</b></div>
+    </div>
+    <div class='bd' id='bd'>含 600s 人做保养：激光首刀被推到 600s 之后。这是真实调度结果，不是理论值。</div>
+    <button class='btn' onclick='toast("体验版不下单：真单需 A4 人签核 + 工审报价")'>生成报价单</button>
+    <button class='btn ghost' onclick='toast("已记录意向：体检（体验版不落库，不代发邮件）")'>预约图纸体检</button>
+    <div class='note'>数字取自内核实跑批量扫描：50/100/200/400 件 → 7,480 / 10,880 / 17,980 / 34,280 秒（不含保养）。滑块在实测点之间线性插值。</div>
+  </div>
+</div>
+
+<div class='panel' id='p2'>
+  <div class='card'>
+    <div class='lab'>图纸体检 · 三种做法</div>
+    <div class='kv'><span>① 浏览器本地</span><b>STEP 不上传</b></div>
+    <div class='kv'><span>② 私域批量</span><b>走内网网关</b></div>
+    <div class='kv'><span>③ 人工工审</span><b>工程师 2 小时</b></div>
+    <button class='btn' onclick="location.href='../demo/step.html'">打开本地体检页</button>
+    <div class='bd'>体检给的是「可制造性风险清单」：壁厚、孔深比、公差链、需专用工装项。不给假报价，不承诺交期。</div>
+  </div>
+  <div class='card'>
+    <div class='lab'>典型结论长这样</div>
+    <div class='ev'><i>R-1</i><span>壁厚 1.2mm &lt; 建议 1.5mm（钣金折弯）</span></div>
+    <div class='ev'><i>R-2</i><span>孔深/直径 = 4.6，超 3 倍需先钻后铰</span></div>
+    <div class='ev'><i>R-3</i><span>两处 ±0.05 公差无基准，需补基准标注</span></div>
+    <div class='note'>以上为样例输出格式；真实结论随图纸变化。</div>
+  </div>
+</div>
+
+<div class='panel' id='p3'>
+  <div class='card'>
+    <div class='lab'>当前这批（100 件支架）</div>
+    <div class='ev'><i>0s</i><span>人做保养 <em>600s</em>，激光单元锁定</span></div>
+    <div class='ev'><i>600s</i><span>激光切 批1–5，20 件/批</span></div>
+    <div class='ev'><i>8,600s</i><span>焊接 20 件/炉，5 炉串行</span></div>
+    <div class='ev'><i>10,880s</i><span>全检排队，<em>QC-1 成瓶颈</em></span></div>
+    <div class='ev'><i>11,480s</i><span>签核缺口：等 A4 人签，Agent 不代签</span></div>
+    <button class='btn ghost' onclick="location.href='../desk/'">看桌面甘特</button>
+  </div>
+  <div class='card'>
+    <div class='lab'>如果加急，先动哪里</div>
+    <div class='kv'><span>加 1 台 QC</span><b>−2,600s</b></div>
+    <div class='kv'><span>焊接改 25/炉</span><b>−520s</b></div>
+    <div class='kv'><span>激光提速 20%</span><b>−1,420s</b></div>
+    <div class='bd'>结论：瓶颈在质检不在切削。先加 QC 比买新激光机划算——这正是「排产先于采购」的意义。</div>
+  </div>
+</div>
+
+<div class='foot'>体验版 · 只读、不落库、不代签 · 源码总仓已关闭<br>水印 LATTICE-CANARY-7f3a，转载须保留</div>
+</div>
+<div class='toast' id='t'></div>
+<script>
+var P={bracket:[[50,7480],[100,10880],[200,17980],[400,34280]],
+       medical:[[50,13460],[100,20260],[200,34160],[400,61960]]};
+var cur='bracket';
+function interp(pts,x){for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1];if(x>=a[0]&&x<=b[0]){var t=(x-a[0])/(b[0]-a[0]);return a[1]+t*(b[1]-a[1]);}}return pts[pts.length-1][1];}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function upd(){var q=+document.getElementById('q').value;document.getElementById('qv').innerHTML='<b style="color:#fff">'+q+'</b> 件';
+ var s=interp(P[cur],q);document.getElementById('ms').innerHTML=fmt(s)+'<small>秒 · '+(s/3600).toFixed(1)+' 小时</small>';
+ var bn=cur==='bracket'?'QC-1 质检':'CNC-2 加工';
+ document.getElementById('bn').textContent=bn;
+ document.getElementById('bt').textContent=cur==='bracket'?'焊接 5 批 × 20 件':'CNC 4 批 × 50 件';
+ document.getElementById('bd').textContent=cur==='bracket'
+  ?'含 600s 人做保养：激光首刀被推到 600s 之后。这是真实调度结果，不是理论值。'
+  :'医疗外壳共用 AMR-1 搬运行，CNC-2 是硬瓶颈；200 件基准 34,760s（含保养）。';
+}
+document.querySelectorAll('.pick div').forEach(function(d){d.onclick=function(){
+ document.querySelectorAll('.pick div').forEach(function(x){x.classList.remove('on')});d.classList.add('on');cur=d.dataset.d;upd();};});
+document.getElementById('q').oninput=upd;
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){
+ document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+ document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+ document.getElementById(t.dataset.p).classList.add('on');};});
+function toast(m){var t=document.getElementById('t');t.textContent=m;t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('on')},2600);}
+upd();
+</script></body></html>

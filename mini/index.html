@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>格物 LATTICE · 对话式下单（小程序 / IM）</title>
+<style>
+:root{--bg:#05080e;--p:#0b1321;--bd:#172438;--ac:#4ce0c3;--sub:#8ea4bb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e8eff8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:460px;margin:0 auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom))}
+.hd{display:flex;align-items:center;gap:9px;padding:6px 4px 12px;border-bottom:1px solid var(--bd)}
+.av{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#4ce0c3,#1f6f7a);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#04231d}
+.hd .n{font-size:14px;font-weight:600}
+.hd .st{font-size:10.5px;color:var(--sub)}
+.hd a{margin-left:auto;font-size:11px;color:#8fe3d2;text-decoration:none}
+.chat{padding:14px 2px 0;min-height:60vh}
+.msg{margin-bottom:11px;display:flex;gap:7px;opacity:0;transform:translateY(8px);transition:.35s}
+.msg.on{opacity:1;transform:none}
+.msg .bub{max-width:86%;padding:9px 12px;border-radius:12px;font-size:13.4px;line-height:1.65;background:#142034;border:1px solid #1d2f49}
+.msg.me{flex-direction:row-reverse}
+.msg.me .bub{background:#10251f;border-color:#2c5b50}
+.cardmsg{background:var(--p);border:1px solid #2c5b50;border-radius:13px;padding:0;overflow:hidden;max-width:92%}
+.cardmsg .h{background:#0f2a23;padding:8px 12px;font-size:12px;color:var(--ac);letter-spacing:.06em;display:flex;justify-content:space-between}
+.cardmsg .bd{padding:11px 12px 12px}
+.cardmsg .t{font-size:15px;font-weight:700;color:#fff}
+.cardmsg .r{margin-top:7px}
+.cardmsg .r div{display:flex;justify-content:space-between;font-size:12.2px;padding:2.5px 0;color:#cfe0f0}
+.cardmsg .r div span{color:var(--sub)}
+.cardmsg .r div b{color:var(--ac);font-weight:600}
+.cardmsg .warn{font-size:10.5px;color:#e0a45a;margin-top:7px;line-height:1.6}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts button{flex:1;min-width:88px;padding:8px 6px;font-size:12px;border-radius:9px;border:1px solid #2c5b50;background:#0e1626;color:var(--ac)}
+.acts button.pri{background:var(--ac);color:#04231d;border:0;font-weight:700}
+.typ{display:flex;gap:4px;padding:9px 12px;background:#142034;border:1px solid #1d2f49;border-radius:12px;width:52px}
+.typ i{width:5px;height:5px;border-radius:50%;background:#4ce0c3;animation:bl 1s infinite}
+.typ i:nth-child(2){animation-delay:.2s}.typ i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.qr{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;border-top:1px solid var(--bd);margin-top:10px}
+.chip{flex:none;font-size:11.5px;padding:6px 11px;border-radius:16px;background:#0e1626;border:1px solid var(--bd);color:var(--sub)}
+.chip.on{color:var(--ac);border-color:#2c5b50}
+.inp{display:flex;gap:7px;margin-top:8px}
+.inp input{flex:1;background:#0e1626;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;color:#e8eff8;font-size:13px;outline:none}
+.inp button{padding:0 15px;border-radius:10px;border:0;background:var(--ac);color:#04231d;font-weight:700;font-size:13px}
+.note{margin-top:12px;font-size:10.5px;color:#6f849d;line-height:1.9}
+</style>
+</head>
+<body><div class='w'>
+<div class='hd'>
+  <div class='av'>格</div>
+  <div><div class='n'>格物报价助手</div><div class='st'>小程序 / 飞书卡片 · 对话即下单</div></div>
+  <a href='../ends/'>各端</a>
+</div>
+
+<div class='chat' id='c'>
+  <div class='msg me'><div class='bub'>100 件钣金支架，明天要，能做吗？</div></div>
+</div>
+
+<div class='qr'>
+  <div class='chip on' data-q='那 200 件呢？'>那 200 件呢？</div>
+  <div class='chip' data-q='瓶颈在哪？'>瓶颈在哪？</div>
+  <div class='chip' data-q='先给我看图纸体检'>先看图纸体检</div>
+  <div class='chip' data-q='报价能再低点吗'>报价能再低点吗</div>
+</div>
+<div class='inp'><input id='i' placeholder='说数量、说交期，或发一句人话'><button onclick='say()'>发送</button></div>
+
+<div class='note'>
+这条链路真实存在：<b>Agent 拆槽位 → 调内核排产 → 安全门检查 → 出卡片</b>，人只做最后一签。<br>
+体验版不落单、不收款、不代发消息；卡片按钮只弹提示。<br>
+体验版 · 源码总仓已关闭 · 水印 LATTICE-CANARY-7f3a
+</div>
+</div>
+
+<script>
+var c=document.getElementById('c');
+function add(html,me){var d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML='<div class="bub">'+html+'</div>';c.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});c.scrollTop=c.scrollHeight;return d;}
+function typing(cb){
+ var d=document.createElement('div');d.className='msg';d.innerHTML='<div class="typ"><i></i><i></i><i></i></div>';c.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});c.scrollTop=c.scrollHeight;
+ setTimeout(function(){d.remove();cb();},900);
+}
+function card(ms,qty,line,bn,batch,tag){
+ return '<div class="cardmsg"><div class="h"><span>'+tag+'</span><span>静态回放</span></div><div class="bd">'+
+ '<div class="t">'+qty+' 件 · '+ms+'</div>'+
+ '<div class="r"><div><span>工期</span><b>'+ms+'（'+(parseInt(ms.replace(/,/g,''))/3600).toFixed(1)+' 小时）</b></div>'+
+ '<div><span>瓶颈</span><b>'+bn+'</b></div>'+
+ '<div><span>拆批</span><b>'+batch+'</b></div>'+
+ '<div><span>报价区间</span><b>±15%，需工审</b></div>'+
+ '<div><span>签核</span><b>1 个 A4 人签（Agent 不代签）</b></div></div>'+
+ '<div class="warn">这是排产结果，不是最终报价。批量改 200 件：17,980s，瓶颈仍是 QC-1。</div>'+
+ '<div class="acts"><button class="pri" onclick="tip(1)">报这个价，转工审</button><button onclick="tip(2)">排产详情</button><button onclick="tip(3)">加急方案</button></div>'+
+ '</div></div>';
+}
+var answers={
+ '那 200 件呢？':'200 件要把焊接拆 10 炉、QC 翻倍，工期 17,980s，瓶颈还是 QC-1。',
+ '瓶颈在哪？':'瓶颈在质检（QC-1 负载 100%），不是激光。加 1 台 QC 省 2,600s，激光提速只省 1,420s。',
+ '先给我看图纸体检':'体检在浏览器里跑，图纸不出本机。拖 STEP 进去就给风险清单；需要我发链接吗？',
+ '报价能再低点吗':'能谈的是批量与工艺：焊接改 25 件/炉、去一道多余打磨。价格本身 ±15% 误差要工审才敢签。'
+};
+function say(txt){
+ var t=txt||document.getElementById('i').value.trim();if(!t)return;
+ document.getElementById('i').value='';add(t,1);
+ typing(function(){
+  if(/200/.test(t)){add(answers['那 200 件呢？']);setTimeout(function(){typing(function(){add(card('17,980s','200','ORD-BRK-200','QC-1 质检','焊接 10 炉 × 20 件','排产回执'));})},300);}
+  else if(/100|明天|能做|支架/.test(t)){add(card('11,480s','100','ORD-BRK-100','QC-1 质检','焊接 5 炉 × 20 件','排产回执'));}
+  else{
+   var k=Object.keys(answers).find(function(x){return t.indexOf(x.slice(0,4))>-1});
+   add(answers[k]||'这句我拆不准。给我三个数就行：品类、数量、交期。拆不准我会反问，不硬编。');
+  }
+ });
+}
+document.querySelectorAll('.chip').forEach(function(ch){ch.onclick=function(){
+ document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});ch.classList.add('on');
+ say(ch.dataset.q);};});
+document.getElementById('i').addEventListener('keydown',function(e){if(e.key==='Enter')say();});
+function tip(n){
+ var m=['已记意向（体验版不落库、不收款）','排产详情在桌面端有甘特','加急先加 QC，其次焊接改 25/炉'][n-1];
+ var d=document.createElement('div');d.className='msg me';d.innerHTML='<div class="bub" style="background:#1b2a1f;border-color:#2c5b50">'+m+'</div>';
+ c.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});c.scrollTop=c.scrollHeight;
+}
+setTimeout(function(){typing(function(){add(card('11,480s','100','ORD-BRK-100','QC-1 质检','焊接 5 炉 × 20 件','排产回执'));})},700);
+</script>
+</body></html>
