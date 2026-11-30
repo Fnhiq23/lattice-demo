@@ -1,0 +1,4 @@
+sample_id,board_lot,vendor,date,stackup_layers,thickness_mm,copper_oz,min_trace_mm,min_gap_mm,board_mm_x,board_mm_y,smt_points,critical_defect,rework_flag,rework_min,functional_test,actual_landed_cost_cny,note
+P-01,,,,,,,,,,,,,,,,,
+P-02,,,,,,,,,,,,,,,,,
+P-03,,,,,,,,,,,,,,,,,

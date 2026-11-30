@@ -1,0 +1,79 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>平台层：一个内核、一张注册表、一条管线 · 格物 LATTICE</title><style>body{margin:0;background:#06090f;color:#e7eef8;font:16px/1.85 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:26px;line-height:1.35;margin:6px 0 14px;color:#fff}
+h2{font-size:19px;margin:30px 0 10px;padding-left:10px;border-left:3px solid #4ce0c3}
+h3{font-size:16px;margin:22px 0 8px;color:#9fe6d8}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.6px}
+th,td{border:1px solid #1d2c42;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#0f1a2b;color:#9fc9c0;font-weight:600}
+code{background:#101c2c;padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8fe3d2}
+pre{background:#0b1522;border:1px solid #1b2a3f;border-radius:8px;padding:12px;overflow-x:auto;font-size:12.6px}
+blockquote{border-left:3px solid #2b4a66;margin:12px 0;padding:2px 0 2px 12px;color:#9ab0c8}
+a{color:#4ce0c3}
+.foot{margin-top:44px;padding-top:14px;border-top:1px solid #172438;color:#7f93ad;font-size:11.5px;line-height:2}
+</style></head><body><div class='w'>
+<div style='font-size:12px;color:#7f93ad'><a href='../index.html'>← 首页</a> · <a href='../demo/'>在线演示</a></div>
+<h1>平台层：一个内核、一张注册表、一条管线</h1>
+
+<blockquote>产物：<code>gewu/domain.py</code>（品类引擎）· <code>gewu/lattice.py</code>（跨品类对账）· <code>packs/appliance-hvac.json</code>（第二个包）· <code>packs/SCHEMA.md</code>（接入规范）· <code>domain/index.html</code></blockquote>
+<blockquote>复算：<code>python3 -m gewu lattice</code> ｜ 单跑一包：<code>python3 -m gewu domain appliance-hvac</code></blockquote>
+<h2>一、第一性原理：什么必须不变，什么必须可变</h2>
+<p>任何实物产品的交付，底账都只有五项：<strong>材料、能量（工时/机时）、位移（运费/关税）、时间（资金占用/周期）、责任（签核/认证）</strong>。这五项在任何品类都成立——所以价格内核只能有一份。</p>
+<p>品类之间真正不同的只有四件事：</p>
+<table><tr><th>变量</th><th>航空</th><th>家电</th></tr>
+<tr><td>规则（工艺物理）</td><td>12 条 DFM：壁厚/深径比/长径比/装配间隙…</td><td>6 条草案：孔边距/折弯半径/注塑壁厚/脱模斜度/铜管弯曲/沉孔边距</td></tr>
+<tr><td>供方（地域与能力）</td><td>12 家实抓，AS9100 硬门槛</td><td>8 家占位，无资质门槛、MOQ 大</td></tr>
+<tr><td>认证（法规）</td><td>AS9100 / 适航</td><td>CCC / 能效</td></tr>
+<tr><td>批量（经济）</td><td>单架、单件</td><td>1000 台、按 lot 摊</td></tr>
+</table>
+<p><strong>结论：泛化不是&quot;再写一套系统&quot;，是把这四件事收进 <code>pack.json</code>，让引擎不认品类。</strong></p>
+<h2>二、这轮到底升级了什么工作流</h2>
+<table><tr><th>原工作流</th><th>泛化后的变化</th><th>证据</th></tr>
+<tr><td>判定（12 条规则硬编码在 rules.py）</td><td>规则变成可注册的包函数，判定只读件参数、<strong>不读价格</strong>（防止规则被利润率污染）</td><td><code>RULESETS</code> 隔离，交集 0</td></tr>
+<tr><td>定价（每层各算一次）</td><td>全部调 <code>cost.landed</code>；新增 <strong>lot 口径</strong>：单证/检验/最小计费按批量摊，不再每件吃一次 ¥40+¥15</td><td>单件运费+操作 ¥0.64</td></tr>
+<tr><td>供方图谱（航空 12 家）</td><td>供方进包；占位供方必须自曝 <code>placeholder</code>，不得对外当报价</td><td><code>anchors</code> 检查</td></tr>
+<tr><td>链条（10 段航空模板）</td><td>段名换掉（开模/试制/认证/量产），因果序不换；物理段占比照旧算</td><td>家电 39/70 天 = 56%</td></tr>
+<tr><td>对账（五层对账）</td><td>变成<strong>跨包对账</strong>：同一内核、规则隔离、批量一致、报价同式、证据自曝</td><td>五项平台校验全 PASS</td></tr>
+<tr><td>报价（price = cost/(1−margin)）</td><td>margin 只来自 <code>params.py</code>，两品类同式</td><td>航空 ¥1,967,198；家电 ¥2,209</td></tr>
+</table>
+<h2>三、两个品类的真实数字（不许混着说）</h2>
+<table><tr><th></th><th>航空 · A1 级支线客机</th><th>家电 · 分体空调室外机</th></tr>
+<tr><td>件数</td><td>1116</td><td>60</td></tr>
+<tr><td>拦截</td><td>419（37.5%）</td><td>10（16.7%）</td></tr>
+<tr><td>到厂价</td><td>¥917,050/架</td><td>¥1,634/台</td></tr>
+<tr><td>周期</td><td>77 天（物理 49，63.6%）</td><td>70 天（物理 39，56%）</td></tr>
+<tr><td>报价</td><td>¥1,967,198</td><td>¥2,209</td></tr>
+<tr><td>规则</td><td>12 条，命中 6 条</td><td>6 条，命中 4 条</td></tr>
+<tr><td>证据级别</td><td><strong>L3 自建实验</strong>（1116 件全链跑通、锚点实抓）</td><td><strong>L0 模型演示</strong>（占位供方、模型材料价、草案规则）</td></tr>
+</table>
+<p><strong>这一行必须看清</strong>：家电的 ¥1,634 不是报价，是演示。它的材料价没抓、供方是占位、6 条规则没有工程师复核。谁敢拿它当报价，谁就在第一次交付时赔钱。</p>
+<h2>四、加一个新品类的五步（可复制）</h2>
+<ol><li>写 <code>packs/&lt;id&gt;.json</code>：材料、件型、供方、链条、锚点、caveats。</li><li>写规则函数（只读件参数），注册进 <code>RULESETS</code>。</li><li>接真实供方名录（工艺/包络/公差/MOQ/费率/良率/交期）。</li><li>跑 <code>gewu domain &lt;id&gt;</code>：逐件判定 + 到厂价 + 工单 + 链条天数。</li><li>过五道门：内核唯一 / 规则隔离 / 批量口径 / 报价同式 / 证据自曝。</li></ol>
+<p><strong>新品类不需要改 <code>cost.py</code>、不需要改对账、不需要改报价公式。</strong> 这就是&quot;泛化&quot;的可操作定义。</p>
+<h2>五、为什么现在还不敢说&quot;全品类全覆盖&quot;</h2>
+<ul><li>只有两个包。第二个包还是 L0。<strong>两个包证明机制成立，不证明覆盖成立。</strong></li><li>家电 8 家供方是占位，材料价是模型值；CCC/能效 20 天是估计，没核过实际排队。</li><li>6 条家电规则没有一位工程师复核过，误报率未知——和航空那 12 条（有 419 件实跑）不在一个证据级别。</li><li>全域覆盖的真实工作量 = N 个包 × 每包的真实锚点与复核，不是一句&quot;全域&quot;能替代的。</li></ul>
+<h2>六、下一步该做的（顺序不能反）</h2>
+<ol><li>家电包接真实锚点：SECC/ABS/铜管价格 + 3 家真供方（佛山/宁波/顺德）。</li><li>找 1 位家电结构工程师盲评 30 条判定，把 R1–R6 从草案升到可用。</li><li>再开第三个包（建议：工业机加工件——规则最少、锚点最好抓、客户最分散）。</li><li>三个包都能过五道门后，再谈&quot;平台&quot;，再谈抽成。</li></ol>
+<h2>七、覆盖轴选错了，就会做成一百个包</h2>
+<p>&quot;全品类覆盖&quot;按行业切，是一条死路：航空、家电、汽车、医疗、消费电子、家具……每个行业再分几十个品类，包的数量是无穷的，且每包都要重新抓锚点、重新找工程师复核——成本线性爆炸，永远到不了&quot;全域&quot;。</p>
+<p>按<strong>工艺族 × 材料</strong>切，才是有限集。因为到厂价的物理只认这两件事：这件东西是<strong>怎么成形的</strong>（成形能量与工时）、<strong>用什么材料</strong>（材料价与损耗）。行业只影响规则阈值和认证段，不影响底账。</p>
+<table><tr><th>工艺族</th><th>典型件</th><th>覆盖的行业（举例）</th></tr>
+<tr><td>钣金 / 冲压</td><td>面板、支架、罩壳、蒙皮</td><td>家电、汽车、航空、机柜、电梯</td></tr>
+<tr><td>机加工（车/铣/磨）</td><td>轴、法兰、接头、精密件</td><td>航空、医疗、机器人、液压</td></tr>
+<tr><td>注塑</td><td>外壳、风叶、齿轮、卡扣</td><td>家电、消费电子、汽车内饰</td></tr>
+<tr><td>压铸 / 铸造</td><td>壳体、支架、泵体</td><td>汽车、电动工具、通信</td></tr>
+<tr><td>挤型 / 拉弯</td><td>铝型材、铜管、导轨</td><td>门窗、空调、光伏支架</td></tr>
+<tr><td>复材（铺层/固化）</td><td>蒙皮、梁、桨叶</td><td>航空、风电、赛车</td></tr>
+<tr><td>增材（SLM/FDM）</td><td>拓扑件、小批复杂件</td><td>航空、医疗、原型</td></tr>
+<tr><td>紧固 / 标准件</td><td>螺栓、铆钉、卡簧</td><td>全部行业</td></tr>
+</table>
+<p><strong>8 个工艺族 × 5 类材料 ≈ 40 个包。</strong> 这 40 个包覆盖的，是&quot;大飞机到家电&quot;里所有的金属与塑料结构件——也就是我们这条链真正吃得住的部分。电子（PCBA/芯片）、软件、化工配方、食品、纺织，是另外的底账，不该硬塞进这个引擎。</p>
+<p>这就是&quot;全域&quot;的正确说法：<strong>不是全行业，是全工艺族。</strong> 按行业卖是销售话术，按工艺族建是工程事实。</p>
+<div class='foot'>格物 LATTICE · 公开层 pub-2026-11-30 · 水印 LATTICE-CANARY-7f3a（转载须保留）<br>
+本页由 <code>tools/site_docs.py</code> 从仓库内 Markdown 生成，数字与口径以原文为准；不承诺适航、不替代持证工程师签核。</div>
+</div></body></html>

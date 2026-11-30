@@ -1,0 +1,54 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>工业超脑内核 K1 · 格物 LATTICE</title>
+<style>body{margin:0;background:#070b12;color:#e7eef8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:860px;margin:0 auto;padding:22px 15px 60px}.t{color:#4ce0c3;font-size:11px;letter-spacing:.18em}
+h1{font-size:21px;margin:6px 0 8px}h2{font-size:15px;margin:24px 0 8px;padding-left:9px;border-left:3px solid #4ce0c3}
+.s{color:#8ea4bb;font-size:12px}.k{background:#0b1321;border:1px solid #172438;border-radius:11px;padding:10px 12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #131f31;padding:5px 4px;text-align:left}
+th{color:#8ea4bb;font-weight:400}.lane{position:relative;height:16px;background:#0e1726;border-radius:4px}
+.bm,.bh{position:absolute;top:3px;height:10px;border-radius:3px;display:block}
+.bm{background:#2b7fbf}.bh{background:#4ce0c3}code{background:#101c2c;padding:1px 5px;border-radius:4px;font-size:11.5px;color:#8fe3d2}
+.tag{font-size:10px;border:1px solid #1d3049;color:#8ea4bb;padding:1px 5px;border-radius:4px;margin-right:5px}
+.tag.no{color:#ff8a8a;border-color:#4a1c1c}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.n{background:#0f1a2b;border:1px solid #16233a;border-radius:9px;padding:7px 9px}.n b{display:block;font-size:17px;color:#4ce0c3}.n span{font-size:10.5px;color:#7f93ad}
+.f{margin-top:24px;padding-top:12px;border-top:1px solid #172438;color:#7f93ad;font-size:11px;line-height:2}</style></head>
+<body><div class='w'>
+<div class='t'>LATTICE · INDUSTRIAL KERNEL K1（确定性仿真）</div>
+<h1>一套契约，接管两个域：金属结构 + 医疗外壳</h1>
+<p class='s'>订单进来 → 拆任务 DAG → 匹配异构资产 → 排产 → 四道安全门 → 哈希台账。下面全是这一次真跑出来的数。</p>
+<div class='grid'>
+ <div class='n'><b>11480s</b><span>支架 100 件 makespan</span></div>
+ <div class='n'><b>34760s</b><span>医疗外壳 200 件 makespan</span></div>
+ <div class='n'><b>QC-1</b><span>瓶颈资产</span></div>
+ <div class='n'><b>3</b><span>被拒的越界请求</span></div>
+</div>
+
+<h2>五层，谁都能替换</h2><div class='k'><b>L1 类型</b> <code>core/ktypes.py</code><div class='s'>原子/动作/资产/契约；不合法就抛 KernelError</div></div><div class='k'><b>L2 能力注册表</b> <code>core/registry.py</code><div class='s'>异构差异只活在这里：协议、节拍、承载、精度</div></div><div class='k'><b>L3 契约编译</b> <code>core/contract.py</code><div class='s'>订单→任务 DAG；批次按 batch_cap 自动拆</div></div><div class='k'><b>L4 调度</b> <code>core/scheduler.py</code><div class='s'>能力匹配 + 前置 + 区域互斥</div></div><div class='k'><b>L5 安全与台账</b> <code>core/safety.py, core/ledger.py</code><div class='s'>越界拒绝、Agent 不得代签、哈希链</div></div>
+
+<h2>互操作：三种方言，一句人话</h2>
+<div class='k'><table><tr><th>协议</th><th>原始地址</th><th>归一化</th></tr><tr><td>opcua</td><td><code>ns=2;s=Laser.Job</code></td><td>cut × 25，±0.1</td></tr><tr><td>modbus</td><td><code>40010</code></td><td>cut × 25，±0.1</td></tr><tr><td>rest</td><td><code>/jobs</code></td><td>cut × 25，±0.1</td></tr></table>
+<div class='s' style='margin-top:6px'>三种写法归一后完全相等：<b>是</b>。差异只在映射表里，调度器不知道现场用的是 OPC-UA 还是 Modbus。</div></div>
+
+<h2>场景 A · 钣金支架（100 件，交期 12h）</h2>
+<div class='k'><table><tr><td>激光切割机<div class='s'>opcua</div></td><td class='tl'><div class='lane'><i class='bm' style='left:5.2%;width:15.7%' title='T01 cut'></i></div></td></tr><tr><td>数控折弯机<div class='s'>modbus</div></td><td class='tl'><div class='lane'><i class='bm' style='left:24.0%;width:14.8%' title='T03 bend'></i></div></td></tr><tr><td>焊接机器人<div class='s'>opcua</div></td><td class='tl'><div class='lane'><i class='bh' style='left:38.9%;width:4.7%' title='T04 weld'></i><i class='bh' style='left:43.6%;width:4.7%' title='T05 weld'></i><i class='bh' style='left:48.3%;width:4.7%' title='T06 weld'></i><i class='bh' style='left:53.0%;width:4.7%' title='T07 weld'></i><i class='bh' style='left:57.7%;width:4.7%' title='T08 weld'></i></div></td></tr><tr><td>六轴搬运机器人<div class='s'>opcua</div></td><td class='tl'><div class='lane'></div></td></tr><tr><td>自主移动机器人<div class='s'>rest</div></td><td class='tl'><div class='lane'><i class='bh' style='left:20.9%;width:3.1%' title='T02 move'></i><i class='bh' style='left:62.4%;width:3.1%' title='T09 move'></i><i class='bh' style='left:91.6%;width:3.1%' title='T11 move'></i></div></td></tr><tr><td>质检员（人）<div class='s'>internal</div></td><td class='tl'><div class='lane'><i class='bh' style='left:65.5%;width:26.1%' title='T10 inspect'></i></div></td></tr><tr><td>质量签核员（人）<div class='s'>internal</div></td><td class='tl'><div class='lane'><i class='bh' style='left:94.8%;width:5.2%' title='T12 sign'></i></div></td></tr><tr><td>调度 Agent<div class='s'>internal</div></td><td class='tl'><div class='lane'></div></td></tr><tr><td>设备保养员（人）<div class='s'>internal</div></td><td class='tl'><div class='lane'><i class='bh' style='left:0.0%;width:5.2%' title='M01 service'></i></div></td></tr></table>
+<div class='s'>makespan 11480 s（3.19 h）｜交期 OK｜焊接按 20 件/炉自动拆 5 炉｜瓶颈 QC-1</div></div>
+
+<h2>场景 B · 医疗外壳（200 件，交期 24h）</h2>
+<div class='k'><table><tr><td>注塑机<div class='s'>modbus</div></td><td class='tl'><div class='lane'><i class='bm' style='left:1.7%;width:29.9%' title='T01 mold'></i></div></td></tr><tr><td>五轴加工中心<div class='s'>opcua</div></td><td class='tl'><div class='lane'><i class='bm' style='left:31.6%;width:10.9%' title='T02 mill'></i><i class='bm' style='left:42.6%;width:10.9%' title='T03 mill'></i><i class='bm' style='left:53.5%;width:10.9%' title='T04 mill'></i><i class='bm' style='left:64.4%;width:10.9%' title='T05 mill'></i></div></td></tr><tr><td>清洗线<div class='s'>modbus</div></td><td class='tl'><div class='lane'><i class='bm' style='left:75.4%;width:5.2%' title='T06 wash'></i><i class='bm' style='left:80.6%;width:5.2%' title='T07 wash'></i></div></td></tr><tr><td>质检员（人）<div class='s'>internal</div></td><td class='tl'><div class='lane'><i class='bh' style='left:85.7%;width:11.5%' title='T08 inspect_med'></i></div></td></tr><tr><td>质量签核员（人）<div class='s'>internal</div></td><td class='tl'><div class='lane'><i class='bh' style='left:98.3%;width:1.7%' title='T10 sign'></i></div></td></tr><tr><td>自主移动机器人<div class='s'>rest</div></td><td class='tl'><div class='lane'><i class='bh' style='left:97.2%;width:1.2%' title='T09 move'></i></div></td></tr><tr><td>调度 Agent<div class='s'>internal</div></td><td class='tl'><div class='lane'></div></td></tr><tr><td>设备保养员（人）<div class='s'>internal</div></td><td class='tl'><div class='lane'><i class='bh' style='left:0.0%;width:1.7%' title='M01 service'></i></div></td></tr></table>
+<div class='s'>makespan 34760 s（9.66 h）｜交期 OK｜注塑/加工按 batch_cap 拆批｜瓶颈 CNC-2</div></div>
+
+<h2>批量—交期敏感性（预计算结果，不是现场求解器）</h2>
+<div class='k'><table><tr><th>域</th><th>批量</th><th>makespan</th><th>12h/24h</th><th>瓶颈</th></tr><tr><td>支架</td><td>50</td><td>2.1 h</td><td>OK</td><td>LASER-1</td></tr><tr><td>支架</td><td>100</td><td>3.0 h</td><td>OK</td><td>QC-1</td></tr><tr><td>支架</td><td>200</td><td>5.0 h</td><td>OK</td><td>QC-1</td></tr><tr><td>支架</td><td>400</td><td>9.5 h</td><td>OK</td><td>QC-1</td></tr><tr><td>医疗</td><td>50</td><td>3.7 h</td><td>OK</td><td>INJ-1</td></tr><tr><td>医疗</td><td>100</td><td>5.6 h</td><td>OK</td><td>INJ-1</td></tr><tr><td>医疗</td><td>200</td><td>9.5 h</td><td>OK</td><td>CNC-2</td></tr><tr><td>医疗</td><td>400</td><td>17.2 h</td><td>OK</td><td>CNC-2</td></tr></table>
+<div class='s'>批量翻倍，时间近似翻倍（换型与首件是固定成本），交期裕度随之缩小。这一列是 Python 内核预计算的，页面只是如实搬运。</div></div>
+
+<h2>安全门：三次故意犯规，全部被拒</h2>
+<div class='k'><ul style='padding-left:16px'><li><span class='tag no'>S2_OVERLOAD</span>焊接机器人搬 12kg<div class='s'>质量 12.0 kg > 承载 5.0 kg</div></li><li><span class='tag no'>S2_TOLERANCE</span>要求 ±0.005 但设备只能 ±0.02<div class='s'>要求 ±0.005 mm，设备只能到 ±0.020 mm</div></li><li><span class='tag no'>S3_AGENT_SIGN_FORBIDDEN</span>签核只能是人类（agent 不得代替签字）<div class='s'>AGENT-P 试图签核：拒绝（签核只能由人类执行）</div></li></ul>
+<div class='s'>人机同区互锁检查：支架场景 0 处重叠、医疗场景 0 处。人在 cellA / cellM 做 600s 保养，机器人的首刀被推到 600s 之后开工——<b>同区不同时</b>，这一条写在排产里，不是贴在墙上的口号。</div></div>
+
+<h2>它不承诺什么</h2>
+<div class='k'><ul style='padding-left:16px'><li>全部执行在确定性仿真里，不接管任何真实设备；真机须过 PLC 安全认证与驻场验收。</li><li>没有“超脑”式自我意识或全网接管：这里交付的是可验证的调度内核与拒绝规则。</li><li>同一套契约可换域（金属结构/医疗外壳），但换域必须换注册表与安全评估，不自动迁移。</li></ul></div>
+
+<div class='f'>复算 <code>python3 -m core demo</code>｜校验 <code>python3 tools/core_check.py</code>｜摘要 <code>c50c6c097b1b9658</code><br>
+执行全在确定性仿真里；真实产线须过 PLC 安全认证、驻场验收与保险，不是一行代码能接管。<br>
+<a href='../connect/' style='color:#8fe3d2'>← 接通台</a> · <a href='../agents/' style='color:#8fe3d2'>Agent 集群</a><br>水印 LATTICE-CANARY-7f3a</div>
+</div></body></html>

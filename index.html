@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>格物 LATTICE · 可验不可看的设计协作底座</title>
+<style>
+body{margin:0;background:#06090f;color:#e8eff8;font:16px/1.8 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:760px;margin:0 auto;padding:34px 18px calc(40px + env(safe-area-inset-bottom))}
+.tag{color:#4ce0c3;font-size:11px;letter-spacing:.22em}
+h1{font-size:27px;line-height:1.3;margin:8px 0 10px}
+.sub{color:#93a7bd;font-size:13.5px}
+.cards{margin-top:26px;display:grid;gap:11px}
+a.card{display:block;text-decoration:none;background:#0b1321;border:1px solid #172438;border-radius:12px;padding:14px 15px;color:#e8eff8}
+a.card:hover{border-color:#2c5b50}
+a.card .t{font-size:15px;font-weight:600;color:#fff}
+a.card .d{font-size:12.6px;color:#8ea4bb;margin-top:4px}
+a.card .m{font-size:11.5px;color:#4ce0c3;margin-top:6px}
+.hero{background:#0b1321;border:1px solid #172438;border-radius:12px;padding:14px 15px;margin-top:18px}
+.hero b{color:#4ce0c3}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:2px 0;color:#cfe0f0}
+.kv span{color:#8ea4bb}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid #172438;color:#7f93ad;font-size:11px;line-height:2}
+</style>
+</head>
+<body><div class='w'>
+<div class='tag'>GEWU / LATTICE · 公开层 pub-2026-11-30</div>
+<h1>说一句产品需求，<br>当场给五层方案。</h1>
+<div style='font-size:12px;color:#ffcc80;margin:6px 0 0'>体验版：源码总仓已关闭，下列页面不依赖后端，可直接点开。</div><div style='margin-top:8px;font-size:12px'><a href='connect/' style='color:#4ce0c3;text-decoration:none'>接通台</a> ·
+<a href='brain/' style='color:#8fe3d2;text-decoration:none'>内核</a> ·
+<a href='agents/' style='color:#8fe3d2;text-decoration:none'>Agent 集群</a> ·
+<a href='demo/ai.html' style='color:#8fe3d2;text-decoration:none'>AI 助手</a></div>
+
+<p class='sub'>原子 → 约束 → 钱 → 链条 → 批量敏感性。不用填表、不用发图纸。<br>
+不是第五个生成器，是所有生成器都必须接入的<b style='color:#4ce0c3'>验证与结算层</b>。</p>
+
+<div class='hero'>
+<div class='kv'><span>整机实测</span><b>1278 节点 / 1116 叶 / 419 拦截（37.5%）</b></div>
+<div class='kv'><span>供应链</span><b>12 供方 / 10 区域 / 112 件单点</b></div>
+<div class='kv'><span>全链条</span><b>1126 原子 / 77 天（物理 49）</b></div>
+<div class='kv'><span>前端一致性</span><b>浏览器 vs 后端 7 例，最大偏差 0.014%</b></div>
+</div>
+
+<div class='cards'>
+<a class='card' href='demo/ai.html'>
+  <div class='t'>① AI 报价助手：说人话就给价</div>
+  <div class='d'>先拆槽位、再算七条链；拆不准就问你，没收录只给骨架价。可接你自己的模型，不接也能跑。</div>
+  <div class='m'>开口试 →</div>
+</a>
+<a class='card' href='demo/'>
+  <div class='t'>① 在线演示 · 一句话给方案</div>
+  <div class='d'>充电桩 / 无人机 / 咖啡机 / 推车 / 空调外机 + 通用骨架。浏览器内自算，与后端同公式。</div>
+  <div class='m'>点开就能玩 →</div>
+</a>
+<a class='card' href='docs/platform.html'>
+  <div class='t'>② 平台层：一个内核、一张注册表、一条管线</div>
+  <div class='d'>为什么“按行业切包”是错的，覆盖轴应该是 8 工艺族 × 5 材料 ≈ 40 包。</div>
+  <div class='m'>读 A22 →</div>
+</a>
+<a class='card' href='docs/economy.html'>
+  <div class='t'>③ 经济体：12 席、撮合、托管与现金路径</div>
+  <div class='d'>619 单、10.2 小时、微支付 ¥215.41 —— 以及为什么钱不在微支付里。</div>
+  <div class='m'>读 A23 →</div>
+</a>
+<div class='card' style='cursor:default'>
+  <div class='t'>④ 源码：已转私有，不再公开</div>
+  <div class='d'>公开总仓已关闭；这里只保留可玩体验页。内核、参数、供方图谱、Agent 台账不再对外分发。</div>
+  <div class='m'>需要源码或合作 → 走私有授权</div>
+</div>
+
+<a class='card' href='demo/step.html'>
+  <div class='t'>⑤ 图纸体检：把 STEP 拖进来</div>
+  <div class='d'>文件不出你的设备。算出包围盒/圆特征/件型，给净重区间与到厂价区间，再问你三个必须回答的问题。</div>
+  <div class='m'>示例件随手点，26 项校验全 PASS →</div>
+</a>
+<a class='card' href='meta/'>
+  <div class='t'>⑦ 元认知层：每个任务 7 条链</div>
+  <div class='d'>14 条可证伪公理 + 14 个登记误差带的模型 + 幻觉门 + 提纯台账。编的会被当场拦下。</div>
+  <div class='m'>看 ¥3,200 怎么被拦 →</div>
+</a>
+<a class='card' href='universe/'>
+  <div class='t'>⑧ 数据投喂：超图与 AI 无人区</div>
+  <div class='d'>每 6 小时触发、约六成概率真跑；只扫 3 个公开接口；人工投喂可开 issue，权重 0.6 且标注未核验；top 1 格子已配真件验证包。</div>
+  <div class='m'>看最该先探哪一格 →</div>
+</a>
+<a class='card' href='brain/'>
+  <div class='t'>⑩ 工业超脑内核 K1：一套契约，接管两个域</div>
+  <div class='d'>订单→任务 DAG→异构资产匹配→排产→四道安全门→哈希台账。支架 100 件 11,480s、医疗外壳 200 件 34,760s，三方言归一相等，人机不抢区，Agent 代签当场拒。</div>
+  <div class='m'>33 项守门断言全 PASS →</div>
+</a>
+<a class='card' href='agents/'>
+  <div class='t'>⑪ Agent 集群：12 席官方 + 你自配的席</div>
+  <div class='d'>原子 C=(主体,动作,凭证)；A0–A4 分级、G1–G9 接管门、接管经济学、哈希台账。用户席上限 A2，签核/报价/发布/收款四项永不解禁。</div>
+  <div class='m'>33 项守门断言全 PASS →</div>
+</a>
+<a class='card' href='connect/'>
+  <div class='t'>⑫ 接通台：一个端口真跑全部代码</div>
+  <div class='d'>现场排产（支架/医疗）、校验你自配的 Agent、按动作词组队、校验两条哈希链。网关不在线时自动降级为静态清单。</div>
+  <div class='m'>22 项接通断言全 PASS →</div>
+</a>
+
+
+</div>
+
+<div class='foot'>
+体验版 · 源码总仓已关闭 · 水印 LATTICE-CANARY-7f3a，转载须保留<br>
+L0 估算：材料价取区间中值、工时按质量线性、认证天数为经验值，误差 ±15% 量级，不可作合同价。<br>
+不承诺适航；不替代持证工程师签核；合约未审计未部署；本页仅为体验，不含后端与数据接口。
+</div>
+</div></body></html>

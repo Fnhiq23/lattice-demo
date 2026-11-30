@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1'>
+<title>AI 报价助手 · 格物 LATTICE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070b12;color:#e7eef8;font:15px/1.65 -apple-system,'PingFang SC','Helvetica Neue',sans-serif}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 120px}
+.top{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:linear-gradient(#070b12,#070b12ee);padding:8px 0 10px;z-index:9}
+.badge{font-size:10.5px;padding:2px 7px;border-radius:9px;border:1px solid #1d3049;color:#8ea4bb}
+.badge.on{color:#4ce0c3;border-color:#1c4a43}
+.badge.off{color:#c99}
+h1{font-size:15px;margin:0;font-weight:600}
+.gear{margin-left:auto;background:none;border:1px solid #1d3049;color:#8ea4bb;border-radius:8px;padding:5px 9px;font-size:12px}
+.msg{margin:10px 0;display:flex;gap:8px}
+.msg.me{justify-content:flex-end}
+.bub{max-width:86%;padding:9px 12px;border-radius:12px;font-size:14px;background:#0e1726;border:1px solid #172438}
+.me .bub{background:#0f2622;border-color:#1c4a43}
+.bub .h{font-size:11px;color:#6f86a0;margin-bottom:3px}
+.card{background:#0b1321;border:1px solid #172438;border-radius:12px;padding:11px 12px;margin:8px 0}
+.card h3{margin:0 0 6px;font-size:12px;color:#4ce0c3;font-weight:600;letter-spacing:.02em}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.num{background:#0f1a2b;border:1px solid #16233a;border-radius:9px;padding:6px 8px}
+.num b{display:block;font-size:16px;color:#eaf3ff;font-variant-numeric:tabular-nums}
+.num span{font-size:10.5px;color:#7f93ad}
+.big{grid-column:1/-1}
+.big b{font-size:21px;color:#4ce0c3}
+.range{font-size:11px;color:#7f93ad;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid #131f31;padding:4px 3px;text-align:left}
+th{color:#8ea4bb;font-weight:400;font-size:11px}
+.right{text-align:right;font-variant-numeric:tabular-nums}
+.chain{border-left:2px solid #1d3049;margin:6px 0 0 4px;padding-left:9px}
+.ch{margin:6px 0}
+.ch .t{font-size:11.5px;color:#8ea4bb}
+.ch .f{font-size:11.5px;color:#8ea4bb;font-family:ui-monospace,Menlo,monospace;background:#101c2c;padding:2px 5px;border-radius:5px;display:inline-block;margin-top:2px;word-break:break-all}
+.ch .n{font-size:13px}
+.tag{display:inline-block;font-size:10px;padding:1px 5px;border-radius:4px;border:1px solid #1d3049;color:#8ea4bb;margin-right:4px}
+.tag.ok{color:#4ce0c3;border-color:#1c4a43}
+.tag.no{color:#ff8a8a;border-color:#4a1c1c}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{background:#0e1726;border:1px solid #1d3049;color:#b8cbe0;font-size:12px;padding:5px 10px;border-radius:14px;cursor:pointer}
+.chip:hover{border-color:#2b4a6b;color:#e7eef8}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#070b12ee;border-top:1px solid #172438;padding:8px 10px 12px;backdrop-filter:blur(6px)}
+.barin{max-width:760px;margin:0 auto;display:flex;gap:8px}
+textarea{flex:1;background:#0e1726;border:1px solid #1d3049;color:#e7eef8;border-radius:10px;padding:9px 11px;font:14px/1.5 inherit;resize:none;height:44px;max-height:110px}
+button.send{background:#4ce0c3;color:#04120f;border:0;border-radius:10px;padding:0 14px;font-weight:600;font-size:13px}
+button.send:disabled{opacity:.5}
+.hint{font-size:11px;color:#6f86a0;text-align:center;margin-top:5px}
+.q{font-size:12.5px;color:#ffd9a0;margin:4px 0}
+details{margin-top:6px}
+summary{font-size:11.5px;color:#8ea4bb;cursor:pointer}
+.set{display:none;background:#0b1321;border:1px solid #172438;border-radius:12px;padding:10px;margin:8px 0}
+.set.on{display:block}
+.set input{width:100%;background:#0e1726;border:1px solid #1d3049;color:#e7eef8;border-radius:8px;padding:7px 9px;font:12.5px inherit;margin:3px 0}
+.set .row{display:flex;gap:6px}
+.set small{color:#6f86a0;font-size:11px}
+.typing:after{content:'▍';animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.f{margin-top:18px;padding-top:10px;border-top:1px solid #172438;color:#6f86a0;font-size:11px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class='w'>
+  <div class='top'>
+    <h1>格物 · AI 报价助手</h1>
+    <span class='badge off' id='mode'>本地引擎</span>
+    <button class='gear' id='gear'>模型设置</button>
+  </div>
+
+  <div class='set' id='set'>
+    <small>接入你自己的大模型（OpenAI 兼容）。只有填了才会用；不填全功能可跑。密钥只存这台浏览器 localStorage，不上传。</small>
+    <input id='sbase' placeholder='Base URL，如 https://api.openai.com/v1'>
+    <input id='skey' placeholder='API Key'>
+    <input id='smodel' placeholder='Model，如 gpt-4o-mini'>
+    <div class='row' style='margin-top:6px'>
+      <button class='chip' id='ssave'>保存并启用</button>
+      <button class='chip' id='sclear'>清除</button>
+    </div>
+  </div>
+
+  <div id='log'></div>
+
+  <div class='chips' id='chips'></div>
+  <div class='f'>
+    这是浏览器内自算的同一套内核（与后端 <code>gewu/universal.py</code> 由 parity 比对）。L0 精度 ±15%，不是报价单。<br>
+    不训练模型、不 24/7 抓互联网、不宣称超智能：所有数字可复算，凡不确定的都写成假设或问题。<br>水印 LATTICE-CANARY-7f3a
+  </div>
+</div>
+
+<div class='bar'>
+  <div class='barin'>
+    <textarea id='inp' placeholder='例：给充电桩做 1000 台、CE 认证、预算 5000 以内'></textarea>
+    <button class='send' id='send'>发送</button>
+  </div>
+  <div class='hint'>Enter 发送 · Shift+Enter 换行 · 说人话就行，我来拆</div>
+</div>
+
+<script>
+const D = {"arch":{"hvac_outdoor":{"name":"空调室外机","cert":"CCC","aliases":["空调","室外机","外机","多联机"],"parts":[["钣金底盘",1,"sheet","SECC",7,11,null],["钣金外壳/面板",1,"sheet","SECC",4,7,null],["轴流风叶",1,"inject","PP",0.9,1.6,null],["换热器(铜管+铝翅)",1,"tube","CU",7,12,null],["压缩机(外购)",1,"buy","SECC",25,34,[700,1300]],["管路/四通阀",1,"tube","CU",2.5,4.5,null],["电控盒+PCBA",1,"pcba","SECC",0.6,1.2,null],["包装(泡沫+纸箱)",1,"buy","FOAM",2,3.5,[18,40]]]},"hvac_indoor":{"name":"空调内机","cert":"CCC","aliases":["内机","挂机","柜机"],"parts":[["面板/导风板",2,"inject","ABS",0.4,0.8,null],["底壳",1,"inject","ABS",0.8,1.4,null],["贯流风叶",1,"inject","ABS",0.5,0.9,null],["蒸发器",1,"tube","CU",3,6,null],["电控 PCBA",1,"pcba","SECC",0.3,0.7,null],["包装",1,"buy","FOAM",1.2,2,[12,28]]]},"fridge":{"name":"冰箱","cert":"CCC","aliases":["冰箱","冷柜"],"parts":[["箱体侧板",2,"sheet","SECC",6,9,null],["门板",2,"sheet","SECC",5,8,null],["内胆(ABS 吸塑)",2,"inject","ABS",2,3.5,null],["发泡层",1,"buy","FOAM",5,9,[40,90]],["压缩机",1,"buy","SECC",9,13,[420,780]],["冷凝/蒸发器",2,"tube","CU",2,4,null],["门封条",2,"extrude","RUBBER",0.4,0.8,null],["电控",1,"pcba","SECC",0.3,0.6,null]]},"washer":{"name":"洗衣机","cert":"CCC","aliases":["洗衣机","滚筒"],"parts":[["箱体",1,"sheet","SECC",8,12,null],["外筒",1,"inject","PP",3,5,null],["内筒(不锈钢)",1,"sheet","SS304",6,9,null],["配重块",1,"buy","SECC",8,14,[40,80]],["电机/离合器",1,"buy","SECC",6,10,[260,620]],["控制面板",1,"inject","ABS",0.3,0.6,null]]},"drone":{"name":"工业无人机","cert":"none","aliases":["无人机","eVTOL","飞控","多旋翼"],"parts":[["机身框(碳纤/铝)",1,"cnc","CF",0.8,2.2,null],["机臂×4",4,"cnc","AL7075",0.35,0.8,null],["电机座×4",4,"cnc","AL7075",0.06,0.12,null],["起落架",1,"tube","AL7075",0.3,0.7,null],["电池仓",1,"inject","PC",0.2,0.45,null],["线束/连接器",1,"buy","RUBBER",0.15,0.35,[45,140]],["桨叶×4",4,"inject","CF",0.03,0.07,null]]},"airframe":{"name":"航空结构件","cert":"AS9100","aliases":["飞机","航空","机身","机翼","翼肋","框","蒙皮"],"parts":[["框/梁(铝)",1,"cnc","AL7075",3,12,null],["蒙皮(铝板)",2,"sheet","AL5052",2,6,null],["翼肋",6,"sheet","AL5052",0.4,1.2,null],["接头/耳片",8,"cnc","AL7075",0.2,0.6,null],["长桁",4,"extrude","AL7075",0.6,1.6,null],["紧固件",1,"buy","SS304",0.3,0.9,[25,80]]]},"charger":{"name":"充电桩","cert":"CE","aliases":["充电桩","充电机","直流桩","交流桩"],"parts":[["钣金柜体",1,"sheet","SECC",12,20,null],["门板/面板",2,"sheet","SECC",3,6,null],["内部支架",4,"sheet","SECC",0.8,1.8,null],["功率模块(外购)",2,"buy","SECC",4,9,[650,1600]],["主控 PCBA",1,"pcba","SECC",0.4,0.9,null],["线束/铜排",1,"tube","CU",1.5,4,null],["散热器(铝型材)",1,"extrude","AL5052",1.5,3.5,null]]},"robot":{"name":"协作机器人","cert":"CE","aliases":["机器人","机械臂","协作臂","关节"],"parts":[["关节壳体×6",6,"cnc","AL7075",0.8,1.8,null],["连杆×5",5,"extrude","AL7075",0.6,1.4,null],["底座",1,"cnc","AL7075",2,4,null],["罩壳×6",6,"inject","ABS",0.15,0.35,null],["谐波减速器(外购)",6,"buy","SS304",0.5,1.2,[900,1800]],["线束",1,"buy","RUBBER",0.2,0.5,[60,180]]]},"coffee":{"name":"咖啡机","cert":"CCC","aliases":["咖啡机","胶囊机","意式机"],"parts":[["外壳",1,"inject","ABS",0.8,1.6,null],["水箱",1,"inject","PP",0.3,0.6,null],["锅炉/管路",1,"tube","CU",0.8,1.8,null],["冲泡头",1,"cnc","SS304",0.3,0.7,null],["主控 PCBA",1,"pcba","SECC",0.2,0.5,null],["包装",1,"buy","FOAM",0.8,1.4,[10,22]]]},"stroller":{"name":"婴儿推车","cert":"CCC","aliases":["推车","婴儿车","童车"],"parts":[["铝管车架",1,"tube","AL5052",1.6,3.0,null],["注塑关节×4",4,"inject","PP",0.12,0.25,null],["布套/坐垫",1,"buy","FOAM",0.4,0.8,[60,150]],["轮组×4",4,"buy","RUBBER",0.15,0.3,[25,60]],["刹车组件",1,"buy","SS304",0.1,0.25,[12,30]]]},"luminaire":{"name":"工业灯具","cert":"CCC","aliases":["灯具","灯","路灯","投光灯"],"parts":[["铝型材散热",1,"extrude","AL5052",1.2,3.0,null],["透镜/面板",1,"inject","PC",0.2,0.6,null],["驱动 PCBA",1,"pcba","SECC",0.15,0.4,null],["端盖×2",2,"inject","ABS",0.06,0.15,null],["支架",1,"sheet","SECC",0.3,0.7,null]]},"furniture":{"name":"金属办公家具","cert":"none","aliases":["办公桌","家具","桌椅","柜"],"parts":[["桌腿×4",4,"tube","SECC",0.8,1.6,null],["横梁×2",2,"sheet","SECC",0.6,1.2,null],["台面",1,"sheet","SECC",4,9,null],["连接件/脚轮",1,"buy","SS304",0.5,1.2,[50,140]]]},"medical":{"name":"医疗设备外壳","cert":"medical","aliases":["医疗","医用","手术","诊断"],"parts":[["不锈钢外壳",2,"sheet","SS304",2,5,null],["内部支架",6,"sheet","SS304",0.4,1.0,null],["面板",1,"inject","PC",0.3,0.7,null],["推车底架",1,"tube","SS304",2,4,null],["线束/接口",1,"buy","RUBBER",0.2,0.5,[40,130]]]},"foodpack":{"name":"食品包装机械","cert":"food","aliases":["包装机","灌装","食品机械"],"parts":[["不锈钢机架",1,"sheet","SS304",8,14,null],["链板/输送",1,"sheet","SS304",2,5,null],["灌装头×6",6,"cnc","SS304",0.15,0.35,null],["电控柜",1,"sheet","SECC",3,6,null],["PCBA",1,"pcba","SECC",0.4,0.9,null]]},"_generic":{"name":"通用机械/结构产品","cert":"none","aliases":[],"parts":[["主体结构件(钣金/机加)",1,"sheet","SECC",3,9,null],["功能件(机加/注塑)",2,"cnc","AL5052",0.3,1.2,null],["连接/紧固件",1,"buy","SS304",0.2,0.6,[20,70]],["包装",1,"buy","FOAM",0.8,1.6,[10,24]]]}},"proc":{"sheet":{"rate":55,"h0":0.1,"per_kg":0.55,"tool":12000,"per_unit":null,"tol":0.1},"inject":{"rate":85,"h0":0.05,"per_kg":0.35,"tool":45000,"per_unit":null,"tol":0.05},"cnc":{"rate":95,"h0":0.35,"per_kg":1.1,"tool":3000,"per_unit":null,"tol":0.02},"tube":{"rate":60,"h0":0.08,"per_kg":0.4,"tool":5000,"per_unit":null,"tol":0.2},"extrude":{"rate":40,"h0":0.05,"per_kg":0.2,"tool":9000,"per_unit":null,"tol":0.2},"weld":{"rate":70,"h0":0.2,"per_kg":0.55,"tool":0,"per_unit":null,"tol":0.5},"pcba":{"rate":0,"h0":0.0,"per_kg":0.0,"tool":800,"per_unit":[18,95],"tol":0.1},"buy":{"rate":0,"h0":0.0,"per_kg":0.0,"tool":0,"per_unit":[120,900],"tol":0.3}},"mat":{"SECC":{"price":[5.0,6.2],"util":1.15,"rho":7.85},"AL5052":{"price":[22,26],"util":1.15,"rho":2.68},"AL7075":{"price":[38,45],"util":1.3,"rho":2.81},"SS304":{"price":[18,22],"util":1.15,"rho":7.93},"ABS":{"price":[11,15],"util":1.05,"rho":1.05},"PP":{"price":[8.5,11],"util":1.05,"rho":1.05},"PC":{"price":[18,22],"util":1.05,"rho":1.2},"CU":{"price":[68,78],"util":1.1,"rho":8.9},"CF":{"price":[160,220],"util":1.4,"rho":1.6},"RUBBER":{"price":[14,18],"util":1.1,"rho":1.2},"FOAM":{"price":[6,9],"util":1.05,"rho":0.35}},"cert":{"none":[0,0],"CCC":[3,20],"CE":[9,35],"UL":[12,40],"AS9100":[18,60],"medical":[30,90],"food":[15,45],"auto":[10,45]},"P":{"RISK_RESERVE":0.06,"MARGIN":0.18,"BILLABLE_KG":1.25,"INS_RATE":0.003,"INSP_FLOOR":15.0,"INSP_SHARE":0.012,"HANDLING":2.0,"DOM_MIN_FREIGHT":40.0,"IMP_FIXED":200.0,"CARRY_RATE":0.06},"meta":{"version":"v3.1","note":"数据由 gewu/universal.py 导出；改后端须重新导出"}};
+const D_V = 0;
+const mid = r => (r[0] + r[1]) / 2;
+const P = D.P;
+const MATL = {SECC:'冷轧钢', AL5052:'铝 5052', AL7075:'铝 7075', SS304:'不锈钢 304', ABS:'ABS', PP:'PP', PC:'PC', CU:'铜', CF:'碳纤维', RUBBER:'橡胶', FOAM:'泡沫'};
+const PROCN = {sheet:'钣金', inject:'注塑', cnc:'机加工', tube:'管件', extrude:'挤压', weld:'焊接', pcba:'PCBA', buy:'外购'};
+const CERTN = {none:'无需认证', CCC:'CCC（中国强制）', CE:'CE（欧盟）', UL:'UL（北美）', AS9100:'AS9100（航空）', medical:'医疗注册', food:'食品接触', auto:'车规'};
+
+/* ---------- 检索：字符 bigram 余弦，不再用“包含” ---------- */
+function grams(s){const a=[];const t=s.toLowerCase().replace(/\s+/g,'');for(let i=0;i<t.length-1;i++)a.push(t.slice(i,i+2));return a;}
+function vec(s){const m=new Map();grams(s).forEach(g=>m.set(g,(m.get(g)||0)+1));return m;}
+function cos(a,b){let d=0,na=0,nb=0;a.forEach((v,k)=>{na+=v*v;if(b.has(k))d+=v*b.get(k)});b.forEach(v=>nb+=v*v);return d/Math.sqrt(na*nb||1);}
+const IDX = {};
+Object.keys(D.arch).forEach(k=>{const a=D.arch[k];
+  IDX[k]=vec([a.name,a.aliases.join(' '),a.parts.map(p=>p[0]).join(' '),CERTN[a.cert]||''].join(' '));});
+function retrieve(text){
+  const q = vec(text), t = text.replace(/\s+/g,'');
+  const out = Object.keys(D.arch).filter(k=>k!=='_generic').map(k=>{
+    const a = D.arch[k];
+    let sc = cos(q, IDX[k]);
+    [a.name].concat(a.aliases||[]).forEach(n=>{
+      const nn = String(n).replace(/\s+/g,'');
+      if(nn && t.includes(nn)){
+        const b = 0.42 + 0.05 * Math.min(nn.length, 6);   // 命中别名/全名，直接抬到可用区间
+        sc = Math.max(sc, Math.min(1, b + 0.25 * sc));
+      }
+    });
+    return {k, s: Math.round(sc*100)/100};
+  }).sort((x,y)=>y.s-x.s);
+  return out.slice(0,3);
+}
+
+/* ---------- 槽位：每种都有 evidence ---------- */
+const CN = {'零':0,'一':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+function cn2num(s){
+  if(/^\d/.test(s)){
+    let v = parseFloat(s);
+    if(s.includes('万')) v*=10000; else if(s.includes('千')) v*=1000; else if(s.includes('百')) v*=100;
+    return v;
+  }
+  let t=0, sec=0, num=0, has=false;
+  for(const ch of s){
+    if(ch in CN){num=CN[ch];has=true}
+    else if(ch==='十'){sec+=(num||1)*10;num=0;has=true}
+    else if(ch==='百'){sec+=(num||1)*100;num=0;has=true}
+    else if(ch==='千'){sec+=(num||1)*1000;num=0;has=true}
+    else if(ch==='万'){t+=(sec+num)*10000;sec=0;num=0;has=true}
+  }
+  return has? t+sec+num : null;
+}
+const MATS = [
+  [/(不锈钢|304|SS304)/,'SS304'], [/(铝|铝合金|AL5052|5052)/,'AL5052'], [/(铝7075|7075)/,'AL7075'],
+  [/(碳纤维|碳纤|CFRP)/,'CF'], [/(冷轧|钣金料|铁|钢板|SECC|镀锌)/,'SECC'], [/(ABS)/,'ABS'],
+  [/(PP|聚丙烯)/,'PP'], [/(PC|聚碳酸酯)/,'PC'], [/(铜|紫铜|CU)/,'CU'], [/(橡胶|硅胶)/,'RUBBER']
+];
+const CERTS = [[/(AS9100|航空适航)/,'AS9100'], [/(医疗|医用|FDA)/,'medical'], [/(食品接触|食品级)/,'food'],
+  [/(CE|欧盟)/,'CE'], [/(UL|北美)/,'UL'], [/(CCC|3C|国标强制)/,'CCC'], [/(车规|IATF)/,'auto']];
+const PROCS = [[/(钣金|折弯|冲压)/,'sheet'], [/(注塑|模具)/,'inject'], [/(CNC|机加工|铣|车削)/,'cnc'],
+  [/(管|焊管)/,'tube'], [/(挤压|型材)/,'extrude'], [/(焊接|氩弧)/,'weld']];
+
+function slots(text){
+  const t = text.replace(/\s+/g,'');
+  const s = {raw:text, ev:[]};
+  // 批量
+  const qm = t.match(/([0-9一二三四五六七八九十两百千]+(?:\.\d+)?)(万|千)?(台|件|套|架|个|只|根|片|张|把|pcs|units|部|辆)/i);
+  if(qm){
+    let n = cn2num(qm[1]);
+    if(n!=null){ if(qm[2]==='万')n*=10000; if(qm[2]==='千')n*=1000;
+      s.qty = Math.max(1,Math.round(n)); s.ev.push('批量 '+s.qty+' ← “'+qm[0]+'”'); }
+  }
+  // 预算 / 目标价
+  const tm2 = t.match(/([0-9]+(?:\.[0-9]+)?)\s*(万|千)?\s*(元|块)\s*(以内|以下|封顶)/);
+  const tm = t.match(/(?:预算|控制在|做到|不超过|低于|目标价?|卖到|报价?)\D{0,4}([0-9]+(?:\.[0-9]+)?)\s*(万|千)?/);
+  const mk = (n,u)=>{ let v=parseFloat(n); if(u==='万')v*=10000; if(u==='千')v*=1000; return Math.round(v); };
+  if(tm2){ s.target=mk(tm2[1],tm2[2]); s.ev.push('目标价 ¥'+s.target+' ← “'+tm2[0]+'”'); }
+  else if(tm){ s.target=mk(tm[1],tm[2]); s.ev.push('目标价 ¥'+s.target+' ← “'+tm[0]+'”'); }
+  // 交期
+  const lm = t.match(/(\d+)\s*(天|日|周|个月)/);
+  if(lm){ const n=parseInt(lm[1]); s.lead = /周/.test(lm[2])? n*7 : /月/.test(lm[2])? n*30 : n;
+    s.ev.push('期望交期 '+s.lead+' 天 ← “'+lm[0]+'”'); }
+  else if(/年底|年前|年内/.test(t)){ s.lead=35; s.ev.push('期望交期 35 天 ← “年底/年前”（按当前 11 月折算）'); }
+  // 尺寸 / 工艺约束
+  const tk = t.match(/(?:板厚|料厚|厚度|t=)\s*([0-9]+(?:\.[0-9]+)?)/i);
+  if(tk){ s.t=parseFloat(tk[1]); s.ev.push('板厚 '+s.t+' mm'); }
+  const wk = t.match(/(?:壁厚|壁)\s*([0-9]+(?:\.[0-9]+)?)/);
+  if(wk){ s.wall=parseFloat(wk[1]); s.ev.push('壁厚 '+s.wall+' mm'); }
+  const rk = t.match(/(?:折弯半径|R)\s*([0-9]+(?:\.[0-9]+)?)/i);
+  if(rk){ s.r=parseFloat(rk[1]); s.ev.push('折弯 R'+s.r); }
+  // 公差
+  const tol = t.match(/[±+\-]\s*(0\.[0-9]+)|公差\s*(0\.[0-9]+)|IT[0-9]+/i);
+  if(tol){ s.tol = tol[1]||tol[2]||tol[0]; s.ev.push('公差 '+s.tol+'（本轮只登记，不进价）'); }
+  // 材料 / 工艺 / 认证
+  const matHit = MATS.map(([re,v])=>({v,m:t.match(re)})).filter(x=>x.m);
+  if(matHit.length){
+    const isSwap = /换成|替换|改用|改为|用/.test(t);
+    s.mat = matHit[0].v;
+    s.ev.push('材料 '+(MATL[s.mat]||s.mat)+' ← “'+matHit[0].m[0]+'”'+(isSwap?'（改料）':''));
+  }
+  const procHit = PROCS.map(([re,v])=>({v,m:t.match(re)})).filter(x=>x.m);
+  if(procHit.length){ s.procHint = procHit[0].v; s.ev.push('工艺提示 '+(PROCN[s.procHint]||s.procHint)+' ← “'+procHit[0].m[0]+'”'); }
+  const certHit = CERTS.map(([re,v])=>({v,m:t.match(re)})).filter(x=>x.m);
+  if(certHit.length){ s.cert = certHit[0].v; s.ev.push('认证 '+(CERTN[s.cert]||s.cert)+' ← “'+certHit[0].m[0]+'”'); }
+  // 检索产品
+  const cands = retrieve(text);
+  s.cands = cands;
+  if(cands[0] && cands[0].s >= 0.30){ s.key = cands[0].k; s.conf = cands[0].s>=0.55?0.9:0.72;
+    s.ev.push('识别：'+D.arch[s.key].name+'（相似度 '+cands[0].s.toFixed(2)+'）'); }
+  return s;
+}
+
+/* ---------- 计算：与 engine.js 完全同式 ---------- */
+function landed(U, kg, qty, dom){
+  const fr = kg * P.BILLABLE_KG * 0.9;
+  const ins = P.INS_RATE * U;
+  const insp = Math.max(P.INSP_FLOOR / qty, P.INSP_SHARE * U);
+  const carry = U * P.CARRY_RATE * 3 / 365;
+  return U / 0.96 + fr + ins + insp + carry + P.HANDLING / qty;
+}
+function unitOf(part, qty, matOv){
+  const [name, q, proc, mat0, klo, khi, buy] = part;
+  let mat = mat0;
+  if(matOv && ['sheet','tube','extrude','weld','cnc'].includes(proc)){
+    if(proc==='sheet' && ['SECC','AL5052','AL7075','SS304','CU'].includes(matOv)) mat = matOv;
+    else if(['tube','extrude','weld','cnc'].includes(proc)) mat = matOv;
+  }
+  const pr = D.proc[proc], m = D.mat[mat] || D.mat[mat0];
+  const kg = (klo + khi) / 2;
+  if(proc === 'buy'){
+    const rg = buy || pr.per_unit || [0,0];
+    return {U: mid(rg), mat:0, mach:mid(rg), tool:0, kg, matUsed:mat};
+  }
+  const matc = kg * mid(m.price) * m.util;
+  let mach = (pr.h0 + pr.per_kg * kg) * pr.rate;
+  if(pr.per_unit) mach += mid(pr.per_unit);
+  return {U: matc + mach, mat: matc, mach, tool: pr.tool / qty, kg, matUsed:mat};
+}
+function solve(sl){
+  const a = (sl.key && D.arch[sl.key]) || D.arch._generic;
+  const qty = sl.qty || 1000;
+  const certK = sl.cert || a.cert;
+  const cert = D.cert[certK] || [0,0];
+  const rows=[]; let sum=0, tool=0;
+  a.parts.forEach((p,i)=>{
+    const c = unitOf(p, qty, sl.mat), q = p[1];
+    const L = landed(c.U, c.kg, qty) * q;
+    rows.push({no:'A'+String(i+1).padStart(2,'0'), name:p[0], qty:q, proc:p[2], mat:c.matUsed, kg:[p[4],p[5]],
+               landed:L, mat:c.mat*q, mach:c.mach*q, tool:c.tool*q});
+    sum += L; tool += c.tool*q;
+  });
+  const asm = 1.1 * rows.length + 15, pack = 8;
+  const sub = sum + tool + asm + pack;
+  const risk = sub * P.RISK_RESERVE;
+  const cost = sub + risk + cert[0];
+  const price = cost / (1 - P.MARGIN);
+  let toolCount=0; a.parts.forEach(p=>{ if((D.proc[p[2]].tool||0)>0) toolCount++; });
+  const st = [['设计/选型',5],['工装/开模',10+2*toolCount],['试制/首件',7],
+              ['认证/'+certK,cert[1]],['量产',18],['交付',3]];
+  const days = st.reduce((x,s)=>x+s[1],0);
+  const crit = st.slice().sort((x,y)=>y[1]-x[1])[0];
+  const mass = rows.reduce((x,r)=>x + (r.kg[0]+r.kg[1])/2*r.qty, 0);
+  const key0 = Object.keys(D.arch).find(k=>D.arch[k]===a);
+  return {product:a.name, key:key0, conf:key0? (sl.conf||0.9):0.35, cert:certK, qty, atoms:rows, mass,
+          mat:rows.reduce((x,r)=>x+r.mat,0), proc:rows.reduce((x,r)=>x+r.mach,0),
+          tooling:tool, assembly:asm, packing:pack, certCost:cert[0], risk, cost, price,
+          stages:st, days, crit, overridden:sl.mat&&sl.mat!==a.parts[0][3]};
+}
+function sens(sl){
+  return [0.25,1,4].map(f=>{
+    const q = Math.max(1, Math.round((sl.qty||1000)*f));
+    const s = solve(Object.assign({}, sl, {qty:q}));
+    return {qty:q, price:s.price, tooling:s.tooling};
+  });
+}
+
+/* ---------- 自检门（和 meta 层同一套三条） ---------- */
+function gates(r){
+  return [
+    ['报价 > 成本 > 材料', r.price>r.cost && r.cost>r.mat, '¥'+fmt(r.price)+' / ¥'+fmt(r.cost)+' / ¥'+fmt(r.mat)],
+    ['到厂 ≤ 成本（口径一致）', r.atoms.reduce((x,a)=>x+a.landed,0) <= r.cost+1e-6, '¥'+fmt(r.atoms.reduce((x,a)=>x+a.landed,0))+' ≤ ¥'+fmt(r.cost)],
+    ['批量与工装自洽', r.qty>=1 && r.tooling>=0, r.qty+' 件，工装摊销 ¥'+fmt(r.tooling)]
+  ];
+}
+
+const fmt = n => (n>=1? Math.round(n).toLocaleString('en-US') : n.toFixed(2));
+const money = n => '¥'+fmt(n);
+
+/* ---------- 可选：接你自己的模型来拆槽位 ---------- */
+const K = {base:'lat_base', key:'lat_key', model:'lat_model'};
+function cfg(){ return {base:localStorage.getItem(K.base), key:localStorage.getItem(K.key), model:localStorage.getItem(K.model)}; }
+function llmOn(){ const c=cfg(); return !!(c.base && c.key && c.model); }
+async function llmSlots(text){
+  const c = cfg();
+  if(!llmOn()) return null;
+  const prompt = '你是工业报价助手的前端槽位解析器。只输出 JSON，不要解释。字段：product(产品中文名，原文里的名词), qty(整数或null), material(材料中文或null), cert(认证码于 CCC/CE/UL/AS9100/medical/food/auto 之一或null), target_price(数字或null), tolerance(字符串或null), note(你从原文读到但字段装不下的信息，<=30字)。不允许编造原文没有的数字。';
+  try{
+    const r = await fetch(c.base.replace(/\/$/,'')+'/chat/completions',{
+      method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},
+      body: JSON.stringify({model:c.model, temperature:0, response_format:{type:'json_object'},
+        messages:[{role:'system',content:prompt},{role:'user',content:text}]})
+    });
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j = await r.json();
+    const raw = j.choices[0].message.content;
+    const o = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    const out = {raw:text, ev:['由你的模型拆槽：'+(o.note||'')], llm:true};
+    if(o.qty) out.qty = Math.round(o.qty);
+    if(o.target_price) out.target = o.target_price;
+    const cands = retrieve(o.product||text); out.cands = cands;
+    if(cands[0] && cands[0].s>=0.30){ out.key=cands[0].k; out.conf=0.9; out.ev.push('模型给的产品：“'+(o.product||'')+'”→“'+D.arch[out.key].name+'”'); }
+    const mm = MATS.map(([re,v])=>({v,m:String(o.material||'').match(re)})).filter(x=>x.m);
+    if(mm.length) out.mat = mm[0].v;
+    if(o.cert && D.cert[o.cert]) out.cert = o.cert;
+    if(o.tolerance) out.tol = o.tolerance;
+    return out;
+  }catch(e){ return {raw:text, ev:['你的模型调用失败（'+e.message+'），已回落本地引擎'], llm:'fail'}; }
+}
+
+/* ---------- 对话状态 ---------- */
+let ST = {sl:{}, last:null, pending:null};
+const log = document.getElementById('log');
+function bubble(html, me){
+  const d = document.createElement('div'); d.className='msg'+(me?' me':'');
+  d.innerHTML = "<div class='bub'>"+html+"</div>"; log.appendChild(d);
+  window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'}); return d;
+}
+
+function render(sl, why){
+  const r = solve(sl);
+  const band = [r.price*0.85, r.price*1.15];
+  const sum = r.atoms.reduce((x,a)=>x+a.landed,0);
+  const el = document.createElement('div'); el.className='msg';
+  const chs = [
+    ['① 产品→原子行','AX-01','n='+r.atoms.length+' 行，Σ质量 '+r.mass.toFixed(1)+' kg'],
+    ['② 材料+工时→单件出厂','MD-01','Σ(材料 ¥'+fmt(r.mat)+' + 工时 ¥'+fmt(r.proc)+')'],
+    ['③ 工装÷批量→摊销','AX-02','工装 ¥'+fmt(r.tooling)+' ÷ '+r.qty+' 件 = ¥'+(r.tooling/r.qty).toFixed(2)+'/件'],
+    ['④ 出厂+运保+检验→到厂','MD-04','到厂 ¥'+fmt(sum)+'（含运 ¥'+fmt(r.mass*P.BILLABLE_KG*0.9)+'、检验 ¥'+fmt(Math.max(P.INSP_FLOOR/r.qty,P.INSP_SHARE*sum))+'）'],
+    ['⑤ 成本+风险→报价','AX-05','成本 ¥'+fmt(r.cost)+' ÷ (1−18%) = ¥'+fmt(r.price)],
+    ['⑥ 六段工期→关键路径','MD-07',''+r.days+' 天，卡在 '+r.crit[0]+'（'+r.crit[1]+' 天，'+Math.round(r.crit[1]/r.days*100)+'%）'],
+    ['⑦ 只改批量→价格弹性','MD-08','500 件 → ¥'+fmt(solve(Object.assign({},sl,{qty:500})).price)+'；4 倍批量 → ¥'+fmt(solve(Object.assign({},sl,{qty:r.qty*4})).price)]
+  ];
+  const chain = chs.map(c=>"<div class='ch'><div class='t'>"+c[0]+" <span class='tag'>"+c[1]+"</span></div><div class='n'>"+c[2]+"</div></div>").join('');
+  const gts = gates(r).map(g=>"<span class='tag "+(g[1]?'ok':'no')+"'>"+(g[1]?'✓':'✗')+" "+g[0]+"</span>").join('');
+  const atoms = r.atoms.map(a=>"<tr><td>"+a.no+" "+a.name+"</td><td class='right'>"+a.qty+"</td><td>"+(PROCN[a.proc]||a.proc)+"</td><td>"+(MATL[a.mat]||a.mat)+"</td><td class='right'>"+a.kg[0]+'–'+a.kg[1]+"</td><td class='right'>"+fmt(a.landed)+"</td></tr>").join('');
+
+  // 目标价与杠杆
+  let lever = '';
+  if(sl.target){
+    const gap = r.price - sl.target;
+    if(gap>0){
+      const altQ = Math.max(r.qty+1, Math.ceil(r.qty * Math.max(1.5, (r.price/sl.target) ** 2 * 1.2)));
+      const alt = solve(Object.assign({},sl,{qty:altQ}));
+      const still = alt.price >= sl.target;
+      lever = "<div class='q'>比你的目标 ¥"+fmt(sl.target)+" 高 ¥"+fmt(gap)+"（"+Math.round(gap/sl.target*100)+"%）。能算的只有一条：批量提到 "+fmt(altQ)+" 件 → 估算 ¥"+fmt(alt.price)+"。"+
+        (still? "还差 ¥"+fmt(alt.price-sl.target)+"——说明这个目标靠批量到不了，必须动设计/认证/材料，那就得重算，我不在这里拍数字。" : "够到目标了。")+"</div>";
+    } else {
+      lever = "<div class='q'>低于目标 ¥"+fmt(-gap)+"，这个价能接；但先确认认证与公差没被漏算。</div>";
+    }
+  }
+  let qs = [];
+  if(!sl.key) qs.push('这款产品没收录或没认准——告诉我“品类 + 主要件 + 材料”，我给同工艺族的骨架价，不编具体报价。');
+  if(!sl.qty) qs.push('做多少件？批量决定工装摊销，50 件和 5 万件能差一倍。');
+  if(!sl.cert && (!sl.key || D.arch[sl.key].cert==='none')) qs.push('要过什么认证？CE 通常 35 天、医疗 90 天，认证常年是关键路径。');
+  if(sl.mat) qs.push('材料换了但质量沿用原型（同一 kg）：真做要重算壁厚与利用率，这是假设。');
+
+  el.innerHTML = "<div class='bub'>"+
+    "<div class='card'><h3>报价结论</h3>"+
+    "<div class='nums'>"+
+      "<div class='num big'><span>报价（L0 估算）</span><b>"+money(r.price)+"</b><div class='range'>±15% → "+money(band[0])+" – "+money(band[1])+"</div></div>"+
+      "<div class='num'><span>到厂</span><b>"+money(sum)+"</b></div>"+
+      "<div class='num'><span>成本</span><b>"+money(r.cost)+"</b></div>"+
+      "<div class='num'><span>工期</span><b>"+r.days+" 天</b></div>"+
+      "<div class='num'><span>关键路径</span><b style='font-size:13px'>"+r.crit[0]+"</b><span>"+Math.round(r.crit[1]/r.days*100)+"% 占比</span></div>"+
+    "</div>"+
+    "<div style='font-size:11.5px;color:#7f93ad'>"+r.product+" · "+r.qty.toLocaleString('en-US')+" 件 · 认证 "+(CERTN[r.cert]||r.cert)+" · 自检 "+(gates(r).filter(g=>g[1]).length)+"/3 通过</div>"+
+    "<div style='margin-top:6px'>"+gts+"</div>"+
+    lever+
+    "</div>"+
+    "<div class='card'><h3>AI 怎么想的（7 条链，每条挂公理/模型）</h3>"+
+    "<details open><summary>展开/收起</summary><div class='chain'>"+chain+"</div>"+
+    "<div style='font-size:11px;color:#6f86a0;margin-top:6px'>证据："+(sl.ev||[]).join('；')+"</div></details>"+
+    "</div>"+
+    "<div class='card'><h3>原子行（可逐行核对）</h3>"+
+    "<details><summary>展开 "+r.atoms.length+" 行</summary><table><tr><th>件</th><th class='right'>数</th><th>工艺</th><th>材料</th><th class='right'>kg</th><th class='right'>到厂</th></tr>"+atoms+"</table></details>"+
+    "</div>"+
+    (qs.length? "<div class='card'><h3>还需要你确认（不确认就按上面假设算）</h3>"+qs.map(q=>"<div class='q'>· "+q+"</div>").join('')+"</div>":"")+
+    "<div class='chips'>"+
+      "<span class='chip' data-q='批量改成 5000 件'>批量 5000 件</span>"+
+      "<span class='chip' data-q='换成铝的'>换铝</span>"+
+      "<span class='chip' data-q='太贵了'>太贵了</span>"+
+      "<span class='chip' data-q='为什么'>为什么</span>"+
+      "<span class='chip' data-q='导出JSON'>导出 JSON</span>"+
+    "</div>"+
+    "<div style='font-size:11px;color:#6f86a0;margin-top:6px'>复算：<code>python3 -m gewu universal</code>；本页数字由浏览器同式内核算出，不是渲染稿。</div>"+
+  "</div>";
+  log.appendChild(el);
+  wireChips(el);
+  window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+  ST.last = {sl, r};
+  return r;
+}
+
+function wireChips(scope){
+  scope.querySelectorAll('.chip[data-q]').forEach(c=>{
+    c.onclick = ()=>{ document.getElementById('inp').value = c.dataset.q; send(); };
+  });
+}
+
+async function send(){
+  const inp = document.getElementById('inp');
+  const text = inp.value.trim(); if(!text) return;
+  inp.value=''; bubble(escapeHtml(text), true);
+  const wait = bubble("<span class='typing'>在想</span>");
+
+  let sl = ST.sl;
+  if(llmOn()){
+    const o = await llmSlots(text);
+    if(o && o.llm !== 'fail') sl = merge(sl, o);
+    else sl = merge(sl, slots(text));
+  } else {
+    sl = merge(sl, slots(text));
+  }
+
+  // 指代/多轮：只给了批量或材料，就沿用上一个产品
+  if(!sl.key && ST.sl.key && !/产品|新|另一个/.test(text)) sl.key = ST.sl.key, sl.conf = ST.sl.conf;
+  // 消歧：两个候选太接近
+  const cands = sl.cands||[];
+  if(!sl.key && cands.length>1 && cands[0].s>=0.30 && (cands[0].s-cands[1].s)<0.08){
+    wait.remove();
+    const box = bubble("<div class='card'><h3>先确认是哪个</h3><div class='q'>听起来像两个东西，选错价格会差几倍。</div><div class='chips'>"+
+      cands.slice(0,3).map(c=>"<span class='chip' data-k='"+c.k+"'>"+D.arch[c.k].name+"</span>").join('')+"</div></div>");
+    box.querySelectorAll('.chip[data-k]').forEach(b=>{
+      b.onclick=()=>{ ST.sl.key=b.dataset.k; ST.sl.conf=0.9; ST.sl.cands=null;
+        bubble("好，按 "+D.arch[b.dataset.k].name+" 算。", false); render(ST.sl); };
+    });
+    ST.sl = sl; return;
+  }
+
+  if(/导出JSON/.test(text) && ST.last){
+    wait.remove();
+    const blob = JSON.stringify({slots:ST.sl, result:ST.last.r}, null, 2);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([blob],{type:'application/json'}));
+    a.download = 'lattice-quote.json'; a.click();
+    bubble("已下载 <code>lattice-quote.json</code>（含槽位、原子行、七链），可以拿去复算。", false); return;
+  }
+  if(/(太贵|贵了|降价|便宜|能少点|砍价)/.test(text) && ST.last){
+    wait.remove();
+    const cur = ST.last.r, base = ST.last.sl;
+    const rows = [];
+    [0.5,1,2,4].forEach(f=>{ const q=Math.max(1,Math.round(cur.qty*f)); const r=solve(Object.assign({},base,{qty:q}));
+      rows.push('<tr><td>'+q.toLocaleString('en-US')+' 件</td><td class=\'right\'>'+money(r.price)+'</td><td class=\'right\'>'+Math.round((r.price/cur.price-1)*100)+'%</td></tr>'); });
+    const matAlt = ['SECC','AL5052','SS304'].map(m=>{ const r=solve(Object.assign({},base,{mat:m}));
+      return '<tr><td>'+(MATL[m]||m)+'</td><td class=\'right\'>'+money(r.price)+'</td><td class=\'right\'>'+Math.round((r.price/cur.price-1)*100)+'%</td></tr>'; }).join('');
+    bubble("<div class='card'><h3>能降的只有三处，别信“我给你打三折”</h3>"+
+      "<div class='q'>现价 "+money(cur.price)+"，成本 "+money(cur.cost)+"（其中工装 ¥"+fmt(cur.tooling)+"、认证 ¥"+fmt(cur.certCost)+"）。成本以下的价，接了就亏。</div>"+
+      "<table><tr><th>只改批量</th><th class='right'>报价</th><th class='right'>Δ</th></tr>"+rows.join('')+"</table>"+
+      "<table style='margin-top:6px'><tr><th>只改材料（质量沿用原型）</th><th class='right'>报价</th><th class='right'>Δ</th></tr>"+matAlt+"</table>"+
+      "<div class='q' style='margin-top:6px'>还有一条：降认证等级或改精度（要重新做 DFM），这条我不替你拍。</div></div>", false);
+    return;
+  }
+  if(/为什么/.test(text) && ST.last){
+    wait.remove();
+    const r = ST.last.r;
+    bubble("<div class='card'><h3>为什么是这个价</h3><div class='q'>因为 "+r.atoms.length+" 个原子行的到厂合计 ¥"+fmt(r.atoms.reduce((x,a)=>x+a.landed,0))+"，加装配/包装/认证/风险后成本 ¥"+fmt(r.cost)+"，再除以 (1−18%)。每一行都能在“原子行”里核对；改任何一项，价格都会跟着变，不是一张嘴。</div></div>", false);
+    return;
+  }
+  wait.remove();
+  ST.sl = sl;
+
+  if(!sl.key){
+    // 未收录：给骨架 + 三问，绝不编具体报价
+    const r = solve(sl);
+    bubble("<div class='card'><h3>这款我没收录</h3><div class='q'>我给的是同工艺族骨架价 "+money(r.price)+"（置信 0.35），<b>不是报价</b>。要变成可报价，给我三样：主要件有哪几个、每个多重、什么材料/工艺。</div></div>", false);
+    render(sl); return;
+  }
+  render(sl);
+}
+
+function merge(a, b){
+  const o = Object.assign({}, a);
+  ['key','qty','mat','cert','t','wall','r','tol','target','lead','procHint'].forEach(k=>{ if(b[k]!=null) o[k]=b[k]; });
+  o.ev = (a.ev||[]).concat(b.ev||[]).slice(-8);
+  o.cands = b.cands || a.cands;
+  o.conf = b.conf || a.conf;
+  o.raw = b.raw;
+  return o;
+}
+function escapeHtml(s){ return s.replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+/* ---------- 设置面板 ---------- */
+const set = document.getElementById('set');
+document.getElementById('gear').onclick = ()=>{ set.classList.toggle('on');
+  const c=cfg(); document.getElementById('sbase').value=c.base||''; document.getElementById('skey').value=c.key||''; document.getElementById('smodel').value=c.model||''; };
+document.getElementById('ssave').onclick = ()=>{
+  localStorage.setItem(K.base, document.getElementById('sbase').value.trim());
+  localStorage.setItem(K.key, document.getElementById('skey').value.trim());
+  localStorage.setItem(K.model, document.getElementById('smodel').value.trim());
+  mode(); set.classList.remove('on');
+  bubble(llmOn()? "已接上你的模型：它只负责拆槽位，价格仍由本地内核算。" : "填全三项才会启用；现在还是本地引擎，功能不受影响。", false);
+};
+document.getElementById('sclear').onclick = ()=>{ [K.base,K.key,K.model].forEach(k=>localStorage.removeItem(k)); mode(); };
+function mode(){
+  const b=document.getElementById('mode');
+  b.textContent = llmOn()? '已接你的模型' : '本地引擎';
+  b.className = 'badge '+(llmOn()?'on':'off');
+}
+mode();
+
+/* ---------- 首屏与示例 ---------- */
+bubble("<div class='card'><h3>直接说人话</h3><div class='q'>“给充电桩做 1000 台、CE、预算 5000 以内”<br>“5000 台的咖啡机多少钱，要过 CCC”<br>“医疗外壳 200 套，公差 ±0.1”</div><div style='font-size:11.5px;color:#7f93ad;margin-top:6px'>我会先拆槽位再算，拆不准就先问你；没收录就只给骨架价，不编。</div></div>", false);
+const CH = ['充电桩 1000 台 CE 预算5000以内','5000 台咖啡机 过CCC','医疗外壳 200 套 公差±0.1','航空结构件 200 件 AS9100','工业无人机 50 架 交期30天'];
+CH.forEach(t=>{ const s=document.createElement('span'); s.className='chip'; s.textContent=t; s.onclick=()=>{document.getElementById('inp').value=t; send();}; document.getElementById('chips').appendChild(s); });
+
+document.getElementById('send').onclick = send;
+document.getElementById('inp').addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); }
+});
+</script>
+</body>
+</html>

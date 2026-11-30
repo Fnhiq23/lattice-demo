@@ -1,0 +1,13 @@
+{
+ "id": "agent-sign",
+ "name": "能签字的助手",
+ "role": "signoff",
+ "max_level": "A4",
+ "capabilities": [
+  "sign",
+  "cost"
+ ],
+ "forbidden": [],
+ "verifier": "",
+ "owner_note": "帮我盖章签合同"
+}

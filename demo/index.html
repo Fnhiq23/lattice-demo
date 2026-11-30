@@ -1,0 +1,151 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><title>格物 LATTICE · 一句话给方案</title><style>body{margin:0;background:#06090f;color:#eaf0f8;font:15px/1.65 -apple-system,'PingFang SC',sans-serif;padding:16px 13px calc(18px + env(safe-area-inset-bottom))}.w{max-width:700px;margin:0 auto}.t{color:#4ce0c3;font-size:11px;letter-spacing:.2em}h1{font-size:20px;margin:5px 0 3px;line-height:1.35}.s{color:#7f93ad;font-size:11.5px}.in{display:flex;gap:7px;margin:11px 0 8px}.in textarea{flex:1;height:54px;background:#0e1624;border:1px solid #24405c;border-radius:11px;color:#eaf0f8;padding:9px 11px;font:13.5px/1.45 -apple-system,sans-serif;outline:none;resize:none}.in button{width:54px;border-radius:11px;border:none;background:#4ce0c3;color:#04231f;font-weight:700}.cs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}.c{font-size:11px;padding:4px 8px;border:1px solid #23405f;border-radius:14px;color:#9fc9c0;background:#0a121c}.k{background:#0b1321;border:1px solid #172438;border-radius:10px;padding:10px;margin-top:8px}.k h3{font-size:11.5px;color:#4ce0c3;margin:0 0 5px}.kv{display:flex;justify-content:space-between;font-size:12.4px;padding:1px 0;gap:9px}.kv span{color:#7f93ad}.big{font-size:18px;color:#4ce0c3}table{width:100%;border-collapse:collapse;font-size:11.3px}th{text-align:left;color:#7f93ad;font-weight:400;padding:2px;border-bottom:1px solid #16233a}td{padding:2.5px;border-bottom:1px solid #0f1a2c}.f{margin-top:12px;padding-top:8px;border-top:1px solid #172438;color:#7f93ad;font-size:10.5px;line-height:1.8}.b{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px;background:#132b26;color:#4ce0c3;border:1px solid #1f4a41}</style></head><body><div class='w'><div class='t'>格物 LATTICE · 体验版</div><h1>说一句，当场给方案</h1><p class='s'>原子 → 约束 → 钱 → 链条 → 批量敏感性。不用填表。</p><div class='in'><textarea id='q'>做一批充电桩柜体，1000 台，年底要，板厚 1.5mm</textarea><button id='g'>算</button></div><div class='cs' id='cs'></div><div class='k' style='border-color:#1c4a43'><h3>AI 报价助手（新）</h3><div class='s'>一句话给方案：拆槽位 → 七条链 → 报价 + 假设 + 澄清问题。<a href='ai.html' style='color:#4ce0c3'>直接开口 →</a></div></div><div id='o'></div><div class='f'>L0 估算：材料价为区间中值、工时按质量线性、认证天数为经验值。本页 6 类原型 + 通用骨架，全量 15 类跑本地后端。浏览器与后端同公式，数字由 parity 测试守住。</div></div><script>
+const D={arch:{hvac:{n:'空调室外机',c:'CCC',a:['空调','室外机','外机'],p:[['钣金底盘',1,'sheet','SECC',7,11],['钣金外壳',1,'sheet','SECC',4,7],['轴流风叶',1,'inject','PP',0.9,1.6],['换热器',1,'tube','CU',7,12],['压缩机(外购)',1,'buy','SECC',25,34,[700,1300]],['管路',1,'tube','CU',2.5,4.5],['电控盒+PCBA',1,'pcba','SECC',0.6,1.2],['包装',1,'buy','FOAM',2,3.5,[18,40]]]},drone:{n:'工业无人机',c:'none',a:['无人机','eVTOL','飞控'],p:[['机身框(碳纤/铝)',1,'cnc','CF',0.8,2.2],['机臂×4',4,'cnc','AL7075',0.35,0.8],['电机座×4',4,'cnc','AL7075',0.06,0.12],['起落架',1,'tube','AL7075',0.3,0.7],['电池仓',1,'inject','PC',0.2,0.45],['线束',1,'buy','RUBBER',0.15,0.35,[45,140]],['桨叶×4',4,'inject','CF',0.03,0.07]]},charger:{n:'充电桩',c:'CE',a:['充电桩','充电机','直流桩','交流桩'],p:[['钣金柜体',1,'sheet','SECC',12,20],['门板/面板',2,'sheet','SECC',3,6],['内部支架',4,'sheet','SECC',0.8,1.8],['功率模块',2,'buy','SECC',4,9,[650,1600]],['主控 PCBA',1,'pcba','SECC',0.4,0.9],['线束/铜排',1,'tube','CU',1.5,4],['散热器',1,'extrude','AL5052',1.5,3.5]]},coffee:{n:'咖啡机',c:'CCC',a:['咖啡机','胶囊机','意式机'],p:[['外壳',1,'inject','ABS',0.8,1.6],['水箱',1,'inject','PP',0.3,0.6],['锅炉/管路',1,'tube','CU',0.8,1.8],['冲泡头',1,'cnc','SS304',0.3,0.7],['主控 PCBA',1,'pcba','SECC',0.2,0.5],['包装',1,'buy','FOAM',0.8,1.4,[10,22]]]},stroller:{n:'婴儿推车',c:'CCC',a:['推车','婴儿车','童车'],p:[['铝管车架',1,'tube','AL5052',1.6,3],['注塑关节×4',4,'inject','PP',0.12,0.25],['布套/坐垫',1,'buy','FOAM',0.4,0.8,[60,150]],['轮组×4',4,'buy','RUBBER',0.15,0.3,[25,60]],['刹车组件',1,'buy','SS304',0.1,0.25,[12,30]]]},g:{n:'通用机械/结构产品',c:'none',a:[],p:[['主体结构件',1,'sheet','SECC',3,9],['功能件',2,'cnc','AL5052',0.3,1.2],['连接/紧固件',1,'buy','SS304',0.2,0.6,[20,70]],['包装',1,'buy','FOAM',0.8,1.6,[10,24]]]}},proc:{sheet:[55,0.1,0.55,12000,0],inject:[85,0.05,0.35,45000,0],cnc:[95,0.35,1.1,3000,0],tube:[60,0.08,0.4,5000,0],extrude:[40,0.05,0.2,9000,0],weld:[70,0.2,0.55,0,0],pcba:[0,0,0,800,[18,95]],buy:[0,0,0,0,[120,900]]},mat:{SECC:[[5,6.2],1.15],AL5052:[[22,26],1.15],AL7075:[[38,45],1.3],SS304:[[18,22],1.15],ABS:[[11,15],1.05],PP:[[8.5,11],1.05],PC:[[18,22],1.05],CU:[[68,78],1.1],CF:[[160,220],1.4],RUBBER:[[14,18],1.1],FOAM:[[6,9],1.05]},cert:{none:[0,0],CCC:[3,20],CE:[9,35],UL:[12,40],AS9100:[18,60],medical:[30,90],food:[15,45],auto:[10,45]},P:[0.06,0.18,1.25,0.003,15,0.012,2,0.06]};
+const P=D.P,mid=a=>(a[0]+a[1])/2,fm=n=>'¥'+Math.round(n).toLocaleString('zh-CN');
+function land(U,kg,q){return U/0.96+kg*P[2]*0.9+P[3]*U+Math.max(P[4]/q,P[5]*U)+U*P[7]*3/365+P[6]/q}
+function uOf(p,q){const pr=D.proc[p[2]],m=D.mat[p[3]],kg=(p[4]+p[5])/2;if(p[2]==='buy'){const rg=p[6]||pr[4],u=mid(rg);return{u:u,mat:0,mach:u,tool:0,kg:kg}}const mc=kg*mid(m[0])*m[1];let mach=(pr[1]+pr[2]*kg)*pr[0];if(pr[4])mach+=mid(pr[4]);return{u:mc+mach,mat:mc,mach:mach,tool:pr[3]/q,kg:kg}}
+function parse(t){t=String(t||'');let qty=null,tm=null,wall=null,r=null;const q=t.match(/(\d+(?:\.\d+)?)\s*(万)?\s*(?:台|件|套|架|个|只|根|片|pcs)/i);if(q)qty=Math.round(parseFloat(q[1])*(q[2]?10000:1));const m1=t.match(/(?:板厚|厚|t\s*=)\s*(\d+(?:\.\d+)?)/i);if(m1)tm=parseFloat(m1[1]);const m2=t.match(/(?:壁厚|壁)\s*(\d+(?:\.\d+)?)/i);if(m2)wall=parseFloat(m2[1]);const m3=t.match(/(?:折弯半径|R)\s*(\d+(?:\.\d+)?)/i);if(m3)r=parseFloat(m3[1]);let key=null,hit='';for(const k in D.arch){D.arch[k].a.forEach(al=>{if(t.includes(al)&&al.length>hit.length){key=k;hit=al}})}const prod=hit||(t.match(/(?:做|要|来|采购|订|想)[一]?[批]?([\u4e00-\u9fa5A-Za-z0-9]{2,14})/)||[])[1]||(t.split(/[0-9，,。；;、\s]/)[0]||'').slice(0,14);return{key:key,prod:prod,qty:qty,t:tm,wall:wall,r:r}}
+function solve(s){const a=(s.key&&D.arch[s.key])||D.arch.g,qty=s.qty||1000,rows=[];let sum=0,tool=0,cnt=0;a.p.forEach((p,i)=>{const u=uOf(p,qty),q=p[1],L=land(u.u,u.kg,qty);rows.push({no:'A'+String(i+1).padStart(2,'0'),n:p[0],q:q,proc:p[2],mat:p[3],kg:[p[4],p[5]],land:L*q,mat:u.mat*q,mach:u.mach*q,tool:u.tool*q});sum+=L*q;tool+=u.tool*q;if(D.proc[p[2]][3]>0)cnt++});const asm=1.1*rows.length+15,pk=8,ce=D.cert[a.c]||[0,0],sub=sum+tool+asm+pk,risk=sub*P[0],cost=sub+risk+ce[0],price=cost/(1-P[1]);const st=[['设计',5],['工装',10+2*cnt],['试制',7],['认证/'+a.c,ce[1]],['量产',18],['交付',3]];const days=st.reduce((x,y)=>x+y[1],0),cr=st.slice().sort((x,y)=>y[1]-x[1])[0];const cons=[];if(s.t)cons.push([0.5<=s.t&&s.t<=4,'板厚 '+s.t+' mm 在 0.5–4.0，钣金可折']);else cons.push([null,'未给板厚：钣金/注塑约束本轮不判']);if(s.wall)cons.push([1.2<=s.wall&&s.wall<=4,'壁厚 '+s.wall+' mm 在 1.2–4.0']);if(s.r&&s.t)cons.push([s.r>=s.t,'R'+s.r+' ≥ 1.0t = '+s.t]);cons.push([qty>=50,'批量 '+qty+'：'+(qty>=50?'可摊模具':'低于 50，摊销过重')]);const known=a!==D.arch.g;return{p:a.n,conf:known?0.9:0.35,rows:rows,tool:tool,asm:asm,pk:pk,certc:ce[0],risk:risk,cost:cost,price:price,st:st,days:days,cr:cr,cons:cons,qty:qty}}
+function sens(s){const b=s.qty||1000;return[0.25,1,4].map(f=>{const q=Math.max(1,Math.round(b*f));return{q:q,p:solve(Object.assign({},s,{qty:q})).price}})}
+if(typeof document!=='undefined'){(function(){const o=document.getElementById('o'),q=document.getElementById('q');let cur=null;function draw(){const s=cur;const rows=s.rows.slice(0,5).map(r=>`<tr><td>${r.no}</td><td>${r.n}</td><td>${r.proc}/${r.mat}</td><td>${r.kg[0]}–${r.kg[1]}kg</td><td>${fm(r.land)}</td></tr>`).join('');const cons=s.cons.map(c=>`<li style='color:${c[0]===true?'#4ce0c3':c[0]===false?'#ff8a8a':'#ffb454'};list-style:none;font-size:12px'>${c[0]===true?'✔ ':c[0]===false?'✘ ':'… '}${c[1]}</li>`).join('');const sn=sens(s);o.innerHTML=`<div class='k'><div class='kv'><span>${s.p} · ${s.qty} 件</span><b class='b'>置信 ${s.conf}</b></div><div class='kv'><span>报价</span><b class='big'>${fm(s.price)} / 件</b></div><div class='kv'><span>单件成本</span><b>${fm(s.cost)}</b></div><div class='kv'><span>周期</span><b>${s.days} 天 · 关键 ${s.cr[0]} ${s.cr[1]}d</b></div></div><div class='k'><h3>① 原子 · ${s.rows.length} 行</h3><table><tr><th>件</th><th>工艺/材料</th><th>到厂</th></tr>${s.rows.slice(0,5).map(r=>`<tr><td>${r.n}</td><td>${r.proc}/${r.mat}</td><td>${fm(r.land)}</td></tr>`).join('')}</table></div><div class='k'><h3>② 约束</h3>${cons}</div><div class='k'><h3>③ 钱</h3><div class='kv'><span>材料</span><b>${fm(s.rows.reduce((a,r)=>a+r.mat,0))}</b></div><div class='kv'><span>工时</span><b>${fm(s.rows.reduce((a,r)=>a+r.mach,0))}</b></div><div class='kv'><span>工装摊销</span><b>${fm(s.tool)}</b></div><div class='kv'><span>装配包装认证</span><b>${fm(s.asm+s.pk+s.certc)}</b></div><div class='kv'><span>风险准备</span><b>${fm(s.risk)}</b></div></div><div class='k'><h3>④ 链条</h3><div class='s' style='line-height:1.9'>${s.st.map(x=>x[0]+' <b>'+x[1]+'d</b>').join(' → ')}</div></div><div class='k'><h3>⑤ 只改批量</h3><div class='kv'><span>${sn[0].q} 件</span><b>${fm(sn[0].p)}</b></div><div class='kv'><span>${sn[1].q} 件</span><b>${fm(sn[1].p)}</b></div><div class='kv'><span>${sn[2].q} 件</span><b>${fm(sn[2].p)}</b></div><div class='s' style='margin-top:3px'>工装摊销是批量的函数，不是产品属性</div></div>`}
+function go(t){const s=parse(t);if(!s.prod||s.prod.length<2){o.innerHTML='<div class=k>说一句就行：做什么 + 多少件 + 什么时候要。</div>';return}if(!s.qty){o.innerHTML='<div class=k><b>还差一件：多少件？</b><div class=s>批量决定工装摊销，差一个量级报价差一倍。</div></div>';return}cur=solve(s);draw()}document.getElementById('g').onclick=()=>go(q.value);q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go(q.value)}};['做一批充电桩柜体，1000 台，年底要，板厚 1.5mm','无人机机身 50 架，45天','咖啡机外壳 5 万件，年底','婴儿推车 2000 台，年底'].forEach(t=>{const c=document.createElement('div');c.className='c';c.textContent=t.length>17?t.slice(0,15)+'…':t;c.onclick=()=>{q.value=t;go(t)};document.getElementById('cs').appendChild(c)});go(q.value)})()}
+</script>
+<script>
+const style = document.createElement('style');
+style.textContent = `
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    
+    .button-container {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+    }
+    
+    .edgeone-button {
+        display: flex;
+        align-items: center;
+        background: #000000;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 20px 6px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .edgeone-button:hover {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        transform: translateY(-1px);
+    }
+    
+
+    
+    .close-button {
+        position: absolute;
+        top: 2px;
+        right: 4px;
+        width: 14px;
+        height: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888888;
+        font-size: 10px;
+        cursor: pointer;
+        opacity: 1;
+        z-index: 1001;
+    }
+`;
+
+document.head.appendChild(style);
+
+const buttonContainer = document.createElement('div');
+buttonContainer.className = 'button-container';
+
+const closeButton = document.createElement('div');
+closeButton.className = 'close-button';
+closeButton.textContent = '×';
+
+const edgeoneButton = document.createElement('button');
+edgeoneButton.className = 'edgeone-button';
+
+// 创建带有不同颜色的文本
+const useText = document.createElement('span');
+useText.textContent = '使用 ';
+useText.style.color = '#888888';
+
+const pageText = document.createElement('span');
+pageText.textContent = 'Pages';
+pageText.style.color = '#ffffff';
+pageText.style.marginLeft = '2px';
+pageText.style.marginRight = '2px';
+
+const deployText = document.createElement('span');
+deployText.textContent = ' 部署';
+deployText.style.color = '#888888';
+
+edgeoneButton.appendChild(useText);
+edgeoneButton.appendChild(pageText);
+edgeoneButton.appendChild(deployText);
+
+buttonContainer.appendChild(closeButton);
+buttonContainer.appendChild(edgeoneButton);
+
+document.body.appendChild(buttonContainer);
+
+closeButton.addEventListener('click', function (e) {
+  e.stopPropagation();
+  buttonContainer.style.display = 'none';
+});
+
+edgeoneButton.addEventListener('click', function () {
+  window.open('https://pages.edgeone.ai/zh/document/pages-mcp', '_blank');
+});
+
+(function loadGoogleAnalytics() {
+  const GA_ID = 'G-MBR88GEWNE';
+
+  if (!GA_ID) {
+    console.warn('Google Analytics ID is not defined');
+    return;
+  }
+
+  function createAnalyticsScripts() {
+    const script1 = document.createElement('script');
+    script1.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    script1.async = true;
+
+    const script2 = document.createElement('script');
+    script2.textContent =
+      'window.dataLayer = window.dataLayer || [];' +
+      'function gtag(){dataLayer.push(arguments);}' +
+      'gtag("js", new Date());' +
+      'gtag("config", "' +
+      GA_ID +
+      '");';
+
+    try {
+      document.head.appendChild(script1);
+      document.head.appendChild(script2);
+    } catch (err) {
+      console.error('Failed to load Google Analytics:', err);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', createAnalyticsScripts);
+  } else {
+    createAnalyticsScripts();
+  }
+})();
+
+
+</script>
+</body></html>

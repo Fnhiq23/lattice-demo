@@ -1,0 +1,65 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>Agent 集群 · 格物 LATTICE</title>
+<style>body{margin:0;background:#070b12;color:#e7eef8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:880px;margin:0 auto;padding:22px 15px 60px}.t{color:#4ce0c3;font-size:11px;letter-spacing:.18em}
+h1{font-size:21px;margin:6px 0 8px}h2{font-size:15px;margin:24px 0 8px;padding-left:9px;border-left:3px solid #4ce0c3}
+.s{color:#8ea4bb;font-size:12px}.k{background:#0b1321;border:1px solid #172438;border-radius:11px;padding:10px 12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #131f31;padding:6px 4px;text-align:left;vertical-align:top}
+th{color:#8ea4bb;font-weight:400}code{background:#101c2c;padding:1px 5px;border-radius:4px;font-size:11.5px;color:#8fe3d2}
+.tag{font-size:10px;border:1px solid #1d3049;color:#8ea4bb;padding:1px 5px;border-radius:4px;margin-right:5px}
+.tag.ok{color:#4ce0c3;border-color:#1f5a4c}.tag.no{color:#ff8a8a;border-color:#4a1c1c}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.n{background:#0f1a2b;border:1px solid #16233a;border-radius:9px;padding:7px 9px}.n b{display:block;font-size:17px;color:#4ce0c3}.n span{font-size:10.5px;color:#7f93ad}
+.f{margin-top:24px;padding-top:12px;border-top:1px solid #172438;color:#7f93ad;font-size:11px;line-height:2}
+ul{padding-left:16px}</style></head><body><div class='w'>
+<div class='t'>LATTICE · AGENT CLUSTER（离线资格与记账层）</div>
+<h1>12 席官方 + 你自配的席：谁能接、接不了交谁、交人交什么</h1>
+<p class='s'>一次接管 = 交付一个 C=(主体,动作,凭证)。没命中 G1–G9 的，不许把人当 API 用。</p>
+<div class='grid'>
+ <div class='n'><b>35</b><span>执行单元（34 校验 + 1 签核）</span></div>
+ <div class='n'><b>100.0%</b><span>首次通过率</span></div>
+ <div class='n'><b>2.86%</b><span>接管率</span></div>
+ <div class='n'><b>12 / 1</b><span>官方席 / 用户席</span></div>
+</div>
+
+<h2>深度：从“AI 做不了”触底到三种原因</h2>
+<div class='k'>担责、在场、隐性判断——再往下拆，收敛成一个原子：<b>C = (主体, 动作, 凭证)</b>。
+准备、汇总、催办都不算接管。推论很硬：<b>AI 做不了只有四种真实原因</b>——没权限(G1)、没身体(G2)、不能担责(G3)、没有隐性知识(G4)，其余一律不许推给人。
+<div class='s' style='margin-top:6px'>经济判据：S = 1+(1−p)+(1−p)²；E_AI = c_a·S + (1−p)³·(c_h+c_ctx) + p_s·L；E_H = c_h+c_ctx。
+本次按 p=0.85 算：<b>E_AI 1.53 vs E_H 9.00</b> → 交 AI（余量 7.47 分钟当量）。</div></div>
+
+<h2>官方 12 席（有 verifier 才能上岗）</h2>
+<div class='k'><table><tr><th>席</th><th>角色</th><th>级</th><th>能力</th><th>verifier</th></tr><tr><td><b>OPS-01</b><div class='s'>总控席</div></td><td>orchestrator</td><td>A1</td><td class='s'>plan、route、ledger</td><td><code>tools/agents_check.py::cluster</code></td></tr><tr><td><b>PLAN-02</b><div class='s'>规划席</div></td><td>planner</td><td>A1</td><td class='s'>plan、dfm_review、schedule</td><td><code>tools/core_check.py</code></td></tr><tr><td><b>COST-03</b><div class='s'>成本内核席</div></td><td>cost</td><td>A0</td><td class='s'>cost、quote</td><td><code>tools/parity.py</code></td></tr><tr><td><b>DFM-04</b><div class='s'>可制造性席</div></td><td>dfm</td><td>A1</td><td class='s'>dfm_review、inspect</td><td><code>gewu/rules.py</code></td></tr><tr><td><b>SUP-05</b><div class='s'>供应链席</div></td><td>supply</td><td>A2</td><td class='s'>sourcing、compare</td><td><code>gewu/cost.py::supply</code></td></tr><tr><td><b>SCHED-06</b><div class='s'>排产席</div></td><td>scheduler</td><td>A0</td><td class='s'>schedule、move</td><td><code>core/scheduler.py</code></td></tr><tr><td><b>SAFE-07</b><div class='s'>安全门席（有否决权）</div></td><td>safety</td><td>A0</td><td class='s'>gate、audit</td><td><code>core/safety.py</code></td></tr><tr><td><b>SIGN-08</b><div class='s'>签核协调席（只排不签）</div></td><td>signoff_coordinator</td><td>A2</td><td class='s'>sign_request、handoff</td><td><code>tools/agents_check.py::no_sign</code></td></tr><tr><td><b>QA-09</b><div class='s'>质检复核席（独立实例）</div></td><td>qa</td><td>A1</td><td class='s'>verify、replay</td><td><code>bash verify.sh</code></td></tr><tr><td><b>DATA-10</b><div class='s'>数据投喂席</div></td><td>harvest</td><td>A0</td><td class='s'>harvest、score</td><td><code>tools/harvest_check.py</code></td></tr><tr><td><b>LEDGER-11</b><div class='s'>台账席</div></td><td>ledger</td><td>A0</td><td class='s'>ledger、attest</td><td><code>core/ledger.py</code></td></tr><tr><td><b>CLIENT-12</b><div class='s'>客户交付席</div></td><td>delivery</td><td>A1</td><td class='s'>deliver、explain</td><td><code>tools/health.py</code></td></tr></table>
+<div class='s' style='margin-top:6px'>安全门席有否决权；签核协调席<b>只排不签</b>；质检席必须是独立实例，不能自评自过。</div></div>
+<h2>用户自配席</h2><div class='k'><table><tr><th>席</th><th>角色</th><th>级别</th><th>能力</th><th>verifier</th></tr><tr><td><b>USR-COST-01</b><div class='s'>我的材料价表</div></td><td>cost</td><td>A1</td><td class='s'>cost、quote</td><td><code>python3 my_price_table_test.py</code></td></tr></table></div>
+<h2>用户自配席：规则不是提示词，是校验器</h2>
+<div class='k'><ul><li><span class='tag ok'>可上线</span>USR-COST-01</li></ul>
+<div class='s' style='margin-top:6px'>样例：<a href='examples/user-cost.valid.json' style='color:#8fe3d2'>合规配置</a> ·
+<a href='examples/user-sign.invalid.json' style='color:#8fe3d2'>违规配置（自称能签字）</a>；
+规则源 <a href='user-schema.json' style='color:#8fe3d2'>user-schema.json</a>。用户席上限 A2、最多 8 席、每角色 2 席，四项禁用能力永不解禁。</div></div>
+
+<h2>广度：任务动作词 → 席位（官方优先，用户补缺）</h2>
+<div class='k'><table><tr><th>动作词</th><th>接的席</th></tr><tr><td>cost</td><td><code>COST-03</code></td></tr><tr><td>dfm_review</td><td><code>DFM-04</code></td></tr><tr><td>schedule</td><td><code>SCHED-06</code></td></tr><tr><td>sign_request</td><td><code>SIGN-08</code></td></tr><tr><td>verify</td><td><code>QA-09</code></td></tr></table>
+<div class='s'>缺口：sign。有缺口时如实报，不许拿“通用 Agent”糊过去。</div></div>
+
+<h2>九道接管门：谁都不许自己拍板</h2>
+<div class='k'><table><tr><th>门</th><th>含义</th><th>能否由 Agent 自行处理</th></tr><tr><td>G1</td><td>权限（登录态/验证码/实名）</td><td>官方席可提</td></tr><tr><td>G2</td><td>在场（原件/印章/设备）</td><td>只能交人/协调</td></tr><tr><td>G3</td><td>担责（付款/签约/报价承诺）</td><td>只能交人/协调</td></tr><tr><td>G4</td><td>隐性判断（审美/取舍）</td><td>官方席可提</td></tr><tr><td>G5</td><td>感知（读不准的图像纸质）</td><td>只能交人/协调</td></tr><tr><td>G6</td><td>反复失败（≥2 次）</td><td>官方席可提</td></tr><tr><td>G7</td><td>资质（持证签章）</td><td>只能交人/协调</td></tr><tr><td>G8</td><td>跨组织授权</td><td>只能交人/协调</td></tr><tr><td>G9</td><td>时效（窗口期/名额）</td><td>官方席可提</td></tr></table></div>
+
+<h2>指标（这一次真跑出来的）</h2>
+<div class='k'><table>
+<tr><td>执行单元</td><td>35（A0 校验 34，失败 0；A4 签核 1）</td></tr>
+<tr><td>首次通过率</td><td>100.0%（目标 ≥80%）</td></tr>
+<tr><td>接管率</td><td>2.86%（目标 ≤10%）</td></tr>
+<tr><td>人时密度</td><td>1.8 分钟/次接管（目标 ≤2）</td></tr>
+<tr><td>台账</td><td><code>c95d124c7a93a495</code></td></tr></table></div>
+
+<h2>全网数据在喂给谁</h2>
+<div class='k'><div class='s'>数据投喂席当前台账：32 节点 / 61 边 / 5 个无人区格。它只喂“该探哪一格”，不喂“该怎么报价”——报价永远来自成本内核。</div></div>
+
+<h2>它不承诺什么</h2>
+<div class='k'><ul><li>运行时离线：不调用任何大模型，只做资格、组队、校验与记账；真实执行需接推理后端与工具网关。</li><li>用户 Agent 永远拿不到签核/报价承诺/对外发布/收款四项；它只能提出升级建议。</li><li>接管率低不代表自动化好：首过率 <80% 或人时密度 >2 min/单元，说明拆解有问题，不是人太慢。</li></ul></div>
+
+<div class='f'>复算 <code>python3 -m agents.runtime</code>｜守门 <code>python3 tools/agents_check.py</code>｜摘要 <code>1ffd0fc5e36b16c4</code><br>
+离线资格层：不调用大模型、不连设备、不代签、不代收款。真跑要接推理后端与工具网关，并保留人工签核。<br>
+<a href='../connect/' style='color:#8fe3d2'>← 接通台</a> · <a href='../brain/' style='color:#8fe3d2'>内核</a><br>水印 LATTICE-CANARY-7f3a</div>
+</div></body></html>

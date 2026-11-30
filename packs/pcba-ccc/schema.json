@@ -1,0 +1,26 @@
+{
+  "cell": {"proc": "pcba", "cert": "CCC"},
+  "hypothesis": "PCBA 在 CCC 认证约束下，公开证据薄、我们没覆盖，是本平台值得先探的无人区格子。",
+  "kernel_estimate": {"qty3_per_unit": 331.9, "qty3_total": 995.7, "qty60_per_unit": 73.6, "qty60_total": 4416.1, "band": 0.15,
+                      "note": "用公开层 PCBA 内核（per_unit 18–95 取中值 56.5、工装 800、kg 0.45）算的 L0 估算，不是报价"},
+  "design": {
+    "stage1": {"n": 3, "purpose": "探针：只判“有没有系统性致命缺陷”，不判比率"},
+    "stage2": {"n": 60, "purpose": "小批：用零缺陷下的 95% 上界判“返工率 < 5%”"},
+    "why_60": "二项分布：零缺陷时 95% 上界 = 1−0.05^(1/n)；n=59 → 4.95%，n=60 → 4.87%。取 60 留余量。"
+  },
+  "thresholds": {
+    "F1_critical_defect": {"rule": "3 件里任何一件出现开路/短路/焊盘脱落 → 立即不成立", "max_allowed": 0},
+    "F2_rework_rate": {"rule": "60 件里返工或功能失效件数 k；要求 95% 上界 < 5%", "k_max": 0,
+                       "k0_upper": 0.0487, "k1_upper": 0.0766},
+    "F3_cost_deviation": {"rule": "实测到厂均价与内核估算偏差 ≤25%", "max_pct": 0.25},
+    "F4_evidence": {"rule": "该格公开证据 ≥2 条独立来源，否则不进推荐", "min_edges": 2}
+  },
+  "decision": {"all_pass": "进下一轮：报价前先做 60 件小批，签核后给客户", "any_fail": "写“本格不成立”，不推广、不硬做，把失败原因回灌 params/axioms"},
+  "probe3_columns": ["sample_id","board_lot","vendor","date","stackup_layers","thickness_mm","copper_oz",
+                     "min_trace_mm","min_gap_mm","board_mm_x","board_mm_y","smt_points",
+                     "critical_defect","rework_flag","rework_min","functional_test","actual_landed_cost_cny","note"],
+  "lot60_columns": ["sample_id","rework_flag","rework_min","defect_code","functional_test","note"],
+  "required_probe": ["sample_id","board_lot","vendor","date","stackup_layers","thickness_mm","min_trace_mm",
+                     "min_gap_mm","critical_defect","functional_test","actual_landed_cost_cny"],
+  "required_lot": ["sample_id","rework_flag","functional_test"]
+}

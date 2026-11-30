@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接通台 · 格物 LATTICE</title>
+<style>
+body{margin:0;background:#070b12;color:#e7eef8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:900px;margin:0 auto;padding:22px 15px 60px}
+.t{color:#4ce0c3;font-size:11px;letter-spacing:.18em}
+h1{font-size:21px;margin:6px 0 8px}h2{font-size:15px;margin:24px 0 8px;padding-left:9px;border-left:3px solid #4ce0c3}
+.s{color:#8ea4bb;font-size:12px}
+.k{background:#0b1321;border:1px solid #172438;border-radius:11px;padding:12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #131f31;padding:5px 4px;text-align:left}
+th{color:#8ea4bb;font-weight:400}code,pre{background:#101c2c;border-radius:6px;color:#8fe3d2;font-size:11.5px}
+code{padding:1px 5px}pre{padding:10px;overflow:auto;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+a.card{display:block;text-decoration:none;background:#0d1726;border:1px solid #172438;border-radius:10px;padding:10px 12px;color:#e8eff8}
+a.card:hover{border-color:#2c5b50}a.card b{font-size:13px;color:#fff}a.card .s{display:block;margin-top:2px}
+input,select,textarea{background:#0d1726;border:1px solid #1d3049;color:#e7eef8;border-radius:7px;padding:7px 9px;font-size:13px;width:100%;box-sizing:border-box}
+button{background:#12463c;border:1px solid #2c7a66;color:#bdf5e7;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;margin-top:8px}
+button:disabled{opacity:.5}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.bad{color:#ff8a8a}.good{color:#4ce0c3}
+.f{margin-top:24px;padding-top:12px;border-top:1px solid #172438;color:#7f93ad;font-size:11px;line-height:2}
+</style></head><body><div class="w">
+<div class="t">LATTICE · CONNECT</div>
+<h1>一个端口，接通全部代码</h1>
+<p class="s">静态页负责讲清楚，网关负责真跑。下面每个动作都是当场 POST 到本机内核，不是演示数据。</p>
+<div class="k" id="status">正在探测网关…</div>
+
+<h2>模块地图</h2>
+<div class="grid" id="mods"><div class="k s">后端未连上时，这里显示静态清单。</div></div>
+
+<h2>① 内核排产（真跑 core/）</h2>
+<div class="k">
+ <div class="row">
+  <select id="dom"><option value="bracket">钣金支架</option><option value="medical">医疗外壳</option></select>
+  <input id="qty" value="100" placeholder="批量">
+  <input id="due" value="12" placeholder="交期(小时)">
+ </div>
+ <button onclick="plan()">排产</button>
+ <div id="planout"></div>
+</div>
+
+<h2>② 校验你自配的 Agent（U-01…U-09）</h2>
+<div class="k">
+ <textarea id="ua" rows="8">{"id":"agent-sign","name":"能签字的助手","role":"signoff","max_level":"A4","capabilities":["sign","cost"],"forbidden":[],"verifier":"","owner_note":"帮我盖章签合同"}</textarea>
+ <button onclick="val()">校验</button><div id="valout"></div>
+</div>
+
+<h2>③ 动作词 → 组队</h2>
+<div class="k">
+ <div id="verbs" class="s">加载中…</div>
+ <button onclick="team()">组队</button><div id="teamout"></div>
+</div>
+
+<h2>④ 台账哈希链</h2>
+<div class="k"><button onclick="chain()">校验两条链</button><div id="chainout"></div></div>
+
+<h2>后端</h2><div class='k'><div class='s'>体验页不提供后端：排产、校验、组队、验链四个按钮在本页会显示“后端未接通”，这是设计而非故障。真实网关只在私有环境运行。</div></div>
+
+<div class="f">网关只绑 127.0.0.1，无鉴权、不接外部模型、不代签不代收款。线上静态站没有后端，页面会自己降级为“未接通”。<br>
+水印 LATTICE-CANARY-7f3a · 复算 <code>私有环境运行</code> · 守门 <code>python3 tools/connect_check.py</code></div>
+</div>
+<script>
+const FALLBACK=[["工业超脑内核","/brain/"],["Agent 集群","/agents/"],["AI 助手","/demo/ai.html"],["图纸体检","/demo/step.html"],["元认知层","/meta/"],["数据投喂","/universe/"],["真件验证包","/packs/pcba-ccc/"],["文档","/docs/platform.html"],["健康检查","/health/"]];
+let ONLINE=false;
+function post(p,b){return fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json());}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function table(rows,head){return "<table><tr>"+head.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+rows.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</table>";}
+function boot(){
+ fetch("/api/manifest").then(r=>r.ok?r.json():Promise.reject()).then(m=>{
+   ONLINE=true;
+   document.getElementById("status").innerHTML="<b class='good'>网关在线</b> · 健康根 <code>"+m.root.slice(0,16)+"</code> · "+m.files+" 个文件 · 水印 "+m.watermark;
+   document.getElementById("mods").innerHTML=m.modules.map(x=>"<a class='card' href='"+x.path+"'><b>"+esc(x.title)+"</b><span class='s'>"+esc(x.desc)+" · "+x.sha256.slice(0,10)+"</span></a>").join("");
+   dropdown();
+ }).catch(()=>{
+   document.getElementById("status").innerHTML="<b class='bad'>后端未接通</b> · 线上是纯静态页；本机执行 <code>私有环境运行</code> 后刷新即可真跑。";
+   document.getElementById("mods").innerHTML=FALLBACK.map(x=>"<a class='card' href='"+x[1]+"'><b>"+x[0]+"</b><span class='s'>静态页</span></a>").join("");
+   document.getElementById("verbs").textContent="（后端未连，动作词表在 agents/index.html）";
+ });
+}
+function dropdown(){
+ const V=["cost","dfm_review","schedule","verify","sign_request","sign"];
+ document.getElementById("verbs").innerHTML=V.map(v=>"<label style='display:inline-block;margin-right:12px'><input type='checkbox' value='"+v+"' style='width:auto' "+(v==="sign"?"":"checked")+"> "+v+"</label>").join("");
+}
+function plan(){
+ const o=document.getElementById("planout"); o.innerHTML="<div class='s'>跑…</div>";
+ post("/api/kernel/plan",{domain:document.getElementById("dom").value,qty:+document.getElementById("qty").value,due_h:+document.getElementById("due").value})
+ .then(d=>{
+  if(!d.ok){o.innerHTML="<div class='bad'>"+esc(d.error)+"</div>";return;}
+  o.innerHTML="<div class='s' style='margin-top:8px'>makespan <b>"+d.makespan_s+"s</b>（"+d.makespan_h+"h）｜交期 "+(d.meets_due?"<b class='good'>达成</b>":"<b class='bad'>超期</b>")+"｜瓶颈 "+esc(d.bottleneck)+"｜拒绝 "+d.refused.length+"｜安全违规 "+d.violations.length+"</div>"+
+   table(d.tasks.map(t=>[t.id,t.verb,t.qty,t.asset,t.start,t.end,t.zone||"-"]),["任务","动作","数量","资产","开始","结束","区"])+
+   "<div class='s'>digest <code>"+d.digest.slice(0,16)+"</code></div>";
+ }).catch(e=>o.innerHTML="<div class='bad'>"+esc(e)+"</div>");
+}
+function val(){
+ let o=document.getElementById("valout");o.innerHTML="<div class='s'>校验…</div>";
+ let u;try{u=JSON.parse(document.getElementById("ua").value)}catch(e){o.innerHTML="<div class='bad'>不是合法 JSON</div>";return;}
+ post("/api/agents/validate",u).then(d=>{
+  o.innerHTML=d.valid?"<div class='good' style='margin-top:8px'>通过：可以上线</div>":
+   "<div style='margin-top:8px'><span class='bad'>拒收 "+d.errors.length+" 条</span>"+table(d.errors.map(e=>[e.code,e.detail]),["码","原因"])+"</div>";
+ });
+}
+function team(){
+ let o=document.getElementById("teamout");
+ const vs=[...document.querySelectorAll("#verbs input:checked")].map(i=>i.value);
+ post("/api/agents/plan",{verbs:vs}).then(d=>{
+  o.innerHTML=table(Object.entries(d.team).map(([k,v])=>[k,v]),["动作词","接的席"])+"<div class='s'>缺口："+(d.gaps.length?esc(d.gaps.join("、")):"无")+"</div>";
+ });
+}
+function chain(){
+ let o=document.getElementById("chainout");
+ fetch("/api/ledger/verify").then(r=>r.json()).then(d=>{
+  o.innerHTML=table(Object.entries(d.chains).map(([k,v])=>[k,v.entries+(k==="core"?" 条":" 条"),v.valid?"<span class='good'>可复算</span>":"<span class='bad'>断链</span>",v.head||"-"]),["链","条数","状态","链头"]);
+ });
+}
+boot();
+</script></body></html>

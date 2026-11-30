@@ -1,0 +1,64 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>经济体：12 席、撮合、托管与现金路径 · 格物 LATTICE</title><style>body{margin:0;background:#06090f;color:#e7eef8;font:16px/1.85 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:26px;line-height:1.35;margin:6px 0 14px;color:#fff}
+h2{font-size:19px;margin:30px 0 10px;padding-left:10px;border-left:3px solid #4ce0c3}
+h3{font-size:16px;margin:22px 0 8px;color:#9fe6d8}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.6px}
+th,td{border:1px solid #1d2c42;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#0f1a2b;color:#9fc9c0;font-weight:600}
+code{background:#101c2c;padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8fe3d2}
+pre{background:#0b1522;border:1px solid #1b2a3f;border-radius:8px;padding:12px;overflow-x:auto;font-size:12.6px}
+blockquote{border-left:3px solid #2b4a66;margin:12px 0;padding:2px 0 2px 12px;color:#9ab0c8}
+a{color:#4ce0c3}
+.foot{margin-top:44px;padding-top:14px;border-top:1px solid #172438;color:#7f93ad;font-size:11.5px;line-height:2}
+</style></head><body><div class='w'>
+<div style='font-size:12px;color:#7f93ad'><a href='../index.html'>← 首页</a> · <a href='../demo/'>在线演示</a></div>
+<h1>经济体：12 席、撮合、托管与现金路径</h1>
+
+<blockquote>产物：<code>gewu/agents.py</code>（编制与调度）· <code>gewu/market.py</code>（发单接单撮合与结算）· <code>gewu/vault.py</code>（可验不可看）· <code>tools/release.py</code>（水印公开包）· <code>market/index.html</code></blockquote>
+<blockquote>复算：<code>python3 -m gewu agents &amp;&amp; python3 -m gewu market &amp;&amp; python3 -m gewu vault &amp;&amp; python3 tools/release.py</code></blockquote>
+<h2>一、先泼一盆冷水：微支付不赚钱</h2>
+<p>619 张工单（419 返工 + 200 体检），18 席 Agent 并行，<strong>10.2 小时跑完</strong>（人工口径约 413 小时，40 倍）。计量总额 <strong>¥215.41</strong>，单均 <strong>¥0.35</strong>。</p>
+<p>这就是微支付的真面目：它是<strong>记账单位</strong>，不是收入模型。谁想靠&quot;每检查 ¥0.02&quot;活下来，会在第二个月饿死——因为 gas 与对账成本比本金高一个数量级。所以正确结构只能是三层：链下计量 → 每 100 单压 Merkle 根 → 合约按根释放。本包 7 个 epoch，对账恒等式 <code>Σ计量 = 释放 + 平台</code> <strong>平</strong>。</p>
+<h2>二、钱到底在哪三处</h2>
+<table><tr><th>来源</th><th>口径</th><th>一单/一架的量</th><th>证据级别</th></tr>
+<tr><td><strong>机型体检费</strong></td><td>¥8,000–30,000/机型，首批定金 ¥3,000</td><td>9 机型 → ¥72,000–270,000</td><td>L0（零付费意向）</td></tr>
+<tr><td><strong>采购抽成</strong></td><td>2% GMV</td><td>¥902,614 → <strong>¥18,052</strong></td><td>L2（锚点实抓，GMV 为模型）</td></tr>
+<tr><td><strong>签核抽成</strong></td><td>15% × ¥8/件</td><td>1116 件 → 平台 ¥<strong>1,339</strong></td><td>L0（签核人 0 位）</td></tr>
+<tr><td>撮合抽成</td><td>2% × 外部工单托管</td><td>200 单 ¥48 → <strong>¥0.96</strong></td><td>演示</td></tr>
+<tr><td>存证订阅</td><td>¥99/月 × 20 席</td><td>¥1,980/月</td><td>L0</td></tr>
+</table>
+<p>平台侧合计 <strong>¥19,392</strong>（不含体检费本体）。看清楚：<strong>99% 的钱来自&quot;体检 + 采购抽成&quot;，不是来自微支付，也不是来自抽佣撮合。</strong></p>
+<p>一条自觉的纪律：<strong>内部返工工单（¥43,367）不抽自己的钱。</strong> 对自家研发成本抽 2%，只是把左口袋的钱放进右口袋，还会让报表好看得可疑。</p>
+<h2>三、社交性与工作性：声誉不是打分，是抵押</h2>
+<ul><li><strong>人→Agent 发单</strong>：写清验收标准与截止时间，托管先行；接单方按 <code>原子数 × 单价 × (1 + (1−声誉))</code> 报价。</li><li><strong>Agent→Agent 接单</strong>：能力域匹配（judge/verify/proof/pay/gate/grow），一个专员只对一个可验收产物负责，禁止两人共管。</li><li><strong>机→机协同</strong>：验证方与签核方<strong>职责分离</strong>，合约层 <code>require</code> 强制；签核只能由自然人出。</li><li><strong>声誉冷启动</strong>：外部池初始声誉 0.51–0.70，本轮公式 <code>rep_out = 0.6×初始 + 0.4×按期率</code>。<strong>没有历史交付的外援，声誉永远上不去</strong>——所以真实机制必须是「质押 + 抽样复核」，不是打分。打分可以刷，质押不能。</li></ul>
+<h2>四、可验不可看：能证明什么，不能证明什么</h2>
+<p><code>vault.py</code> 封存 200 条，三项检验全 PASS：包含性（3 叶默克尔证明）、篡改可检出（改 1 bit 即失配）、无密钥者只能验不能读。</p>
+<p><strong>必须承认的两条</strong>：</p>
+<ol><li>拿到密钥的人泄露内容，<strong>技术防不住</strong>——那是合同、准入与追责的事。</li><li>v1 不做全几何 ZK。对任意几何的应力约束做 ZK 仍是研究问题；本包用「CAE 出证 + 签名 + 承诺」替代，不承诺做不到的事。</li></ol>
+<h2>五、IP 防线：公开发行 18 个文件，核心一个不发</h2>
+<p><code>tools/release.py</code> 是白名单制（新文件默认不发），打包前做泄漏扫描，命中即中止。</p>
+<ul><li><strong>发</strong>：规范、Atom Schema、<code>cost.py</code>/<code>params.py</code>/<code>rules.py</code>/<code>vault.py</code>/<code>market.py</code> 等方法内核、12 条约束、平台文档。</li><li><strong>不发</strong>：供应商名录与锚点价、<code>supply_graph.json</code>、样张 CSV、评估答案、几何 OBJ、返工工单、合约字节码（未审计）。</li><li><strong>水印</strong>：每个公开文件写入 <code>fp=HMAC(build)</code> 头；另埋金丝雀 <code>LATTICE-CANARY-7f3a</code>，一旦出现在第三方库里，即证明取自本包。</li><li><strong>诚实</strong>：水印能证明&quot;这文件从我这出去的&quot;，<strong>不能阻止别人改写后使用</strong>。防克隆靠的是「数据不发 + 服务在云端 + 证据链在链上」，不是靠注释。</li></ul>
+<h2>六、为什么客户&quot;绕不过&quot;（唯一真实的锁定）</h2>
+<p>不是靠话术，是靠<strong>切换成本</strong>：客户一旦用哈希链交付，换掉我们就要重跑 1116 件体检、重建 200 件样张口径、重签 12 条约束、重算到厂价——<strong>证据链不可迁移</strong>。这是唯一站得住的锁定；&quot;生态&quot;&quot;网络效应&quot;在只有 2 个客户时都是空话。</p>
+<h2>七、14 天搞钱路径（我能做的与不能做的）</h2>
+<table><tr><th>天</th><th>动作</th><th>产物</th><th>谁执行</th></tr>
+<tr><td>D0–2</td><td>10 家目标厂名单复核（公开报道口径）</td><td><code>founder/outreach.md</code></td><td>我</td></tr>
+<tr><td>D2–3</td><td>200 件样张 PDF + 邀约文案</td><td>已有（9 页）</td><td>我</td></tr>
+<tr><td>D3–5</td><td>发出 5 家（邮件/微信）</td><td>文案定稿</td><td><strong>你</strong>（我不代发邮件）</td></tr>
+<tr><td>D5–8</td><td>免费 20 件体检换 30 分钟会</td><td>体检单页</td><td>我出工具，你会客</td></tr>
+<tr><td>D8–11</td><td>报价 8,000–30,000/机型，定金 3,000</td><td>报价单</td><td>你签，我不代签</td></tr>
+<tr><td>D11–14</td><td>收定金、排产、交付首批 200 件</td><td>交付包</td><td>你收款（<strong>我不代收、不发布收款信息</strong>）</td></tr>
+</table>
+<p>你给的收款账户与 GitHub 账号，我<strong>不会</strong>写进任何页面、文档或公开包——一旦公开，等于把收款入口交给钓鱼与冒名者。这是保护你，不是不领情。</p>
+<p>目标定得住的说法：<strong>14 天内 1 份 ¥3,000 定金</strong>。按 10 家 × 20% 意向率，期望 2 份；做不到就证伪，改产品不改话术。</p>
+<h2>八、边界（不许含糊）</h2>
+<ul><li>合约<strong>未审计、未部署</strong>；链上结算只有恒等式验证，没有真实资金流过。</li><li>撮合里的 18 席 Agent 是<strong>编制与调度模型</strong>，不是 18 个独立部署的智能体进程。</li><li>619 张工单来自我们自己的返工与样张数据，<strong>不是客户真实发单</strong>。</li><li>体检 9 机型、签核 ¥8/件、订阅 ¥99 均为自定价格，<strong>零付费验证</strong>。</li><li>那个&quot;10.2 小时&quot;是软件判定与计量时间，<strong>不含</strong>物理制造（航空仍 49 天物理段）。</li></ul>
+<div class='foot'>格物 LATTICE · 公开层 pub-2026-11-30 · 水印 LATTICE-CANARY-7f3a（转载须保留）<br>
+本页由 <code>tools/site_docs.py</code> 从仓库内 Markdown 生成，数字与口径以原文为准；不承诺适航、不替代持证工程师签核。</div>
+</div></body></html>

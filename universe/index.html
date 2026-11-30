@@ -1,0 +1,59 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>数据投喂 · 知识-工艺超图与 AI 无人区</title>
+<style>body{margin:0;background:#070b12;color:#e7eef8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:820px;margin:0 auto;padding:22px 15px 60px}.t{color:#4ce0c3;font-size:11px;letter-spacing:.18em}
+h1{font-size:21px;margin:6px 0 8px}h2{font-size:15px;margin:24px 0 8px;padding-left:9px;border-left:3px solid #4ce0c3}
+.s{color:#8ea4bb;font-size:12px}.k{background:#0b1321;border:1px solid #172438;border-radius:11px;padding:11px 12px;margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:12.2px}th,td{border-bottom:1px solid #131f31;padding:6px 4px;vertical-align:top;text-align:left}
+th{color:#8ea4bb;font-weight:400}.right{text-align:right;width:84px}
+.bar{height:4px;background:#122033;border-radius:2px;margin-top:3px;overflow:hidden}
+.bar i{display:block;height:4px;background:linear-gradient(90deg,#4ce0c3,#2b7fbf)}
+.tag{font-size:10px;border:1px solid #1d3049;color:#8ea4bb;padding:1px 5px;border-radius:4px;margin-right:5px}
+li{margin:5px 0}code{background:#101c2c;padding:1px 5px;border-radius:4px;font-size:11.5px;color:#8fe3d2;word-break:break-all}
+a{color:#9fe9dc;text-decoration:none}.f{margin-top:26px;padding-top:12px;border-top:1px solid #172438;color:#7f93ad;font-size:11px;line-height:2}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.n{background:#0f1a2b;border:1px solid #16233a;border-radius:9px;padding:7px 9px}
+.n b{display:block;font-size:17px;color:#4ce0c3}.n span{font-size:10.5px;color:#7f93ad}</style></head><body><div class='w'>
+<div class='t'>LATTICE · HARVEST → HYPERGRAPH → UNIVERSE</div>
+<h1>不定时扫公开数据，一直喂这张图</h1>
+<p class='s'>最近一次投喂 2026-11-30 06:29 UTC｜累计 10 轮｜节点 32｜超边 61｜白名单 3 个公开接口（OpenAlex / Crossref / GitHub）</p>
+<div class='grid'>
+  <div class='n'><b>5</b><span>工艺族节点</span></div>
+  <div class='n'><b>1</b><span>认证节点</span></div>
+  <div class='n'><b>2</b><span>材料节点</span></div>
+  <div class='n'><b>9</b><span>方法/工具节点</span></div>
+</div>
+
+<h2>AI 无人区：最该先探的 6 格</h2>
+<div class='k'><code>score = (0.45·gap + 0.25·unc + 0.15·demand + 0.15·ai) × rel；rel=0.55+0.45·min(1,joint/2)；E=E_p+2·E_pc+E_c/4；gap=1−E/(E+3)</code>
+<div class='s' style='margin-top:6px'>这是排序器，不是市场预测；分数只说明“我们的证据薄且没覆盖”，不说明有人买。<br>格子里 ≥0.55 的有 5 个，中位 0.305；当前可用证据边 23 条；最近一轮失败 0 个请求（其余是通用领域边，不参与打分）。同工艺族最多取 2 格，保证覆盖面。</div></div>
+<div class='k'><table><tr><th>格子（工艺 × 认证）</th><th class='right'>score</th><th>为什么 / 先探什么</th></tr><tr><td><b>pcba × CCC</b> <a href='../packs/pcba-ccc/'><b>验证包 →</b></a><div class='s'>该格证据 0 条（加权 0.0）｜工艺族覆盖 7/15｜同时要求此认证的原型 5 个｜AI 方法占 0%（工艺族证据 0 条）</div></td><td class='right'><b>0.67</b><div class='bar'><i style='width:66%'></i></div></td><td class='s'>先拿 3 件真实件跑PCBA×CCC：量公差达成率与返工率；返工>5% 或成本偏差>25% 就判本格不成立</td></tr><tr><td><b>extrude × CE</b><div class='s'>该格证据 0 条（加权 0.1）｜工艺族覆盖 5/15｜同时要求此认证的原型 2 个｜AI 方法占 0%（工艺族证据 0 条）</div></td><td class='right'><b>0.64</b><div class='bar'><i style='width:64%'></i></div></td><td class='s'>先拿 3 件真实件跑挤压×CE：量公差达成率与返工率；返工>5% 或成本偏差>25% 就判本格不成立</td></tr><tr><td><b>extrude × CCC</b><div class='s'>该格证据 0 条（加权 0.0）｜工艺族覆盖 5/15｜同时要求此认证的原型 2 个｜AI 方法占 0%（工艺族证据 0 条）</div></td><td class='right'><b>0.64</b><div class='bar'><i style='width:63%'></i></div></td><td class='s'>先拿 3 件真实件跑挤压×CCC：量公差达成率与返工率；返工>5% 或成本偏差>25% 就判本格不成立</td></tr><tr><td><b>tube × CCC</b><div class='s'>该格证据 0 条（加权 2.2）｜工艺族覆盖 9/15｜同时要求此认证的原型 5 个｜AI 方法占 100%（工艺族证据 1 条）</div></td><td class='right'><b>0.60</b><div class='bar'><i style='width:60%'></i></div></td><td class='s'>先拿 3 件真实件跑管件×CCC：量公差达成率与返工率；返工>5% 或成本偏差>25% 就判本格不成立</td></tr><tr><td><b>tube × none</b><div class='s'>该格证据 0 条（加权 2.2）｜工艺族覆盖 9/15｜同时要求此认证的原型 2 个｜AI 方法占 100%（工艺族证据 1 条）</div></td><td class='right'><b>0.58</b><div class='bar'><i style='width:57%'></i></div></td><td class='s'>先拿 3 件真实件跑管件×无认证：量公差达成率与返工率；返工>5% 或成本偏差>25% 就判本格不成立</td></tr><tr><td><b>pcba × food</b><div class='s'>该格证据 0 条（加权 0.0）｜工艺族覆盖 7/15｜同时要求此认证的原型 1 个｜AI 方法占 0%（工艺族证据 0 条）</div></td><td class='right'><b>0.49</b><div class='bar'><i style='width:48%'></i></div></td><td class='s'>先拿 3 件真实件跑PCBA×食品接触：量公差达成率与返工率；返工>5% 或成本偏差>25% 就判本格不成立</td></tr></table></div>
+
+<h2>超图怎么长（超边，不是父子树）</h2>
+<div class='k'><div class='s'>一条证据同时支撑多个节点（工艺族、材料、认证、方法），所以是超边 <code>sup=[proc:sheet, cert:CE, method:cost-estimation]</code>，不是两两连线。权重 <code>w=exp(−age/540)</code> 衰减；同一 URL 只算一次，重复出现 +0.15；超过 600 条按权淘汰。每条边强制带 <code>url</code>、<code>seen</code>、<code>w</code>、<code>sup</code>——没有出处的边进不来。</div>
+<div class='s' style='margin-top:6px'>节点构成：cat 14、cert 1、domain 1、mat 2、method 9、proc 5；超边构成：human 2、paper 44、repo 15。</div></div>
+
+<h2>最近进来的证据（点开即原文）</h2>
+<div class='k'><ul style='padding-left:16px'><li><span class='tag'>论文</span><a href='https://doi.org/10.1007/978-0-387-23324-6_2' target='_blank' rel='noopener'>Product Life Cycle Cost Model</a><div class='s'>Computer-Based Design and Manufacturing｜见于 2026-11-30 06:29 UTC｜w=2.35｜支撑 method:cost-model</div></li><li><span class='tag'>论文</span><a href='https://doi.org/10.33915/etd.9188' target='_blank' rel='noopener'>Development of a tolerance design model in manufacturing assembly and design of </a><div class='s'>-｜见于 2026-11-30 06:29 UTC｜w=2.35｜支撑 method:tolerance</div></li><li><span class='tag'>论文</span><a href='https://doi.org/10.1115/detc2006-99605' target='_blank' rel='noopener'>A Lifecycle-Cost Model of Concept Testing</a><div class='s'>Volume 4b: 11th Design for Manufacturing｜见于 2026-11-30 06:29 UTC｜w=2.35｜支撑 method:cost-model</div></li><li><span class='tag'>论文</span><a href='https://doi.org/10.1115/imece1997-0008' target='_blank' rel='noopener'>A Cost Model of New Electronic Products for Use During the Design and Developmen</a><div class='s'>Concurrent Product Design and Environmen｜见于 2026-11-30 06:29 UTC｜w=2.35｜支撑 method:cost-model</div></li><li><span class='tag'>论文</span><a href='https://doi.org/10.1016/j.mfglet.2023.08.086' target='_blank' rel='noopener'>A Knowledge Graph-based knowledge representation for adaptive manufacturing cont</a><div class='s'>Manufacturing Letters｜见于 2026-11-30 06:29 UTC｜w=2.35｜支撑 method:knowledge-graph</div></li><li><span class='tag'>论文</span><a href='https://doi.org/10.1016/b978-0-443-13812-6.00009-9' target='_blank' rel='noopener'>Engineering knowledge management and industrial knowledge graph</a><div class='s'>Digital Manufacturing｜见于 2026-11-30 06:29 UTC｜w=2.35｜支撑 method:knowledge-graph</div></li></ul></div>
+
+<h2>人工投喂（未自动核验，权重 0.6）</h2>
+<div class='k'><ul style='padding-left:16px'><li><span class='tag'>人工</span><a href='https://doi.org/10.1016/j.jmsy.2021.101035' target='_blank' rel='noopener'>制造系统成本估算与工艺选择的公开综述（示例投喂）</a><div class='s'>人工投喂 · maintainer｜支撑 proc:inject、method:cost-estimation｜w=0.60｜<b>未自动核验</b></div></li><li><span class='tag'>人工</span>格物 LATTICE 公开层（本仓，示例投喂）（源码已私有）<div class='s'>人工投喂 · maintainer｜支撑 proc:sheet、cert:CE｜w=0.60｜<b>未自动核验</b></div></li></ul></div>
+
+<h2>台账：每轮一个哈希，删一条就对不上</h2>
+<div class='k'><ul style='padding-left:16px' class='s'><li>2026-11-30 06:08 UTC｜槽 20261130-1｜条目 59｜新边 0｜中位分 0.324｜<code>9fe5e970ebdf</code></li><li>2026-11-30 06:15 UTC｜槽 20261130-1｜条目 55｜新边 0｜中位分 0.319｜<code>1efe7f81f87c</code></li><li>2026-11-30 06:18 UTC｜槽 20261130-1｜条目 61｜新边 0｜中位分 0.314｜<code>e4e2e0220919</code></li><li>2026-11-30 06:26 UTC｜槽 20261130-1｜条目 55｜新边 0｜中位分 0.309｜<code>baad2243cf84</code></li><li>2026-11-30 06:28 UTC｜槽 20261130-1｜条目 61｜新边 0｜中位分 0.305｜<code>006add0b8433</code></li></ul></div>
+
+<h2>它不会做什么</h2>
+<div class='k'><div class='s'>
+① 不登录、不绕反爬、不带 cookie；403/429 记失败，不拿旧数据冒充新数据。<br>
+② 不抓个人信息、不做全网无差别爬取；只扫 3 个公开接口的检索结果，每个请求间强制 sleep。<br>
+③ 不把这页当市场预测——它只回答“下一步先验证哪一格”。<br>
+④ 论文/仓库只作“方法/工具证据”，不进价格；价格仍由内核公式算。
+</div></div>
+
+<h2>怎么投喂</h2>
+<div class='k'><div class='s'>点“投喂一条证据”开 issue：填公开 URL、它支撑哪个工艺族/材料/认证、一句话理由。规则：只收 https、拒内网地址、不复述时不抓对方页面、人工证据权重 0.6 且页面标注“未自动核验”。<br>
+投喂一条证据 →（源码已私有）｜维护者用 <code>python3 tools/inbox_add.py ...</code> 落库。</div></div>
+
+<div class='f'>复算 <code>python3 harvest/run.py --force</code>｜校验 <code>python3 tools/harvest_check.py</code>｜定时 <code>.github/workflows/harvest.yml</code> 每 6 小时触发、约 6 成概率真跑（不定时）<br>
+水印 LATTICE-CANARY-7f3a｜本页由脚本生成，不含埋点</div>
+</div></body></html>

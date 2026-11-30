@@ -1,0 +1,71 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>验证包 · PCBA × CCC</title>
+<style>body{margin:0;background:#070b12;color:#e7eef8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif}
+.w{max-width:820px;margin:0 auto;padding:22px 15px 60px}.t{color:#4ce0c3;font-size:11px;letter-spacing:.18em}
+h1{font-size:21px;margin:6px 0 8px}h2{font-size:15px;margin:24px 0 8px;padding-left:9px;border-left:3px solid #4ce0c3}
+.k{background:#0b1321;border:1px solid #172438;border-radius:11px;padding:11px 12px;margin-top:9px}
+.s{color:#8ea4bb;font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #131f31;padding:5px 4px;text-align:left}
+th{color:#8ea4bb;font-weight:400}.r{text-align:right}code{background:#101c2c;padding:1px 5px;border-radius:4px;font-size:11.5px;color:#8fe3d2;word-break:break-all}
+a{color:#9fe9dc;text-decoration:none}.tag{font-size:10px;border:1px solid #1d3049;color:#8ea4bb;padding:1px 5px;border-radius:4px;margin-right:5px}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.n{background:#0f1a2b;border:1px solid #16233a;border-radius:9px;padding:7px 9px}.n b{display:block;font-size:17px;color:#4ce0c3}.n span{font-size:10.5px;color:#7f93ad}
+.f{margin-top:26px;padding-top:12px;border-top:1px solid #172438;color:#7f93ad;font-size:11px;line-height:2}
+.warn{border-color:#4a1c1c;background:#140d10}.warn h3{color:#ff8a8a}
+</style></head><body><div class='w'>
+<div class='t'>LATTICE · 真件验证包 001</div>
+<h1>PCBA × CCC：这一格到底成不成立</h1>
+<p class='s'>从投喂页 top 1 拿出来，做成能执行的实验：3 件探针 + 60 件小批，四道门，填完就出结论。</p>
+
+<div class='num'>
+ <div class='n'><b>0</div><span>该格现有独立证据（条）</b></div>
+ <div class='n'><b>7/15</b><span>原型用到 PCBA</span></div>
+ <div class='n'><b>5</b><span>同时要求 CCC 的原型</span></div>
+</div>
+
+<h2>为什么是这一格</h2>
+<div class='k'><div class='s'>在 8×8 超图格子里，它 <b>score 0.665</b> 排第一：公开证据几乎为零（F4 现在就是不过），平台 15 个公开原型里 7 个用到 PCBA、5 个要求 CCC，而 AI/成本方法在这块有活可干。注意：分数只说明“该先验证”，<b>不说明有人买</b>。</div></div>
+
+<h2>设计：3 件探针 + 60 件小批</h2>
+<div class='k'><div class='s'>
+<b>3 件</b>只回答一个问题：有没有系统性致命缺陷（开路/短路/焊盘脱落）。<br>
+<b>60 件</b>才回答比率：二项分布下，零缺陷时 95% 单侧上界 <code>1−0.05^(1/n)</code>，<b>n=60 → 4.87% &lt; 5%</b>（n=59 是 4.95%，取 60 留余量）。<br>
+<b>为什么不能用 3 件判 5%</b>：3 件零缺陷的上界是 63%，那只证明“没看到”，不证明“低于 5%”。<br>
+样本独立性：探针件最好另做；复用 60 件的前 3 件能省 ¥996，但会让统计不独立，我们不推荐。
+</div></div>
+
+<h2>四道门（预登记，先写死再测）</h2>
+<div class='k'><table>
+<tr><th>门</th><th>规则</th><th class='r'>阈值</th></tr>
+<tr><td>F1 致命缺陷</td><td>3 件里任何一件开路/短路/焊盘脱落</td><td class='r'>0 容忍</td></tr>
+<tr><td>F2 返工率</td><td>60 件里返工或功能失效 k 件；95% 上界须 &lt;5%</td><td class='r'>k=0（上界 4.87%）</td></tr>
+<tr><td>F3 成本偏差</td><td>实测到厂均价 vs 内核估算 331.9（3 件档）</td><td class='r'>≤25%</td></tr>
+<tr><td>F4 证据</td><td>该格 ≥2 条独立公开来源，否则不进推荐</td><td class='r'>≥2 条（当前 0）</td></tr>
+</table>
+<div class='s' style='margin-top:6px'>k=1 的上界是 <b>7.66%</b>，超过 5% → 1 件返工就判不成立。这不是苛刻，是把“大概没问题”换成可算的数。</div></div>
+
+<h2>取数表（18 列 / 6 列）</h2>
+<div class='k'><div class='s'>探针表 <code>probe3.csv</code>：sample_id、批次、供应商、日期、层数、板厚、铜厚、最小线宽、最小间距、板长、板宽、焊点数、致命缺陷、返工、返工工时、功能测试、实测到厂价、备注。<br>
+小批表 <code>lot60.csv</code>：sample_id、返工(Y/N)、返工工时、缺陷代码、功能测试、备注。<br>
+两张表现在<b>只有编号、测量列全空</b>——模板里不许有假数据，填完才算实验。
+<div style='margin-top:8px'><a href='probe3.csv'>下载 probe3.csv</a> ｜ <a href='lot60.csv'>下载 lot60.csv</a> ｜ <a href='decide.py'>看判定器源码</a></div></div></div>
+
+<h2>要花多少钱（内核 L0 估算，±15%）</h2>
+<div class='k'><div class='s'>
+3 件：<b>¥331.9/件 → ¥995.7</b>（工装 800 摊到 3 件是大头）<br>
+60 件：<b>¥73.6/件 → ¥4,416.1</b><br>
+两段合计 <b>≈ ¥5,412</b>。这是用公开层 PCBA 内核（per_unit 18–95 取中值、工装 800、kg 0.45）算的，<b>不是报价</b>；真实打样价以供应商回价为准。
+</div></div>
+
+<h2>填完怎么跑</h2>
+<div class='k'><code>python3 packs/pcba-ccc/decide.py</code>
+<div class='s' style='margin-top:6px'>输出每道门 PASS/FAIL 与数值（含 95% 上界、成本偏差）。表没填完它会直接 <code>INCOMPLETE</code> 并列出缺哪几格——<b>先拒绝，再计算</b>。</div></div>
+
+<h2>现在跑会是什么结果</h2>
+<div class='k warn'><h3>NO_EVIDENCE，不是 PASS</h3><div class='s'>F4 现在 0 条独立证据，所以即使你 60 件全过，判定也是“不进推荐”。这不是坏消息：它说明这一格在公开世界还是空白，你做完实验本身就是第一份证据——把它投喂回来，下一轮这张图才算有据。</div></div>
+
+<h2>失败即结论</h2>
+<div class='k'><div class='s'>任一门 FAIL → 写“<b>本格不成立</b>”，不推广、不硬做、不把失败藏起来；把原因回灌到内核参数（比如 PCBA 的 per_unit 区间）与公理库。反过来，四门全过也不等于有人买——那要看订单，不看分数。</div></div>
+
+<div class='f'>复算 <code>python3 tools/pack_check.py</code>｜数据 <code>schema.json</code> 为准｜水印 LATTICE-CANARY-7f3a<br>
+本页无埋点、无收款入口；样本与供应商信息请自行脱敏后再贴。</div>
+</div></body></html>

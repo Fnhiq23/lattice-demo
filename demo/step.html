@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>图纸体检 · 上传 STEP 当场给区间</title>
+<style>
+body{margin:0;background:#06090f;color:#eaf0f8;font:15px/1.7 -apple-system,'PingFang SC',sans-serif;padding:18px 14px calc(24px + env(safe-area-inset-bottom))}
+.w{max-width:760px;margin:0 auto}
+.t{color:#4ce0c3;font-size:11px;letter-spacing:.2em}
+h1{font-size:21px;margin:5px 0 4px;line-height:1.35}
+.s{color:#7f93ad;font-size:11.7px}
+.drop{margin-top:12px;border:1px dashed #2b4a66;border-radius:12px;padding:18px 14px;text-align:center;background:#0a121c}
+.drop.on{border-color:#4ce0c3;background:#0d1c19}
+.drop b{color:#4ce0c3}
+.drop p{margin:6px 0 0;font-size:12px;color:#8ea4bb}
+.btn{display:inline-block;margin:8px 5px 0;padding:6px 12px;border-radius:9px;border:1px solid #24405c;background:#0e1624;color:#9fc9c0;font-size:12px;cursor:pointer}
+.btn:hover{border-color:#4ce0c3}
+.in{display:flex;gap:7px;margin-top:10px;align-items:center}
+.in label{font-size:12px;color:#8ea4bb}
+.in input{width:88px;background:#0e1624;border:1px solid #24405c;border-radius:8px;color:#eaf0f8;padding:5px 8px;font-size:12.5px}
+.k{background:#0b1321;border:1px solid #172438;border-radius:11px;padding:11px 12px;margin-top:10px}
+.k h3{font-size:12px;color:#4ce0c3;margin:0 0 6px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12.6px;padding:1.5px 0}
+.kv span{color:#7f93ad}
+.big{font-size:18px;color:#4ce0c3}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.4px;color:#8fe3d2;word-break:break-all}
+.u{color:#ffb454;font-size:12px;margin:5px 0}
+.badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:9px;background:#132b26;color:#4ce0c3;border:1px solid #1f4a41}
+.badge.w{background:#2a2213;color:#ffb454;border-color:#54401f}
+pre{background:#0b1522;border:1px solid #1b2a3f;border-radius:8px;padding:9px;overflow-x:auto;font-size:11px;color:#9fc9c0}
+a{color:#4ce0c3}
+.f{margin-top:16px;padding-top:10px;border-top:1px solid #172438;color:#7f93ad;font-size:10.8px;line-height:1.9}
+</style>
+</head>
+<body><div class='w'>
+<div class='t'>格物 LATTICE · 图纸体检（浏览器内算，不上传）</div>
+<h1>把 STEP 拖进来，当场给区间</h1>
+<p class='s'>文件不出你的手机/电脑——没有服务器、没有上传、没有埋点。算的是包围盒、圆特征与件型，给的是<b style='color:#4ce0c3'>区间</b>与<b style='color:#4ce0c3'>三个问题</b>，不是一个漂亮的假单价。</p>
+
+<div class='drop' id='drop'>
+  <b>拖 .step / .stp 到这里</b>，或
+  <input type='file' id='file' accept='.step,.stp,.STEP,.STP' style='display:none'>
+  <div>
+    <span class='btn' id='pick'>选文件</span>
+    <span class='btn' id='s1'>示例：法兰环 120×120×18</span>
+    <span class='btn' id='s2'>示例：薄板 300×200×2</span>
+  </div>
+  <p>示例件就在仓库里，任何人可下载复算</p>
+</div>
+
+<div class='in'><label>批量</label><input id='qty' value='1000' inputmode='numeric'><span class='s'>件（决定工装摊销）</span></div>
+
+<div id='out'></div>
+
+<div class='f'>
+本页与后端 <code>gewu/geom.py</code> 同一套判据（近圆→管、薄板→板、其余→箱体），净重区间同一公式；<b>价格层不同口径</b>：这里用公开层单件工艺内核，内层用 12 供方比价取最低，通常再低 0–8%。<br>
+DFM 判定不做：STEP 里没有孔边距、折弯半径、壁厚标注，规则函数按“缺参跳过”处理——<b class='u'>不冒充 PASS</b>。<br>
+水印 LATTICE-CANARY-7f3a · 无 cookie / 无网络请求 / 无数据留存。
+</div>
+</div>
+
+<script>
+// ── 与 gewu/geom.py 同判据 ──────────────────────────────────────────────
+const DENS={SECC:7.85,ABS:1.05,PP:1.05,CU:8.9,SWCH:7.85};
+const MAT_BY_KIND={panel:'SECC',bracket:'SECC',cover:'SECC',plastic:'ABS',impeller:'ABS',tube:'CU',fastener:'SWCH'};
+const FILL={panel:[0.04,0.16],bracket:[0.05,0.20],cover:[0.05,0.18],plastic:[0.55,0.85],impeller:[0.35,0.60],tube:[0.25,0.55],fastener:[0.55,0.90]};
+// 公开层单件工艺内核（与 demo 页同公式）
+const PROC={sheet:[55,0.10,0.55,12000],inject:[85,0.05,0.35,45000],cnc:[95,0.35,1.10,3000],tube:[60,0.08,0.40,5000]};
+const MATC={SECC:[[5,6.2],1.15],CU:[[68,78],1.1],ABS:[[11,15],1.05],SWCH:[[5,6.2],1.15]};
+const P=[0.06,0.18,1.25,0.003,15,0.012,2,0.06];
+
+function probe(src){
+  if(src.slice(0,64).indexOf('ISO-10303-21')<0) throw new Error('不是 STEP 文件（缺 ISO-10303-21 头）');
+  const CP=/CARTESIAN_POINT\s*\(\s*'[^']*'\s*,\s*\(\s*([-+0-9.Ee]+)\s*,\s*([-+0-9.Ee]+)\s*,\s*([-+0-9.Ee]+)\s*\)\s*\)/g;
+  const pts=[];let m;while((m=CP.exec(src)))pts.push([+m[1],+m[2],+m[3]]);
+  if(!pts.length) throw new Error('不含 CARTESIAN_POINT：本文件没有可测几何');
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),zs=pts.map(p=>p[2]);
+  const r3=v=>Math.round(v*1000)/1000;
+  const bbox={dx:r3(Math.max(...xs)-Math.min(...xs)),dy:r3(Math.max(...ys)-Math.min(...ys)),dz:r3(Math.max(...zs)-Math.min(...zs))};
+  const circles=[];const CR=/CIRCLE\s*\(\s*'[^']*'\s*,\s*#\d+\s*,\s*([0-9.Ee+-]+)/g;
+  while((m=CR.exec(src)))circles.push(Math.round(+m[1]*1000)/1000);
+  const ent={};const ENT=/#\d+\s*=\s*([A-Z_0-9]+)\s*\(/g;while((m=ENT.exec(src)))ent[m[1]]=(ent[m[1]]||0)+1;
+  return {points:pts.length,bbox:bbox,circle_r:[...new Set(circles)].sort((a,b)=>a-b),solid:src.indexOf('MANIFOLD_SOLID_BREP')>=0,entities:ent};
+}
+
+function infer(g){
+  const b=g.bbox,dims=[b.dx,b.dy,b.dz].sort((a,b)=>b-a);const big=dims[0],mid=dims[1],small=dims[2];
+  const area=big*mid;const mx=Math.max(b.dx,b.dy,1);
+  const circ=Math.abs(b.dx-b.dy)<=0.08*mx&&b.dz<0.8*big;
+  const notes=[];let kind,conf;
+  if(circ){kind='tube';conf=0.55;notes.push('外形近圆（'+b.dx+'×'+b.dy+'，高 '+b.dz+'），按环形/管类处理');
+    if(g.circle_r.length)notes.push('检出圆特征 R='+g.circle_r.slice(0,4).join('/')+' mm');}
+  else if(small<=4&&mid/Math.max(small,0.01)>=8){kind=area>=40000?'panel':'bracket';conf=0.6;notes.push('一维 '+small+' mm 远小于其余两维 → 薄板件（'+kind+'）');}
+  else if(g.circle_r.length&&big/Math.max(mid,1)>1.5){kind='tube';conf=0.45;notes.push('长条 + 圆特征，按管类处理（置信低）');}
+  else {kind='plastic';conf=0.45;notes.push('三维尺度相当、壁厚不明，按箱体/注塑件处理（置信低）');}
+  const mat=MAT_BY_KIND[kind],density=DENS[mat],vol=b.dx*b.dy*b.dz;let flo,fhi,mlo,mhi;
+  if(kind==='panel'||kind==='bracket'||kind==='cover'){
+    const base=big*mid*small*density/1e6;mlo=base*0.70;mhi=base*1.00;flo=0.70;fhi=1.00;}
+  else {const f=FILL[kind];flo=f[0];fhi=f[1];mlo=vol*flo*density/1e6;mhi=vol*fhi*density/1e6;}
+  mlo=Math.max(mlo,0.004);mhi=Math.max(mhi,0.01);
+  return {kind:kind,kind_conf:conf,mat:mat,mat_conf:(mat!=='SECC'?0.35:0.5),t_mm:(kind==='panel'||kind==='bracket'||kind==='cover')?small:null,
+    mass:[Math.round(mlo*1000)/1000,Math.round(mhi*1000)/1000],notes:notes,fill:[flo,fhi]};
+}
+
+function pubPrice(kind,kg,q){
+  const proc=kind==='tube'?'tube':(kind==='plastic'?'inject':'sheet');
+  const pr=PROC[proc],mc=MATC[DENS[MAT_BY_KIND[kind]]?MAT_BY_KIND[kind]:'SECC'];
+  const mat=kg*((mc[0][0]+mc[0][1])/2)*mc[1];
+  const mach=(pr[1]+pr[2]*kg)*pr[0];
+  const tool=pr[3]/q;
+  const U=mat+mach;
+  const landed=U/0.96+kg*P[2]*0.9+P[3]*U+Math.max(P[4]/q,P[5]*U)+U*P[7]*3/365+P[6]/q;
+  const sub=landed+tool+8+(1.1*1+15);           // 单件：装配 1.1*1+15，包装 8
+  const cost=sub*(1+P[0]);
+  return {mat:mat,mach:mach,tool:tool,U:U,landed:landed,cost:cost,price:cost/(1-P[1])};
+}
+
+function run(src,qty){
+  const g=probe(src),i=infer(g);
+  const lo=pubPrice(i.kind,i.mass[0],qty),hi=pubPrice(i.kind,i.mass[1],qty);
+  return {geo:g,infer:i,qty:qty,lo:lo,hi:hi};
+}
+
+if(typeof document!=='undefined'){(function(){
+  const out=document.getElementById('out'),drop=document.getElementById('drop'),file=document.getElementById('file'),qtyEl=document.getElementById('qty');
+  let lastText=null,lastName='';
+  const fm=n=>'¥'+Math.round(n).toLocaleString('zh-CN');
+  function render(r,fileName){
+    const g=r.geo,i=r.infer,z=r.lo,h=r.hi;
+    const ents=Object.entries(g.entities).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k.replace(/_/g,'')+' '+v).join(' · ');
+    out.innerHTML=
+    `<div class='k'><h3>① 几何事实（这些是文件里读出来的，不是猜的）</h3>`+
+    `<div class='kv'><span>文件</span><b>${fileName}</b></div>`+
+    `<div class='kv'><span>包络 dx×dy×dz</span><b>${g.bbox.dx} × ${g.bbox.dy} × ${g.bbox.dz} mm</b></div>`+
+    `<div class='kv'><span>CARTESIAN_POINT</span><b>${g.points} 个</b></div>`+
+    `<div class='kv'><span>圆特征 R</span><b>${g.circle_r.length?g.circle_r.slice(0,4).join(' / ')+' mm':'未检出'}</b></div>`+
+    `<div class='kv'><span>封闭实体</span><b>${g.solid?'MANIFOLD_SOLID_BREP ✓':'未见（可能是面片/装配）'}</b></div>`+
+    `<div class='kv'><span>实体类型前五</span></div><div class='mono'>${ents}</div></div>`+
+    `<div class='k'><h3>② 件型推断 <span class='badge ${i.kind_conf<0.5?'w':''}'>置信 ${i.kind_conf}</span></h3>`+
+    `<div class='kv'><span>推定</span><b>${i.kind} · 材料 ${i.mat}（置信 ${i.mat_conf}）</b></div>`+
+    (i.t_mm!=null?`<div class='kv'><span>板厚（直接取最小维）</span><b>${i.t_mm} mm</b></div>`:'')+
+    `<ul style='padding-left:16px;font-size:12.3px;color:#c9d7e8;margin:6px 0'>${i.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+
+    `<div class='k'><h3>③ 净重区间（包络×填充先验×密度）</h3>`+
+    `<div class='kv'><span>净重</span><b class='big'>${i.mass[0]} – ${i.mass[1]} kg</b></div>`+
+    `<div class='kv'><span>填充率先验</span><b>${i.fill[0]} – ${i.fill[1]}</b></div>`+
+    `<div class='s'>称一件最准。这里的区间是“不知道内部结构时”的上界与下界。</div></div>`+
+    `<div class='k'><h3>④ 到厂价 / 报价区间 · 批量 ${r.qty}</h3>`+
+    `<div class='kv'><span>到厂</span><b>${fm(z.landed)} – ${fm(h.landed)} / 件</b></div>`+
+    `<div class='kv'><span>报价（成本÷(1−18%)）</span><b class='big'>${fm(z.price)} – ${fm(h.price)}</b></div>`+
+    `<div class='kv'><span>工装摊销</span><b>${fm(z.tool)} / 件</b></div>`+
+    `<div class='s'>价格层为公开层单件工艺内核；内层 12 供方比价取最低，通常再低 0–8%。随重量近似线性。</div></div>`+
+    `<div class='k'><h3>⑤ 还差三个答案（不给就只能是区间）</h3><ul style='padding-left:16px;font-size:12.4px;color:#ffd9a0;margin:4px 0'>`+
+    `<li>${i.mat==='CU'?'是铜管件，还是钢/铝法兰？（推定 CU，置信 0.35）':(i.mat==='ABS'?'是注塑件还是钣金件？（推定 ABS，置信 0.35）':'是镀锌板还是不锈钢/铝板？（推定 SECC，置信 0.5）')}</li>`+
+    `<li>单件净重多少？（包络只能给区间，称一件最准）</li>`+
+    `<li>这批量 ${r.qty} 件、什么时候要？模具费按批量摊</li></ul></div>`+
+    `<div class='k'><h3>⑥ 带走</h3><div class='btn' id='dl'>下载报告 JSON</div><div class='btn' id='copy'>复制复算命令</div>`+
+    `<pre>python3 -m gewu fromstep 你的文件.step --qty ${r.qty}</pre></div>`;
+    document.getElementById('dl').onclick=()=>{
+      const blob=new Blob([JSON.stringify({schema:'lattice.stepcheck/v1',file:fileName,qty:r.qty,geo:g,infer:i,landed:[z.landed,h.landed],price:[z.price,h.price],caveats:['无几何内核：仅包围盒与圆特征','DFM 未判：缺孔边距/折弯半径/壁厚标注']},null,1)],{type:'application/json'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stepcheck.json';a.click();};
+    document.getElementById('copy').onclick=()=>{const t='python3 -m gewu fromstep 你的文件.step --qty '+r.qty;
+      if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});};
+  }
+  function handle(text,name){
+    lastText=text;lastName=name;
+    try{const r=run(text,Math.max(1,+qtyEl.value||1000));render(r,name);}
+    catch(e){out.innerHTML=`<div class='k'><h3>读不了这个文件</h3><div class='s'>${e.message}</div><div class='s' style='margin-top:4px'>只认 STEP(ISO-10303-21) 文本；STL/OBJ/IGES 不在本轮范围。</div></div>`;}
+  }
+  function read(f){const rd=new FileReader();rd.onload=()=>handle(String(rd.result),f.name);rd.readAsText(f);}
+  document.getElementById('pick').onclick=()=>file.click();
+  file.onchange=e=>{if(e.target.files[0])read(e.target.files[0]);};
+  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+  drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)read(f)});
+  const samples={s1:'samples/GW-DEMO-001-R2.step',s2:'samples/GW-SHEET-001.step'};
+  Object.keys(samples).forEach(id=>{
+    document.getElementById(id).onclick=()=>{
+      out.innerHTML='<div class=k>正在读示例件…</div>';
+      fetch(samples[id]).then(r=>{if(!r.ok)throw new Error('示例件没取到 '+r.status);return r.text()})
+        .then(t=>handle(t,samples[id].split('/').pop()))
+        .catch(e=>{out.innerHTML=`<div class='k'><h3>示例件取不到</h3><div class='s'>${e.message}</div></div>`});
+    };
+  });
+  qtyEl.onchange=()=>{if(lastText)handle(lastText,lastName+'（批量 '+qtyEl.value+'）');};
+})()}
+</script>
+</body></html>

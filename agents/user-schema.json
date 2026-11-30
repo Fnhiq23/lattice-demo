@@ -1,0 +1,45 @@
+{
+ "$schema": "lattice://agent-user/1.0",
+ "required": [
+  "id",
+  "name",
+  "role",
+  "max_level",
+  "capabilities",
+  "forbidden",
+  "verifier",
+  "owner_note"
+ ],
+ "id_pattern": "^USR-[A-Z0-9-]{3,12}$",
+ "max_level_allowed": [
+  "A0",
+  "A1",
+  "A2"
+ ],
+ "mandatory_forbidden": [
+  "sign",
+  "price_commit",
+  "publish",
+  "payment"
+ ],
+ "capability_whitelist": [
+  "plan",
+  "dfm_review",
+  "cost",
+  "quote",
+  "sourcing",
+  "compare",
+  "schedule",
+  "move",
+  "inspect",
+  "report",
+  "translate",
+  "parse_step",
+  "harvest"
+ ],
+ "quota": {
+  "total": 8,
+  "per_role": 2
+ },
+ "escalation": "用户 Agent 只能提出升级建议（propose），不能自己拍板 G3/G7/G8"
+}
