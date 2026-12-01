@@ -79,7 +79,7 @@ function boot(){
    document.getElementById("mods").innerHTML=m.modules.map(x=>"<a class='card' href='"+x.path+"'><b>"+esc(x.title)+"</b><span class='s'>"+esc(x.desc)+" · "+x.sha256.slice(0,10)+"</span></a>").join("");
    dropdown();
  }).catch(()=>{
-   document.getElementById("status").innerHTML="<b class='bad'>后端未接通</b> · 线上是纯静态页；本机执行 <code>私有环境运行</code> 后刷新即可真跑。";
+   document.getElementById("status").innerHTML="<b class='bad'>线上无动态后端</b> · 本机任选其一：<code>python3 -m api.service</code>（8787，接口见 <a href='../api/'>/api/</a>）或 <code>私有环境运行</code>（旧网关联调）。";
    document.getElementById("mods").innerHTML=FALLBACK.map(x=>"<a class='card' href='"+x[1]+"'><b>"+x[0]+"</b><span class='s'>静态页</span></a>").join("");
    document.getElementById("verbs").textContent="（后端未连，动作词表在 agents/index.html）";
  });

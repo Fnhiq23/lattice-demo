@@ -1,0 +1,68 @@
+{
+  "data": {
+    "capabilities": {
+      "extensions": [],
+      "pushNotifications": false,
+      "streaming": false
+    },
+    "defaultInputModes": [
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "description": "开放权重模型择取、五工艺报价、特征史求解与交付校验。只读与计算，不代签。",
+    "name": "格物 GEWU · 内脑与交付",
+    "skills": [
+      {
+        "description": "按特征史可算量报价：激光/折弯/焊接/CNC/注塑，含能力边界",
+        "id": "quote",
+        "name": "多工艺即时报价",
+        "tags": [
+          "manufacturing",
+          "routing",
+          "verification"
+        ]
+      },
+      {
+        "description": "硬约束过滤后排序，无解返回 NO_FIT",
+        "id": "route",
+        "name": "按画像择模",
+        "tags": [
+          "manufacturing",
+          "routing",
+          "verification"
+        ]
+      },
+      {
+        "description": "草稿→验证→修复；无验证器只标未验证",
+        "id": "solve",
+        "name": "四出口求解",
+        "tags": [
+          "manufacturing",
+          "routing",
+          "verification"
+        ]
+      },
+      {
+        "description": "列出可路由模型及许可与显存",
+        "id": "list_models",
+        "name": "模型矩阵",
+        "tags": [
+          "manufacturing",
+          "routing",
+          "verification"
+        ]
+      }
+    ],
+    "supportedInterfaces": [
+      {
+        "protocolBinding": "JSONRPC",
+        "protocolVersion": "2025-11-25",
+        "url": "http://127.0.0.1:8787/v1/mcp"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "ok": true
+}

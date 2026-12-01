@@ -1,0 +1,306 @@
+{
+  "data": {
+    "models": [
+      {
+        "active_b": 3,
+        "affinity": [
+          "code",
+          "agent",
+          "zh",
+          "vision"
+        ],
+        "ctx": 262144,
+        "ctx_ext": 1010000,
+        "family": "Qwen",
+        "id": "qwen3.6-35b-a3b",
+        "license": "Apache-2.0",
+        "license_class": "permissive",
+        "modality": [
+          "text",
+          "vision"
+        ],
+        "quality": 86,
+        "source": "https://qwen.ai/blog?id=qwen3.6-35b-a3b",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 35,
+        "vram_q4_gb": 23.0,
+        "zh": true
+      },
+      {
+        "active_b": 17,
+        "affinity": [
+          "reasoning",
+          "vision",
+          "long_context",
+          "zh"
+        ],
+        "ctx": 262144,
+        "ctx_ext": 1010000,
+        "family": "Qwen",
+        "id": "qwen3.5-397b-a17b",
+        "license": "Apache-2.0",
+        "license_class": "permissive",
+        "modality": [
+          "text",
+          "vision",
+          "video"
+        ],
+        "quality": 93,
+        "source": "https://qwen.ai/blog?id=qwen3.5",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 397,
+        "vram_q4_gb": 222.0,
+        "zh": true
+      },
+      {
+        "active_b": 22,
+        "affinity": [
+          "reasoning",
+          "math",
+          "zh"
+        ],
+        "ctx": 131072,
+        "ctx_ext": 131072,
+        "family": "Qwen",
+        "id": "qwen3-235b-a22b",
+        "license": "Apache-2.0",
+        "license_class": "permissive",
+        "modality": [
+          "text"
+        ],
+        "quality": 88,
+        "source": "https://qwenlm.github.io/zh/blog/qwen3/",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 235,
+        "vram_q4_gb": 129.0,
+        "zh": true
+      },
+      {
+        "active_b": 3,
+        "affinity": [
+          "agent",
+          "zh",
+          "cheap_edge"
+        ],
+        "ctx": 131072,
+        "ctx_ext": 131072,
+        "family": "Qwen",
+        "id": "qwen3-30b-a3b",
+        "license": "Apache-2.0",
+        "license_class": "permissive",
+        "modality": [
+          "text"
+        ],
+        "quality": 80,
+        "source": "https://qwenlm.github.io/zh/blog/qwen3/",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 30,
+        "vram_q4_gb": 21.0,
+        "zh": true
+      },
+      {
+        "active_b": 4,
+        "affinity": [
+          "cheap_edge",
+          "zh",
+          "extract"
+        ],
+        "ctx": 32768,
+        "ctx_ext": 32768,
+        "family": "Qwen",
+        "id": "qwen3-4b",
+        "license": "Apache-2.0",
+        "license_class": "permissive",
+        "modality": [
+          "text"
+        ],
+        "quality": 62,
+        "source": "https://qwenlm.github.io/zh/blog/qwen3/",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 4,
+        "vram_q4_gb": 6.2,
+        "zh": true
+      },
+      {
+        "active_b": 5.1,
+        "affinity": [
+          "reasoning",
+          "code",
+          "agent",
+          "extract"
+        ],
+        "ctx": 131072,
+        "ctx_ext": 131072,
+        "family": "OpenAI gpt-oss",
+        "id": "gpt-oss-120b",
+        "license": "Apache-2.0",
+        "license_class": "permissive",
+        "modality": [
+          "text"
+        ],
+        "quality": 87,
+        "source": "https://openai.com/index/introducing-gpt-oss/",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 117,
+        "vram_q4_gb": 60.8,
+        "zh": true
+      },
+      {
+        "active_b": 3.6,
+        "affinity": [
+          "cheap_edge",
+          "agent",
+          "code"
+        ],
+        "ctx": 131072,
+        "ctx_ext": 131072,
+        "family": "OpenAI gpt-oss",
+        "id": "gpt-oss-20b",
+        "license": "Apache-2.0",
+        "license_class": "permissive",
+        "modality": [
+          "text"
+        ],
+        "quality": 76,
+        "source": "https://openai.com/index/introducing-gpt-oss/",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 21,
+        "vram_q4_gb": 12.8,
+        "zh": true
+      },
+      {
+        "active_b": 37,
+        "affinity": [
+          "reasoning",
+          "math",
+          "agent",
+          "zh"
+        ],
+        "ctx": 131072,
+        "ctx_ext": 131072,
+        "family": "DeepSeek",
+        "id": "deepseek-v3.2",
+        "license": "MIT",
+        "license_class": "permissive",
+        "modality": [
+          "text"
+        ],
+        "quality": 90,
+        "source": "https://fe-static.deepseek.com/chat/transparency/deepseek-v3.2-model-card-0414-EN.pdf",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 671,
+        "vram_q4_gb": 369.0,
+        "zh": true
+      },
+      {
+        "active_b": null,
+        "affinity": [
+          "long_context",
+          "reasoning",
+          "agent",
+          "zh"
+        ],
+        "ctx": 1048576,
+        "ctx_ext": 1048576,
+        "family": "DeepSeek",
+        "id": "deepseek-v4-pro",
+        "license": "MIT",
+        "license_class": "permissive",
+        "modality": [
+          "text"
+        ],
+        "quality": 94,
+        "source": "https://www.alibabacloud.com/help/id/model-studio/open-source-model-terms",
+        "spec_verified": false,
+        "tool_call": true,
+        "total_b": 1000,
+        "vram_q4_gb": 550.0,
+        "zh": true
+      },
+      {
+        "active_b": 70.6,
+        "affinity": [
+          "english",
+          "chat"
+        ],
+        "ctx": 131072,
+        "ctx_ext": 131072,
+        "family": "Llama",
+        "id": "llama-3.3-70b",
+        "license": "Llama-3.3-Community",
+        "license_class": "community",
+        "modality": [
+          "text"
+        ],
+        "quality": 74,
+        "source": "https://maple.ai/blog/llama-3-3-70b-guide",
+        "spec_verified": true,
+        "tool_call": true,
+        "total_b": 70.6,
+        "vram_q4_gb": 43.0,
+        "zh": false
+      },
+      {
+        "active_b": 27,
+        "affinity": [
+          "vision",
+          "cheap_edge"
+        ],
+        "ctx": 131072,
+        "ctx_ext": 131072,
+        "family": "Gemma",
+        "id": "gemma-3-27b",
+        "license": "Gemma-Terms",
+        "license_class": "community",
+        "modality": [
+          "text",
+          "vision"
+        ],
+        "quality": 70,
+        "source": "https://en.wikipedia.org/wiki/Gemma_(language_model)",
+        "spec_verified": false,
+        "tool_call": false,
+        "total_b": 27,
+        "vram_q4_gb": 16.0,
+        "zh": true
+      }
+    ],
+    "note": "只登记有公开来源可核的参数；查不到的进 watchlist，不猜。quality 是内部编辑打分（按公开基准的相对位置），不是复现成绩。",
+    "version": "2026-12-01",
+    "watchlist": [
+      {
+        "id": "glm-5.1",
+        "license": "MIT",
+        "source": "https://www.alibabacloud.com/help/id/model-studio/open-source-model-terms",
+        "why": "许可已确认，参数与上下文未见官方口径，暂不参与路由"
+      },
+      {
+        "id": "kimi-k2.6",
+        "license": "Modified-MIT",
+        "source": "https://www.alibabacloud.com/help/id/model-studio/open-source-model-terms",
+        "why": "许可已确认，规格未核"
+      },
+      {
+        "id": "minimax-m2.5",
+        "license": "Modified-MIT",
+        "source": "https://www.alibabacloud.com/help/id/model-studio/open-source-model-terms",
+        "why": "许可已确认，规格未核"
+      },
+      {
+        "id": "deepseek-v4-flash",
+        "license": "MIT",
+        "source": "https://www.alibabacloud.com/help/id/model-studio/open-source-model-terms",
+        "why": "许可已确认，规格未核"
+      }
+    ]
+  },
+  "ok": true
+}

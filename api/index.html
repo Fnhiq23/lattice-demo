@@ -1,133 +1,43 @@
-<!doctype html>
-<html lang='zh-CN'>
-<head>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>格物 LATTICE · 开放接口（体验文档）</title>
-<style>
-:root{--bg:#06090f;--p:#0b1321;--bd:#172438;--ac:#4ce0c3;--sub:#8ea4bb}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#e8eff8;font:15px/1.75 -apple-system,'PingFang SC',sans-serif}
-.w{max-width:920px;margin:0 auto;padding:26px 18px 40px}
-.tag{color:var(--ac);font-size:10.5px;letter-spacing:.22em}
-h1{font-size:23px;margin:5px 0 6px}
-.sub{color:var(--sub);font-size:13px}
-.nav{font-size:12px;margin-top:6px}.nav a{color:#8fe3d2;text-decoration:none;margin-right:12px}
-.ep{margin-top:20px;border:1px solid var(--bd);border-radius:11px;overflow:hidden;background:var(--p)}
-.ep .h{display:flex;gap:8px;align-items:center;padding:9px 12px;background:#0d1826;border-bottom:1px solid var(--bd)}
-.m{m,.pth{font-size:11px;padding:2px 7px;border-radius:4px;letter-spacing:.06em}
-.m.get{background:#123a2f;color:#4ce0c3}.m.post{background:#3a2a12;color:#e0a45a}
-.pth{background:#0e1626;color:#cfe0f0;font-family:ui-monospace,Menlo,monospace;font-size:12px}
-.ep .h .d{margin-left:auto;font-size:11px;color:var(--sub)}
-.ep .b{padding:10px 12px 12px;font-size:12.6px;color:#cfe0f0}
-pre{background:#0e1626;border:1px solid #1a2740;border-radius:8px;padding:9px 10px;overflow:auto;font-size:11.5px;line-height:1.7;margin:7px 0 0}
-pre b{color:#4ce0c3;font-weight:600}pre i{color:#8fe3d2;font-style:normal}
-.tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
-.tabs div{font-size:11.5px;padding:5px 10px;border-radius:8px;background:#0e1626;border:1px solid var(--bd);color:var(--sub)}
-.tabs div.on{color:var(--ac);border-color:#2c5b50}
-.warn{margin-top:18px;background:#1a140a;border:1px solid #6b4b26;border-radius:10px;padding:11px 13px;font-size:12.2px;color:#e0a45a;line-height:1.8}
-.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:12.2px}
-.tbl th,.tbl td{border-bottom:1px solid var(--bd);padding:7px 6px;text-align:left;vertical-align:top}
-.tbl th{color:var(--ac);font-size:11px;letter-spacing:.06em}
-code{background:#0e1626;padding:1px 5px;border-radius:4px;color:#8fe3d2;font-size:11.5px}
-.foot{margin-top:26px;border-top:1px solid var(--bd);padding-top:11px;font-size:10.8px;color:#6f849d;line-height:2}
-</style>
-</head>
-<body><div class='w'>
-<div class='tag'>GEWU / LATTICE · OPEN API · SAMPLE ONLY</div>
-<h1>七个端点，一套内核。</h1>
-<p class='sub'>集成商、MES、ERP 只需要这三类动作：<b>排产</b>、<b>校验 Agent</b>、<b>验台账</b>。<br>
-下面的请求与响应，都是从私有网关实跑抄下来的（含真实耗时与真实拒绝码）。</p>
-<div class='nav'><a href='../ends/'>← 各端</a><a href='../connect/'>接通台</a><a href='../brain/'>内核</a><a href='../agents/'>Agent 集群</a></div>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接口端 · GEWU API</title><style>
+:root{--bg:#0b0f14;--fg:#e6edf3;--dim:#8b98a5;--line:#1f2a36;--acc:#4cc9f0;--ok:#3fb950;--warn:#f59e0b}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:27px;margin:0 0 8px}.sub{color:var(--dim)}
+h2{font-size:18px;margin:28px 0 10px;padding-left:9px;border-left:3px solid var(--acc)}
+h3{font-size:15px;margin:18px 0 8px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:#111823;color:var(--dim)}
+td.n{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+code{background:#111823;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:#0f151d;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:13px}
+a{color:var(--acc);text-decoration:none}
+.small{font-size:13px;color:var(--dim)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin-right:6px}
+.card{background:#0f151d;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{background:#111823;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:7px 10px;width:260px}
+button{background:#13202c;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+.out{white-space:pre-wrap;font-size:12.5px;color:#9fb3c8;min-height:24px}
+</style></head><body><div class="wrap"><h1>接口端：公共只读 + 本地动态，两条腿分开说</h1><p class="sub">公共层只有静态 JSON；POST 计算要本地起服务。不给"看起来能跑"的假接口。</p><p class="small"><span class="tag">GEWU API v1</span><span class="tag">OpenAPI 3.1</span><span class="tag">MCP 2025-11-25</span><span class="tag">LATTICE-CANARY-7f3a</span></p><h2>一、公共只读快照（现在就能点）</h2><table><tr><th>地址</th><th>内容</th></tr><tr><td class='n'><a href='https://fnhiq23.github.io/lattice-demo/api/v1/health.json'>/api/v1/health.json</a></td><td>存活与路由数</td></tr><tr><td class='n'><a href='https://fnhiq23.github.io/lattice-demo/api/v1/registry.json'>/api/v1/registry.json</a></td><td>11 个模型 + 4 个观察项</td></tr><tr><td class='n'><a href='https://fnhiq23.github.io/lattice-demo/api/v1/manifest.json'>/api/v1/manifest.json</a></td><td>MCP 工具清单（4 个）</td></tr><tr><td class='n'><a href='https://fnhiq23.github.io/lattice-demo/api/v1/agent-card.json'>/api/v1/agent-card.json</a></td><td>A2A AgentCard</td></tr><tr><td class='n'><a href='https://fnhiq23.github.io/lattice-demo/api/v1/openapi.json'>/api/v1/openapi.json</a></td><td>OpenAPI 3.1 全文</td></tr></table><p class="small">这些是构建时导出的快照，不是实时数据；快照与代码同版本，每次发布由 <code>api/export_static.py</code> 重算。</p><h2>二、本地动态服务（一条命令起）</h2><pre>cd lattice-gewu
+python3 -m api.service
+# GEWU API on http://127.0.0.1:8787
+curl -s http://127.0.0.1:8787/openapi.json | head</pre><p class="small">只绑 127.0.0.1，不对外暴露；没有写接口、没有签核接口、没有凭证。</p><h3>路由表（与 OpenAPI 同源）</h3><table><tr><th>方法</th><th>路径</th><th>说明</th><th>幂等</th></tr><tr><td class='n'>GET</td><td class='n'>/health</td><td>存活与版本</td><td>是</td></tr><tr><td class='n'>GET</td><td class='n'>/v1/registry</td><td>模型矩阵</td><td>是</td></tr><tr><td class='n'>GET</td><td class='n'>/v1/manifest</td><td>工具清单（MCP 形状）</td><td>是</td></tr><tr><td class='n'>GET</td><td class='n'>/v1/agent-card</td><td>A2A AgentCard</td><td>是</td></tr><tr><td class='n'>GET</td><td class='n'>/openapi.json</td><td>OpenAPI 3.1 文档</td><td>是</td></tr><tr><td class='n'>POST</td><td class='n'>/v1/quote</td><td>多工艺即时报价</td><td>是</td></tr><tr><td class='n'>POST</td><td class='n'>/v1/route</td><td>按画像择模</td><td>是</td></tr><tr><td class='n'>POST</td><td class='n'>/v1/solve</td><td>四出口求解</td><td>是</td></tr><tr><td class='n'>POST</td><td class='n'>/v1/mcp</td><td>MCP JSON-RPC 2.0 端点</td><td>否</td></tr></table><h2>三、试一下（需本地服务在跑）</h2><div class="card"><div class="row"><input id="base" value="http://127.0.0.1:8787"><button onclick="ping()">/health</button><button onclick="route()">/v1/route</button><button onclick="mcp()">/v1/mcp tools/list</button></div><div class="out" id="out">点一个按钮；失败会显示原因，不会伪造结果。</div></div><p class="small">从 https 页面调 http://127.0.0.1 会被浏览器的混合内容策略拦截；这正是"公共层不假装有动态后端"的原因。要联调就把本页下载到本地，或用 curl。</p><h2>四、MCP 与 A2A</h2><pre>curl -s http://127.0.0.1:8787/v1/mcp -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 
-<div class='tabs'>
-  <div class='on' data-t='t1'>核心链路</div><div data-t='t2'>Agent 校验</div><div data-t='t3'>错误码</div>
-</div>
-
-<div id='t1'>
-<div class='ep'>
-  <div class='h'><span class='m get'>GET</span><span class='pth'>/api/manifest</span><span class='d'>能力清单 · 字节可复算</span></div>
-  <div class='b'>返回内核与 Agent 集群的版本、域、注册表摘要、模块地图。<code>digest</code> 稳定：同一代码两次请求逐字节一致。
-  <pre>{"kernel":"K1","domains":["bracket","medical"],
- "resources":{"bracket":["LASER","WELD","AMR-1","QC-1"],
-              "medical":["CNC-2","AMR-1","QA-1"]},
- "agents":{"official":12,"user_max":8,"level_cap":"A2"},
- "digest":"&lt;sha256 前 16 位&gt;"}</pre></div>
-</div>
-
-<div class='ep'>
-  <div class='h'><span class='m post'>POST</span><span class='pth'>/api/kernel/plan</span><span class='d'>排产 · 返回 makespan 与瓶颈</span></div>
-  <div class='b'>入参：域 + 数量（可选 <code>with_maintenance:false</code> 去保养）。
-  <pre>curl -s -X POST http://127.0.0.1:8788/api/kernel/plan \
-  -H 'content-type: application/json' \
-  -d '{"domain":"bracket","qty":100}'
-
-<b>→ 200</b> {"ok":true,"domain":"bracket","qty":100,
- "makespan_s":<i>11480</i>,"bottleneck":"QC-1",
- "batches":[{"op":"welding","size":20,"n":5}],
- "violations":[]}</pre>
-  <code>with_maintenance:false</code> → 10,880s；医疗 200 件 → 34,760s（瓶颈 CNC-2）。</div>
-</div>
-
-<div class='ep'>
-  <div class='h'><span class='m get'>GET</span><span class='pth'>/api/ledger/verify</span><span class='d'>哈希链复算</span></div>
-  <div class='b'>按顺序重算每块的 <code>prev_hash</code> 与 <code>hash</code>，返回长度与首个断点。
-  <pre>{"ok":true,"chain":"agents","blocks":35,"first_break":null}
-{"ok":false,"chain":"orders","first_break":7,"reason":"prev_hash mismatch"}</pre></div>
-</div>
-</div>
-
-<div id='t2' style='display:none'>
-<div class='ep'>
-  <div class='h'><span class='m post'>POST</span><span class='pth'>/api/agents/validate</span><span class='d'>席位合规校验（U-01…U-09）</span></div>
-  <div class='b'>用户自配 Agent 必须过这一关：编号 <code>^USR-</code>、级别 ≤ A2、禁用动作、能力白名单、配额。
-  <pre>curl -s -X POST http://127.0.0.1:8788/api/agents/validate \
-  -d @agents/examples/user-sign.invalid.json
-
-<b>→ 422</b> {"ok":false,"errors":[
- {"code":"<i>U-06</i>","field":"verbs","detail":"sign 永久禁用"},
- {"code":"<i>U-04</i>","field":"level","detail":"A3 超 A2 上限"}]}</pre>
-  合法示例 <code>user-cost.valid.json</code> 返回 <code>{"ok":true}</code>。</div>
-</div>
-<div class='ep'>
-  <div class='h'><span class='m post'>POST</span><span class='pth'>/api/agents/plan</span><span class='d'>组队 + 接管经济学</span></div>
-  <div class='b'>按需求挑专职席，算出该交 AI 还是交人；命中 G3 硬门时，即使 p=0.9 也判「交人」。
-  <pre>{"ok":true,"team":["OPS-01","SCHED-06","SAFE-07","SIGN-08"],
- "units":{"A0":34,"A4":1},"takeover_rate":<i>0.0286</i>,
- "E_AI":1.53,"E_H":9.00,"decision":"AI",
- "gaps":["sign@A4（Agent 不代签）"]}</pre></div>
-</div>
-<div class='ep'>
-  <div class='h'><span class='m get'>GET</span><span class='pth'>/api/agents/state</span><span class='d'>当前席位与预算</span></div>
-  <div class='b'><pre>{"official":12,"user":0,"quota":{"max":8,"per_role":2}}</pre></div>
-</div>
-</div>
-
-<div id='t3' style='display:none'>
-<table class='tbl'>
-<tr><th>码</th><th>含义</th><th>触发条件</th><th>能不能绕过</th></tr>
-<tr><td>S1_ZONE_OVERLAP</td><td>区域重叠</td><td>两任务同时占同一 cell</td><td>不能，只能改时窗</td></tr>
-<tr><td>S2_OVERLOAD</td><td>载荷超限</td><td>夹具 &gt; 额定负载</td><td>不能，换夹具</td></tr>
-<tr><td>S2_TOLERANCE</td><td>公差不可制造</td><td>tol &lt; 工艺能力且无基准</td><td>不能，改标注或换工艺</td></tr>
-<tr><td>S3_AGENT_SIGN_FORBIDDEN</td><td>Agent 代签</td><td>任何 Agent 请求 sign</td><td><b>永久禁用</b></td></tr>
-<tr><td>U-04 / U-06</td><td>席位越级 / 禁用动作</td><td>级别 &gt; A2 或含 sign/price_commit</td><td>不能，改配置</td></tr>
-<tr><td>U-02 / U-03</td><td>编号 / 必填缺失</td><td>非 <code>USR-</code> 或字段不全</td><td>不能，改配置</td></tr>
-</table>
-</div>
-
-<div class='warn'>
-<b>这一页只给集成商看，不给生产用。</b>公开体验站没有后端：上面的返回是私有网关的实跑样例，不能在这里发真请求。<br>
-生产接入还差三件：内网网关加 token 与限流、PLC 侧认证与保险、商户资质与持牌收款。没有这三件，任何「接入」都只是演示。
-</div>
-
-<div class='foot'>
-只绑 <code>127.0.0.1</code>；CORS <code>*</code>（内网演示）；单请求 ≤ 300KB；目录穿越已测返回 404。<br>
-体验版 · 源码总仓已关闭 · 水印 LATTICE-CANARY-7f3a，转载须保留
-</div>
-</div>
+# 工具：quote / route / solve / list_models
+# AgentCard: /v1/agent-card（name/description/version/supportedInterfaces/skills 齐）</pre><p class="small">MCP 用 JSON-RPC 2.0，走 initialize 协商 + tools/list + tools/call；工具错误分两层：协议错误（-32602 未知工具）与执行错误（result.isError）。</p><p class="small"><a href="../lab/wire.html">接线矩阵</a> · <a href="../lab/mind.html">内脑 v2</a> · <a href="../lab/">吸收台账</a> · <a href="../">回首页</a></p></div>
 <script>
-document.querySelectorAll('.tabs div').forEach(function(t){t.onclick=function(){
- document.querySelectorAll('.tabs div').forEach(function(x){x.classList.remove('on')});t.classList.add('on');
- ['t1','t2','t3'].forEach(function(id){document.getElementById(id).style.display=id===t.dataset.t?'':'none';});};});
+const out=document.getElementById('out');
+const base=()=>document.getElementById('base').value.replace(/\/$/,'');
+function show(t){out.textContent=t;}
+async function call(path,opt){try{const r=await fetch(base()+path,opt);const j=await r.json();
+ show(r.status+'\n'+JSON.stringify(j,null,2).slice(0,900));}catch(e){show('调用失败：'+e.message+
+ '\n若页面是 https，浏览器会拦截 http://127.0.0.1（混合内容）。');}}
+function ping(){call('/health');}
+function route(){call('/v1/route',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({profile:{kind:'agent',ctx_tokens:32000,vram_budget_gb:8,need_tool:true,zh:true}})});}
+function mcp(){call('/v1/mcp',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})});}
 </script>
 </body></html>

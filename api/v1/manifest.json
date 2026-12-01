@@ -1,0 +1,112 @@
+{
+  "data": {
+    "capabilities": {
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "protocolVersion": "2025-11-25",
+    "tools": [
+      {
+        "description": "按特征史可算量报价：激光/折弯/焊接/CNC/注塑，含能力边界",
+        "inputSchema": {
+          "properties": {
+            "bends": {
+              "type": "integer"
+            },
+            "h": {
+              "type": "number"
+            },
+            "hole_d": {
+              "type": "number"
+            },
+            "holes": {
+              "type": "integer"
+            },
+            "mass_kg": {
+              "type": "number"
+            },
+            "material_cny_kg": {
+              "type": "number"
+            },
+            "process": {
+              "enum": [
+                "laser",
+                "bend",
+                "weld",
+                "cnc3",
+                "molding"
+              ],
+              "type": "string"
+            },
+            "qty": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "t": {
+              "type": "number"
+            },
+            "volume_mm3": {
+              "type": "number"
+            },
+            "w": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "process",
+            "qty"
+          ],
+          "type": "object"
+        },
+        "name": "quote",
+        "title": "多工艺即时报价"
+      },
+      {
+        "description": "硬约束过滤后排序，无解返回 NO_FIT",
+        "inputSchema": {
+          "properties": {
+            "profile": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "type": "object"
+        },
+        "name": "route",
+        "title": "按画像择模"
+      },
+      {
+        "description": "草稿→验证→修复；无验证器只标未验证",
+        "inputSchema": {
+          "properties": {
+            "profile": {
+              "type": "object"
+            },
+            "task": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "task"
+          ],
+          "type": "object"
+        },
+        "name": "solve",
+        "title": "四出口求解"
+      },
+      {
+        "description": "列出可路由模型及许可与显存",
+        "inputSchema": {
+          "properties": {},
+          "type": "object"
+        },
+        "name": "list_models",
+        "title": "模型矩阵"
+      }
+    ]
+  },
+  "ok": true
+}
