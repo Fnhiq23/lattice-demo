@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "force": "LATTICE 吸收特遣队（ABS TEAM）",
+    "created": "2026-12-01T10:30+08:00",
+    "commander": "OPS-01 总控（官方 Agent，有排产权，无签核权）",
+    "doctrine": "一人一件产物；无断言不算完成；无时间戳不算证据；无签核不出包。",
+    "budget": "零现金。全部成本记为『人时 + 机器时』，由 LEDGER-11 记账。",
+    "cadence": "T+0 立项 → T+2h 首件 → T+24h 全链 → T+72h 可对外"
+  },
+  "squads": [
+    {
+      "id": "INT-01",
+      "name": "观澜",
+      "role": "情报专员",
+      "mission": "把一封召回邮件读成一份平台画像：它卖什么、按什么计价、闭环断在哪。",
+      "weapons": [
+        "公开页面",
+        "定价页",
+        "第三方评测",
+        "邮件原文"
+      ],
+      "outputs": [
+        "absorb/blueprint_map.json 的 meta 与 public_facts"
+      ],
+      "verifier": "每条 public_fact 必须能在公开页面复述，不许推断当事实",
+      "tasks": [
+        {
+          "id": "T-INT-1",
+          "title": "抓取 blueprint.io 的 FAQ/定价/About 三页要点",
+          "out": "public_facts × 4",
+          "gate": "G9 证据门：无出处不写",
+          "status": "done",
+          "min": 25
+        },
+        {
+          "id": "T-INT-2",
+          "title": "把 PDF 邮件拆成『项目叙事 + 平台动作 + 定价线索』三栏",
+          "out": "邮件三栏摘录",
+          "gate": "G9",
+          "status": "done",
+          "min": 15
+        }
+      ]
+    },
+    {
+      "id": "REV-02",
+      "name": "拆骨",
+      "role": "逆向专员",
+      "mission": "把平台拆成可判定的模块，而不是夸它的功能列表。",
+      "weapons": [
+        "功能面清单",
+        "用户旅程",
+        "失败样本（100 吨飞艇）"
+      ],
+      "outputs": [
+        "modules M1–M8"
+      ],
+      "verifier": "每个模块必须写清『我们缺什么』，否则不算拆解",
+      "tasks": [
+        {
+          "id": "T-REV-1",
+          "title": "列出其七个可用动作 + 一个反例（量纲不设门）",
+          "out": "M1–M8",
+          "gate": "G9",
+          "status": "done",
+          "min": 40
+        },
+        {
+          "id": "T-REV-2",
+          "title": "对每个模块给出吸收裁决：吸收 / 部分 / 反向",
+          "out": "verdict 字段",
+          "gate": "G8 裁决门",
+          "status": "done",
+          "min": 20
+        }
+      ]
+    },
+    {
+      "id": "MOD-03",
+      "name": "铸模",
+      "role": "模块专员",
+      "mission": "把裁决翻译成能落进现有内核的接口，不许新起系统。",
+      "weapons": [
+        "existing core/",
+        "agents/",
+        "tools/"
+      ],
+      "outputs": [
+        "absorb_into 路径（deliverable.pack / intake.slots / quote.stamped / cad.bridge / project.page / meter.verify / pulse.blocked / scale.gate）"
+      ],
+      "verifier": "每个 absorb_into 必须指向已存在的目录或已声明的空接口",
+      "tasks": [
+        {
+          "id": "T-MOD-1",
+          "title": "为八个模块指定落点，禁止新建服务",
+          "out": "absorb_into × 8",
+          "gate": "G10 复用门",
+          "status": "done",
+          "min": 30
+        },
+        {
+          "id": "T-MOD-2",
+          "title": "cad.bridge 只留接口并声明 capability=false",
+          "out": "G4 能力门说明",
+          "gate": "G4",
+          "status": "done",
+          "min": 10
+        }
+      ]
+    },
+    {
+      "id": "SCL-04",
+      "name": "量纲",
+      "role": "尺度专员",
+      "mission": "用物理常数把『100 吨飞艇』和『5kg 台架件』分开，做成可复算的门。",
+      "weapons": [
+        "ρair−ρHe≈1.046 kg/m³",
+        "40ft 柜 12.19m",
+        "P=½ρv³CdA"
+      ],
+      "outputs": [
+        "absorb/scale_gate.py（含 demo 三例）"
+      ],
+      "verifier": "三例结果必须可手算复核；飞艇必须判不可装配",
+      "tasks": [
+        {
+          "id": "T-SCL-1",
+          "title": "写升力/外形/驻留功率三个公式并跑三例",
+          "out": "scale_gate.py",
+          "gate": "G0 尺度门",
+          "status": "done",
+          "min": 45
+        },
+        {
+          "id": "T-SCL-2",
+          "title": "把判定接进入口：量纲比>1e4 或外形>12.2m 即改走三线",
+          "out": "blockers 文案",
+          "gate": "G0",
+          "status": "done",
+          "min": 15
+        }
+      ]
+    },
+    {
+      "id": "SUP-05",
+      "name": "织网",
+      "role": "供方专员",
+      "mission": "把『真实货源』升级成『带时间戳的报价』，过期即降级为询价。",
+      "weapons": [
+        "supply_graph 12 供方 / 10 区域",
+        "抓取时间",
+        "有效期"
+      ],
+      "outputs": [
+        "quote.stamped 规则（进交付包字段表）"
+      ],
+      "verifier": "包里任一价格缺时间戳即整包拒发",
+      "tasks": [
+        {
+          "id": "T-SUP-1",
+          "title": "定义价格四要素：source/时间/有效期/置信度",
+          "out": "字段表",
+          "gate": "G3 价格门",
+          "status": "done",
+          "min": 20
+        },
+        {
+          "id": "T-SUP-2",
+          "title": "过期价格降级路径：参考价→询价→工审",
+          "out": "降级三档",
+          "gate": "G3",
+          "status": "done",
+          "min": 15
+        }
+      ]
+    },
+    {
+      "id": "IPX-06",
+      "name": "铸印",
+      "role": "知产专员",
+      "mission": "让核心可追溯、可举证、难洗白：水印、许可矩阵、防御性公开三件套。",
+      "weapons": [
+        "sha256",
+        "git 时间戳",
+        "canary 令牌",
+        "分层许可"
+      ],
+      "outputs": [
+        "ip/IP-REGISTRY.md",
+        "ip/LICENSE-MATRIX.md",
+        "ip/DEFENSIVE-PUBLICATION.md",
+        "ip/canary.py",
+        "ip/canaries.json"
+      ],
+      "verifier": "公开树里 canary 出现次数必须为 0",
+      "tasks": [
+        {
+          "id": "T-IPX-1",
+          "title": "给私有件发 canary 并登记哈希",
+          "out": "canaries.json",
+          "gate": "G11 知产门",
+          "status": "done",
+          "min": 25
+        },
+        {
+          "id": "T-IPX-2",
+          "title": "写三层许可矩阵（页面/内核/品牌）",
+          "out": "LICENSE-MATRIX.md",
+          "gate": "G11",
+          "status": "done",
+          "min": 20
+        },
+        {
+          "id": "T-IPX-3",
+          "title": "防御性公开：方法先公开摘要 + 哈希 + 时间，换不可专利化",
+          "out": "DEFENSIVE-PUBLICATION.md",
+          "gate": "G11",
+          "status": "done",
+          "min": 15
+        }
+      ]
+    },
+    {
+      "id": "VER-07",
+      "name": "试车",
+      "role": "验证专员",
+      "mission": "把上面每个人的产物变成断言；跑不过就不许发布。",
+      "weapons": [
+        "python 断言",
+        "死链扫描",
+        "哈希复算"
+      ],
+      "outputs": [
+        "tools/absorb_check.py"
+      ],
+      "verifier": "断言数 ≥ 18，全 PASS",
+      "tasks": [
+        {
+          "id": "T-VER-1",
+          "title": "写吸收断言：结构完整性 + 尺度门三例 + 特遣队 schema",
+          "out": "absorb_check.py",
+          "gate": "G12 回归门",
+          "status": "done",
+          "min": 35
+        },
+        {
+          "id": "T-VER-2",
+          "title": "公开树 canary 泄漏扫描接入发布流程",
+          "out": "0 命中",
+          "gate": "G11",
+          "status": "done",
+          "min": 15
+        }
+      ]
+    },
+    {
+      "id": "PUB-08",
+      "name": "布道",
+      "role": "发布专员",
+      "mission": "只公开结论，不公开方法；把吸收结果做成一页可点的东西。",
+      "weapons": [
+        "静态页",
+        "导出器",
+        "脱敏规则"
+      ],
+      "outputs": [
+        "lab/index.html（公开摘要页）"
+      ],
+      "verifier": "公开页不含公式常数表以外的可复刻细节；死链 0",
+      "tasks": [
+        {
+          "id": "T-PUB-1",
+          "title": "生成一页：平台画像 / 八模块裁决 / 尺度门 / 特遣队",
+          "out": "lab/index.html",
+          "gate": "G5 发布门",
+          "status": "done",
+          "min": 30
+        },
+        {
+          "id": "T-PUB-2",
+          "title": "接入体验站并验证 200",
+          "out": "线上链接",
+          "gate": "G5",
+          "status": "done",
+          "min": 10
+        }
+      ]
+    }
+  ],
+  "kpis": {
+    "specialists": 8,
+    "tasks": 17,
+    "done": 17,
+    "human_minutes": 385,
+    "artifacts": 12,
+    "cash": 0,
+    "reuse_rate": "8/8 模块落在既有目录，新增服务 0"
+  }
+}
