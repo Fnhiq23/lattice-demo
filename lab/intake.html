@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读图链路 · LATTICE</title><style>
+:root{--bg:#0b0f14;--fg:#e6edf3;--dim:#8b98a5;--line:#1f2a36;--acc:#4cc9f0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:27px;margin:0 0 8px}
+.sub{color:var(--dim)}
+h2{font-size:18px;margin:30px 0 10px;padding-left:9px;border-left:3px solid var(--acc)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+th{background:#111823;color:var(--dim)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+code{background:#111823;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px}
+a{color:var(--acc);text-decoration:none}
+.card{background:#0f151d;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.small{font-size:13px;color:var(--dim)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin-right:6px}
+</style></head><body><div class="wrap"><h1>一张 DXF 进来，出去的是能签核的包</h1><p class="sub">不猜、不渲染、不假装：先读外形和孔，再落成可执行特征史，最后交给五件套和报价链。</p><p class="small"><span class="tag">LATTICE · 格物</span><span class="tag">最小 DXF 集：LINE / LWPOLYLINE / CIRCLE / ARC</span><span class="tag">LATTICE-CANARY-7f3a</span></p><h2>一、图纸事实（读出来的，不是人填的）</h2><table><tr><th>项</th><th>值</th></tr><tr><td>外形</td><td class="n">400 × 300 mm</td></tr><tr><td>板厚</td><td class="n">1.5 mm（SECC）</td></tr><tr><td>孔位</td><td>(20,20) Ø8、(380,20) Ø8、(20,280) Ø8、(380,280) Ø8</td></tr><tr><td>实体 / 段</td><td class="n">5 / 3</td></tr><tr><td>图纸哈希</td><td><code>ba90c0da97a0e41e…</code></td></tr><tr><td>问题</td><td>无</td></tr></table><h2>二、落成特征史（可执行、可校验、可哈希）</h2><table><tr><th>步</th><th>操作</th><th>参数</th></tr><tr><td>F1</td><td>SKETCH</td><td class='n'>plane=XY, w_mm=400.0, h_mm=300.0</td></tr><tr><td>F2</td><td>EXTRUDE</td><td class='n'>depth_mm=1.5</td></tr><tr><td>F3</td><td>CUT</td><td class='n'>n=4, d_mm=8.0, through=True</td></tr><tr><td>F4</td><td>FILLET</td><td class='n'>r_mm=0.6</td></tr></table><p class="small">重放体积 <strong>179,698 mm³</strong>，特征哈希 <code>0dd3bfdfa3ba…</code>。改板厚或孔径，这一步的哈希就换。</p><h2>三、交付包与报价（同一条链，不另起炉灶）</h2><div class="card"><ul><li>BOM 6 行 / 单件 9.891 kg（面板质量由特征体积算出，不是声明值）</li><li>排产 1.80 h，瓶颈 QC-1，满足交期：是</li><li>风险 0 条；未签核 → 报价档 <strong>reference</strong>，单价 ¥5.77 / 件</li><li>价基：目录价·未询价（SUP-B）；材料费 ¥112.75，机时费 ¥324.00</li><li>包哈希 <code>c796874a553a…</code>；台账尾 <code>8890be38fdf9…</code></li></ul></div><h2>四、口径与边界</h2><p>只认 ASCII DXF 的四类实体；散线按包围盒取外形并标 <code>DX_OPEN</code>；孔落在板外或直径超短边/3 直接拒（<code>DX_HOLE_OUT</code> / <code>DX_HOLE_BIG</code>）。供方价目录是脚手架，全部 <code>verified=false</code>，所以价基写“未询价”，不冒充真价。</p><p class="small">自己验：<code>python3 intake/dxf.py</code> → <code>python3 tools/intake_check.py</code>（21 条）→ <code>python3 tools/deliver_check.py</code>（34 条）→ <code>bash verify.sh</code>。</p><p class="small"><a href="chain.html">← 三件演示</a> · <a href="sky.html">SKY-001 对照</a> · <a href="../lab/">吸收台账</a> · <a href="../pack/">交付包样例</a></p></div></body></html>
