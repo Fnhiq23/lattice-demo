@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三件演示 · 改一个参数</title><style>
+:root{--bg:#0b0f14;--fg:#e6edf3;--dim:#8b98a5;--line:#1f2a36;--acc:#4cc9f0;--ok:#10b981;--warn:#f59e0b}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:27px;margin:0 0 8px}
+.sub{color:var(--dim)}
+h2{font-size:18px;margin:32px 0 10px;padding-left:9px;border-left:3px solid var(--acc)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+th{background:#111823;color:var(--dim)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+code{background:#111823;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px}
+a{color:var(--acc);text-decoration:none}
+.card{background:#0f151d;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.small{font-size:13px;color:var(--dim)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin-right:6px}
+</style></head><body><div class="wrap"><h1>改一个参数，三样东西一起变</h1><p class="sub">特征哈希 → 质量 → 单价 → 包哈希 → 台账尾哈希。这条链子只要能复算，交付就不靠嘴。</p><p class="small"><span class="tag">LATTICE · 格物</span><span class="tag">样例件：400×300 面板</span><span class="tag">LATTICE-CANARY-7f3a</span></p><h2>一、三段对照（真跑内核排产 + 特征史重放）</h2><table><tr><th>状态</th><th>板厚 mm</th><th>孔径 mm</th><th>体积 mm³</th><th>kg/件</th><th>单价</th><th>报价档</th><th>特征哈希</th><th>包哈希</th></tr><tr><td>基准</td><td class='n'>1.5</td><td class='n'>8</td><td class='n'>179,698</td><td class='n'>9.891</td><td class='n'>¥5.85</td><td>reference</td><td class='n'><code>06250a496c2a</code></td><td class='n'><code>ca80b7d9936f</code></td></tr><tr><td>改板厚 1.5→2.0</td><td class='n'>2.0</td><td class='n'>8</td><td class='n'>239,598</td><td class='n'>10.361</td><td class='n'>¥5.93</td><td>reference</td><td class='n'><code>6ba9b6dd1fc2</code></td><td class='n'><code>c294772fa4f6</code></td></tr><tr><td>再改孔径 8→12</td><td class='n'>2.0</td><td class='n'>12</td><td class='n'>239,095</td><td class='n'>10.357</td><td class='n'>¥5.92</td><td>reference</td><td class='n'><code>a22bef0915b3</code></td><td class='n'><code>bf087b56fe64</code></td></tr></table><p class="small">改板厚：单价 +0.08 元（5.85 → 5.93）；再改孔径：单价 -0.01 元。两次改动，包哈希与台账尾哈希都换了身份。</p><h2>二、五件齐才出包，人类签核才升级报价</h2><div class="card"><ul><li>BOM 6 行（含总成自重 0.60kg）/ 排产 1.80 h / 风险 0 条 / 签核页 / 台账尾 <code>99acea3c1a64…</code></li><li>未签：报价只能 <strong>reference</strong>，项目页带 <code>noindex</code>，不进搜索。</li><li>人类签核后：<strong>firm</strong>，尾哈希再变一次，页面才可分享。</li><li>agent 代签直接拒：<code>PACK_ROLE</code>；决策只收 approve / reject。</li></ul></div><p>已签样例：<a href="chain-signed.html">chain-signed.html</a>（含签名主体、包哈希、尾哈希）</p><h2>三、怎么自己验</h2><p><code>python3 deliver/pack.py</code> 出包 → <code>python3 tools/deliver_check.py</code> 34 条断言 → <code>bash verify.sh</code> 重算全仓。</p><p class="small">口径写在 <code>deliver/quote.py</code> 顶部：材料 × 单价 + 机时 + 风险溢价 ×(1+管理)×(1+毛利)/件数；风险溢价每条 2.5%，封顶 15%。常数可改，改了就重算。</p><p class="small"><a href="../lab/">← 吸收台账</a> · <a href="sky.html">SKY-001 对照</a> · <a href="../pack/">交付包样例</a></p></div></body></html>
